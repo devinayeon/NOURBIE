@@ -40,7 +40,7 @@ Dasar: `https://<host>/v1`. Isi JSON UTF-8. Autentikasi `Authorization: Bearer <
 Jawaban 201:
 
 ```json
-{ "token": "gt_9f3c...", "kedaluwarsa_at": "2026-12-24T06:51:00Z" }
+{ "token": "nb_9f3c...", "kedaluwarsa_at": "2026-12-24T06:51:00Z" }
 ```
 
 ### `POST /v1/rencana`
@@ -203,7 +203,7 @@ Header `Idempotency-Key: <uuid>`.
 Jawaban 201 untuk pesanan:
 
 ```json
-{ "pesanan": [{ "id": "c1d2e3f4-4444-4d4d-8e8e-2b3c4d5e6f70", "kode": "GT-7K2M", "pedagang": "ikan-pak-dedi", "status": "MENUNGGU_PEDAGANG" }] }
+{ "pesanan": [{ "id": "c1d2e3f4-4444-4d4d-8e8e-2b3c4d5e6f70", "kode": "NB-7K2M", "pedagang": "ikan-pak-dedi", "status": "MENUNGGU_PEDAGANG" }] }
 ```
 
 Untuk rujukan, isi beku ikut di permintaan yang sama. Contoh ini dipotong; isi lengkapnya ada di [07-skema-data.md](07-skema-data.md#isi-snapshot):
@@ -254,7 +254,7 @@ Tanpa isi. Endpoint ini mengunci baris `sesi` lebih dulu, seperti persetujuan, s
 ```json
 {
   "pesanan": [{
-    "id": "c1d2e3f4-4444-4d4d-8e8e-2b3c4d5e6f70", "kode": "GT-7K2M", "status": "DISANGGUPI", "versi": 2,
+    "id": "c1d2e3f4-4444-4d4d-8e8e-2b3c4d5e6f70", "kode": "NB-7K2M", "status": "DISANGGUPI", "versi": 2,
     "warung": { "nama": "Lapak Ikan Pak Dedi", "alamat": "Pasar simulasi, blok 3" },
     "tanggal_ambil": "2026-12-24", "batas_jawab_at": "2026-12-23T09:10:00Z", "total_rp": 10500, "bayar_rp": 10500,
     "item": [{ "id": 118, "bahan": "kembung", "nama": "Kembung segar", "kemasan": "250 g", "jumlah": 1, "status": "DISANGGUPI", "harga_akhir_rp": 10500, "dilewati": false }],
@@ -286,10 +286,10 @@ Aksi pedagang: `SANGGUP`, `HABIS`, `HARGA_NAIK`, `SIAP`, `DIAMBIL`. Aksi TPG: `B
 
 ### Webhook keluar
 
-Header: `X-GT-Waktu`, `X-GT-Tanda` (HMAC-SHA256 dari `waktu.event_id.isi`).
+Header: `X-NB-Waktu`, `X-NB-Tanda` (HMAC-SHA256 dari `waktu.event_id.isi`).
 
 ```json
-{ "event_id": "e5f6a7b8-5555-4e4e-9f9f-3c4d5e6f7081", "jenis": "PESANAN_BARU", "kode": "GT-7K2M", "versi": 1, "tautan": "https://host/m/xxxx" }
+{ "event_id": "e5f6a7b8-5555-4e4e-9f9f-3c4d5e6f7081", "jenis": "PESANAN_BARU", "kode": "NB-7K2M", "versi": 1, "tautan": "https://host/m/xxxx" }
 ```
 
 `tautan` disisipkan saat mengirim dan tidak disimpan di kolom `payload`. Cara membuat tokennya ada di [11-agen-dan-hitl.md](11-agen-dan-hitl.md#pengiriman-webhook).

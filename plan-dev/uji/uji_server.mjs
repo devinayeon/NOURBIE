@@ -41,7 +41,7 @@ const rencana = (s, k = {}) => isi('rencana', {
   kas_per_belanja_rp: 70000, kendala: '{}', status_kelayakan: 'SEBAGIAN', hasil: '{}', total_rp: 121800, versi_harga: 12, versi_aturan: 'k1', kedaluwarsa_at: nanti(600), ...k })
 const snapshot = (s, r, k = {}) => isi('snapshot', { sesi_id: s.id, jenis: r ? 'PESANAN' : 'RUJUKAN', rencana_id: r?.id ?? null, isi_teks: '{}', hash: sha('{}'), kedaluwarsa_at: nanti(15), ...k })
 const putus = (x, k = {}) => isi('persetujuan', { snapshot_id: x.id, hash: x.hash, keputusan: 'SETUJU', kunci_idempotensi: randomUUID(), ...k })
-const pesan = (p, k = {}) => isi('pesanan', { kode: 'GT-' + randomUUID(), persetujuan_id: p.id, pedagang_id: 1, tanggal_ambil: '2026-12-24', cara_ambil: 'AMBIL_SENDIRI', cara_bayar: 'BAYAR_DI_WARUNG', total_rp: 10500, batas_jawab_at: nanti(120), ...k })
+const pesan = (p, k = {}) => isi('pesanan', { kode: 'NB-' + randomUUID(), persetujuan_id: p.id, pedagang_id: 1, tanggal_ambil: '2026-12-24', cara_ambil: 'AMBIL_SENDIRI', cara_bayar: 'BAYAR_DI_WARUNG', total_rp: 10500, batas_jawab_at: nanti(120), ...k })
 const rujuk = (p, k = {}) => isi('rujukan', { kode: 'RJ-' + randomUUID(), persetujuan_id: p.id, tujuan: 'Puskesmas simulasi', ...k })
 const siapPesan = async () => { const s = await sesiBaru(), r = await rencana(s), x = await snapshot(s, r); return { s, r, x, p: await putus(x) } }
 

@@ -263,7 +263,7 @@ def merah_menghentikan_pesanan_yang_mengantre():
 @uji
 def status_dan_izin_tersimpan():
     h = Hp()
-    h.isi("status_server", jenis="PESANAN", server_id="1", kode="GT-1", isi="{}", diperbarui_pada="x")
+    h.isi("status_server", jenis="PESANAN", server_id="1", kode="NB-1", isi="{}", diperbarui_pada="x")
     h.isi("izin", jenis="DATA", versi_naskah="1", disetujui_pada="x")
     ditolak(lambda: h.isi("izin", jenis="LAIN", versi_naskah="1", disetujui_pada="x"))
 
