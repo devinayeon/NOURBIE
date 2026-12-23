@@ -197,4 +197,3 @@ Draf meminta status Kuning Tinggi dengan rujukan suplementasi gizi oral untuk < 
 - AKG, Permenkes 28/2019: https://peraturan.bpk.go.id/Download/129886/Permenkes%20Nomor%2028%20Tahun%202019.pdf
 - Penyimpanan dingin bahan mentah (melalui hasil pencarian): https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts
 - PubMed 39275150: https://pubmed.ncbi.nlm.nih.gov/39275150/
-- SwarmEvolve: https://arxiv.org/html/2611.08483v1

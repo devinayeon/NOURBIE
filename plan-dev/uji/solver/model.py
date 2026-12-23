@@ -1,10 +1,49 @@
-# Ronde 2, model akhir: porsi {1;1,5;2}, slot non-ASI +1, daya simpan k hari, minimal 2 makan utama (lunak), minyak per resep, kas, stok, folat+kalsium.
+# Percobaan solver: model akhir resep x blok belanja. Hasilnya ada di 10-mesin-optimasi.md.
+# Resep, gizi, dan harga SINTETIS. Yang diuji adalah bentuk model dan waktunya, bukan kecukupan gizi.
+# Isi model: porsi {1;1,5;2}, slot non-ASI +1, daya simpan k hari, minimal makan utama (lunak), minyak per resep, kas, stok, folat+kalsium.
 import sys,time,itertools,numpy as np
 from scipy.optimize import milp,LinearConstraint,Bounds
 from scipy.sparse import csr_matrix
-from spike import F
-from spike3 import G,EN,ING,recipes
-from spike6 import FC,BUSUK,SEGAR
+# kkal, protein, zat besi, seng, vitamin A (retinol), harga per kg beli, bagian dimakan, maks g/hari, kelompok, kemasan beli (g), alergen
+F={
+'beras':(357,8.4,1.8,.5,0,15000,1.0,70,'pokok',250,''),
+'kentang':(62,2.1,.7,.3,0,18000,.85,80,'pokok',250,''),
+'ubi_kuning':(119,.5,.4,.2,0,10000,.85,80,'pokok',250,''),
+'hati_ayam':(261,27.4,15.8,3.4,4957,32000,1.0,25,'hewani:unggas',100,''),
+'ayam':(298,18.2,1.5,.6,0,40000,.58,40,'hewani:unggas',250,''),
+'telur':(154,12.4,3.0,1.0,61,30000,.89,55,'hewani:telur',60,'telur'),
+'kembung':(125,21.3,.8,1.1,9,42000,.8,40,'hewani:ikan',250,'ikan'),
+'lele':(84,14.8,.3,.8,0,30000,.8,40,'hewani:ikan',250,'ikan'),
+'daging_sapi':(273,17.5,2.6,3.0,0,140000,1.0,30,'hewani:daging',100,'sapi'),
+'tempe':(201,20.8,4.0,1.7,0,14000,1.0,50,'nabati',250,'kedelai'),
+'tahu':(80,10.9,3.4,.8,0,12000,1.0,60,'nabati',250,'kedelai'),
+'kacang_hijau':(323,22.9,7.5,2.9,0,26000,1.0,30,'nabati',250,''),
+'bayam':(16,.9,3.5,.4,0,16000,.71,40,'sayur',250,''),
+'wortel':(36,1,1.0,.3,0,15000,.8,40,'sayur',250,''),
+'pisang':(108,1,.3,.2,0,16000,.75,60,'buah',250,''),
+'minyak':(884,0,0,0,0,19000,1.0,10,'lemak',250,''),
+}
+ING=list(F)
+ANI=['ayam','telur','kembung','lele','daging_sapi','hati_ayam']; VEG=['bayam','wortel']
+G={'6-8':(10,15,5,10,2.5,2,1),'9-11':(15,20,8,12,3,3,1),'12-23':(30,30,12,20,4,3,2)} # pokok,hewani,nabati,sayur,minyak,slot utama,slot selingan
+EN={'6-8':(200,600),'9-11':(300,700),'12-23':(550,900)}
+# BUSUK: ikut daya simpan; SEGAR: tidak boleh sisa ke blok berikutnya
+BUSUK={'ayam','kembung','lele','daging_sapi','hati_ayam','tahu'}; SEGAR=BUSUK|{'tempe','bayam'}
+# folat (mcg), kalsium (mg)
+FC={'beras':(8,10),'kentang':(15,12),'ubi_kuning':(11,30),'hati_ayam':(588,11),'ayam':(6,11),'telur':(47,56),'kembung':(2,66),'lele':(10,20),
+ 'daging_sapi':(7,11),'tempe':(24,110),'tahu':(15,200),'kacang_hijau':(625,130),'bayam':(194,99),'wortel':(19,33),'pisang':(20,5),'minyak':(0,0)}
+def recipes(age):
+    p,a,nb,v,o,_,_=G[age]; R=[]
+    for i,(an,st) in enumerate(itertools.product(ANI,['beras','kentang','ubi_kuning'])):
+        if st=='ubi_kuning' and i%2: continue
+        g=min(a,12) if an=='hati_ayam' else a
+        R.append(('utama',{st:p*(4 if st!='beras' else 1),an:g,['tempe','tahu','kacang_hijau'][i%3]:nb,VEG[i%2]:v,'minyak':o}))
+    for i in range(8): R.append(('utama',{'beras':p*1.3,['tempe','tahu','kacang_hijau','tempe'][i%4]:nb*1.8,VEG[i%2]:v*1.3,'minyak':o*1.3}))
+    for i in range(6): R.append(('selingan',[{'pisang':40},{'telur':25,'pisang':20},{'kacang_hijau':12,'pisang':15},{'ubi_kuning':40},{'kentang':40,'telur':15},{'tahu':25,'minyak':2}][i]))
+    out=[]
+    for t,g in R:
+        for m in (1.,1.5): out.append((t,{k:x*m for k,x in g.items()},m))
+    return out
 CAP=2; MIN={'6-8':2,'9-11':3,'12-23':3}
 def menu(age,asi):
     base=[(t,g) for t,g,m in recipes(age) if m==1.]; out=[]

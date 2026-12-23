@@ -45,7 +45,6 @@ Pembagian untuk 4 orang dan [jadwal sampai 1 Desember 2027](15-rencana-bangun.md
 | [14-rencana-uji.md](14-rencana-uji.md) | Kasus tepi, uji per lapisan, yang sudah dijalankan | Penguji |
 | [15-rencana-bangun.md](15-rencana-bangun.md) | Fase, papan tugas, skrip demo, risiko | Semua |
 | [uji/](uji/README.md) | Uji skema, vektor klinis, mesin acuan, dan percobaan solver yang bisa dijalankan | Pengembang, penguji |
-| [16-proses-swarm.md](16-proses-swarm.md) | Cara SwarmEvolve diterapkan, bukti, batasannya | Boleh dilewati |
 
 ## Tujuh keputusan yang membentuk sistem
 

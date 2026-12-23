@@ -8,13 +8,13 @@ Kode di folder ini menguji **rancangannya**, sebelum ada kode aplikasi. Pindahka
 | `uji_server.mjs` | [skema/server.sql](../skema/server.sql) di PGlite, 27 uji | `npm install @electric-sql/pglite`, lalu `node uji_server.mjs` |
 | `klinis/uji_vektor.py` | V1 sampai V35 di [09-mesin-klinis.md](../09-mesin-klinis.md#vektor-uji) | `python uji_vektor.py -v` di folder `klinis` |
 | `klinis/uji_acak.py` | Sifat aturan triase pada anak acak, lalu disimpan ke `hp.sql` | `python uji_acak.py 5000 1` di folder `klinis` |
-| `solver/` | Percobaan solver di [10-mesin-optimasi.md](../10-mesin-optimasi.md#hasil-spike) | `python spike11.py 9-11 asi` di folder `solver`, sekitar 30 detik |
+| `solver/model.py` | Percobaan solver di [10-mesin-optimasi.md](../10-mesin-optimasi.md#hasil-spike) | `python model.py 9-11 asi` di folder `solver`, sekitar 30 detik |
 
 Butuh Python 3.11 ke atas. `solver/` juga butuh `numpy` dan `scipy`. Uji klinis dan uji HP hanya memakai pustaka bawaan.
 
 `klinis/mesin.py` adalah **mesin acuan**, bukan kode aplikasi. Kode aplikasi ditulis terpisah di `packages/klinis`, lalu keduanya dibandingkan dengan vektor yang sama.
 
-`solver/` adalah kode percobaan: resep, gizi, dan harganya sintetis, dan gayanya bukan contoh. Yang patut ditiru adalah bentuk modelnya di `spike11.py`.
+`solver/model.py` adalah kode percobaan: resep, gizi, dan harganya sintetis, dan gayanya bukan contoh. Yang patut ditiru adalah bentuk modelnya.
 
 ## Tabel WHO
 

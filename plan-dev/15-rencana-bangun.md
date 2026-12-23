@@ -102,7 +102,7 @@ Nomor di kolom "Orang" mengikuti [pembagian peran](#pembagian-peran-yang-disaran
 
 | No | Tugas | Orang | Butuh | Target | Acuan | Selesai bila |
 |---|---|---|---|---|---|---|
-| 3.1 | Penyaringan dan model MILP | 2 | 1.7, 1.8, 1.13 | 28 Mar | [10](10-mesin-optimasi.md#formulasi), [uji/solver](uji/README.md) | Menu keluar untuk anak contoh A |
+| 3.1 | Penyaringan dan model MILP | 2 | 1.7, 1.8, 1.13 | 28 Mar | [10](10-mesin-optimasi.md#formulasi), [model.py](uji/solver/model.py) | Menu keluar untuk anak contoh A |
 | 3.2 | Penjadwalan dan verifikator | 2 | 3.1 | 25 Apr | [10](10-mesin-optimasi.md#invarian) | INV-01 sampai INV-08, INV-11, dan INV-13 lulus; INV-12 untuk resep dan tekstur |
 | 3.3 | Status kelayakan dan `POST /v1/rencana` | 2 | 3.2, 1.4, 3.7 | 9 Mei | [10](10-mesin-optimasi.md#status-kelayakan-ambang-asumsi) | INV-09, INV-10, dan syarat `CUKUP` di INV-12 lulus; waktu terukur di server demo; harga kedaluwarsa tidak dipakai (US-19) |
 | 3.4 | Genapi 40 bahan dan 21 resep per kelompok usia | 3 | 1.7, 1.8 | 9 Mei | [10](10-mesin-optimasi.md#katalog-40-bahan) | 20 bahan baru punya nilai bersumber dan minimal satu kemasan berharga; 14 resep utama dan 7 selingan; syarat resep bebas empat alergen terpenuhi |

@@ -122,14 +122,14 @@ Kekurangan folat dan kalsium ditampilkan tetapi tidak menurunkan status, karena 
 
 ## Hasil spike
 
-SciPy 1.18.1, HiGHS, mesin pengembang, satu utas per proses. Resep, gizi, dan harga **sintetis**; angka ini menguji struktur dan kecepatan, bukan kecukupan gizi.
+Yang disimpan hanya model akhirnya, di [uji/solver/model.py](uji/solver/model.py). SciPy 1.18.1, HiGHS, mesin pengembang, satu utas per proses. Resep, gizi, dan harga **sintetis**; angka ini menguji struktur dan kecepatan, bukan kecukupan gizi.
 
 | Model | Kasus | Tanpa solusi | Melanggar batas | Waktu | Catatan |
 |---|---|---|---|---|---|
 | Gizi, anggaran, dan variasi semuanya keras | 384 | 198 | | | Tidak layak dipakai |
 | Gram bahan per minggu, lunak | 576 | 0 | 0 | p95 84 ms | Cepat, tetapi hasilnya bukan masakan |
 | Resep × hari | 54 | 0 | 0 | median 1,5–2,0 s | 27 kasus tidak tuntas semua tahap; hasil bisa buruk |
-| Resep × blok, model ronde 1 | 144 | 0 | 0 | p95 2,4–2,7 s, maks 3,2 s | Minyak sampai 18 g per hari; ikan boleh 3 hari di kulkas |
+| Resep × blok, model awal | 144 | 0 | 0 | p95 2,4–2,7 s, maks 3,2 s | Minyak sampai 18 g per hari; ikan boleh 3 hari di kulkas |
 | Resep × blok, dengan dan tanpa kulkas | 81 | 0 | 0 | maks 3,2 s | |
 | Batas minyak per blok, bukan per resep | 36 | 0 | 12 | maks 3,2 s | Batas harian terlewati saat dijadwalkan |
 | Hati 12 g, vitamin A minyak diabaikan | 162 | 0 | 10 | maks 4,4 s | Hati bersama telur melewati 600 mcg |
