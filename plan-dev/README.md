@@ -40,7 +40,7 @@ Pembagian untuk 4 orang dan [jadwal sampai 1 Desember 2027](15-rencana-bangun.md
 | [09-mesin-klinis.md](09-mesin-klinis.md) | Aturan triase, z-score, kecepatan tumbuh, vektor uji | Pengembang, ahli gizi |
 | [10-mesin-optimasi.md](10-mesin-optimasi.md) | Formulasi MILP, katalog 40 bahan, hasil percobaan | Backend, ahli gizi |
 | [11-agen-dan-hitl.md](11-agen-dan-hitl.md) | Peran LLM, alat, batas, gerbang persetujuan, webhook | Backend |
-| [12-desain-ui.md](12-desain-ui.md) | Token, komponen, keadaan layar, aksesibilitas | Perancang, frontend |
+| [12-desain-ui.md](12-desain-ui.md) | Gambar layar di Figma, warna, grafik, maskot, komponen, keadaan layar, aksesibilitas | Perancang, frontend |
 | [13-keamanan-privasi.md](13-keamanan-privasi.md) | Model ancaman, data anak, rilis APK | Semua pengembang |
 | [14-rencana-uji.md](14-rencana-uji.md) | Kasus tepi, uji per lapisan, yang sudah dijalankan | Penguji |
 | [15-rencana-bangun.md](15-rencana-bangun.md) | Fase, papan tugas, skrip demo, risiko | Semua |

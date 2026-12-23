@@ -14,8 +14,8 @@ Belum ada kode aplikasi. Yang sudah diuji adalah rancangannya, pada 23 Desember 
 | Klaim demo draf (80 g di bawah persentil kelima) | Tabel WHO | **Salah.** 80 g berada di persentil ~20 |
 | Model solver akhir | 120 kasus, 16 bahan, data ilustratif | 0 tanpa solusi, 0 pelanggaran kendala keras, terlama 4,6 detik. Varian yang gagal dicatat di [10-mesin-optimasi.md](10-mesin-optimasi.md#hasil-spike) |
 | Keputusan "uang belum cukup" di server | 144 kasus, empat anggaran | 48 `KATALOG_KURANG`, semuanya anak dengan empat alergi; 14 kasus menjawab 504; terlama 6,3 detik |
-| Kontras warna | Rumus WCAG, 12 pasangan | 12/12 |
-| Naskah layar | `check-comprehension`, 23 layar HP dan M-01; layar yang kalimatnya berubah sesudahnya diperiksa ulang | Lolos. S-03, S-04, S-12, dan S-15 lolos setelah diperbaiki |
+| Kontras warna | Rumus WCAG pada semua teks aktif di gambar layar | Lolos. Rasio tiap token ada di [12-desain-ui.md](12-desain-ui.md#token) |
+| Naskah layar | `check-comprehension`, 23 layar HP dan M-01; layar yang kalimatnya berubah sesudahnya diperiksa ulang | Lolos. S-03, S-04, S-12, dan S-15 lolos setelah diperbaiki. Pada gambar baru, baru enam layar yang diperiksa ulang: lihat [12-desain-ui.md](12-desain-ui.md#yang-sudah-dan-belum-diperiksa) |
 | Dokumen ini | Diagram, JSON, tautan, tabel, ID, cakupan fitur ke cerita | Lolos |
 
 Yang ditolak oleh database, dan sudah dibuktikan: hash berbeda, snapshot kedaluwarsa, setuju dua kali, kunci idempotensi dipakai ulang, pesanan tanpa persetujuan, pesanan dari penolakan, pesanan dari persetujuan rujukan, rujukan dari persetujuan pesanan, rencana dengan `menu_diizinkan` bukan `true`, total Rp1 di atas anggaran, harga akhir Rp1 di atas persetujuan, token pedagang untuk rujukan, persetujuan pesanan baru saat pesanan lama masih hidup, rujukan yang sama dikirim dua kali, rujukan yang sudah ditarik, menu apa pun di HP untuk hasil berizin TIDAK atau TAHAN, termasuk menu dari hasil lama yang datang sesudah hasil MERAH, serta hasil bukan MERAH sesudah MERAH tanpa jawaban "Sudah diperiksa petugas?".
