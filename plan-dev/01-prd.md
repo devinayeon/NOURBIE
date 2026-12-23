@@ -1,4 +1,4 @@
-# 01. PRD: GiziTumbuh AI
+# 01. PRD: NOURBIE
 
 Jawaban atas pertanyaan PRD diambil dari draf ide. Bagian yang tidak terjawab di draf ditulis sebagai ASUMSI atau pertanyaan terbuka.
 

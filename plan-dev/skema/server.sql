@@ -1,4 +1,4 @@
--- GiziTumbuh AI: skema server (PostgreSQL 17+). Dijelaskan di ../07-skema-data.md
+-- NOURBIE: skema server (PostgreSQL 17+). Dijelaskan di ../07-skema-data.md
 -- Prinsip: server tidak menyimpan riwayat timbang. Identitas, ukuran, dan hasil penapisan anak hanya ada di dalam snapshot rujukan yang disetujui.
 
 -- ========== 1. Data rujukan berversi ==========

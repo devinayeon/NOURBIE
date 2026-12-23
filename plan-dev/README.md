@@ -1,4 +1,4 @@
-# GiziTumbuh AI: Rancangan Sistem
+# NOURBIE: Rancangan Sistem
 
 Dokumen ini memetakan draf ide lomba menjadi rancangan yang siap dikembangkan. Sumbernya `plan-docs/Ideation Software Dev GDGOC IPB.md`. Pembacanya adalah tim pengembang, perancang, dan ahli gizi pendamping.
 

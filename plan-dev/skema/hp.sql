@@ -1,4 +1,4 @@
--- GiziTumbuh AI: skema di HP (expo-sqlite). Dijelaskan di ../07-skema-data.md
+-- NOURBIE: skema di HP (expo-sqlite). Dijelaskan di ../07-skema-data.md
 PRAGMA foreign_keys = ON;   -- pasang lagi di setiap koneksi; lihat ../07-skema-data.md
 
 CREATE TABLE anak (
