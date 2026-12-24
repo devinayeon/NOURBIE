@@ -1,5 +1,7 @@
 # 13. Keamanan dan Privasi
 
+**Inti untuk tim non-teknis:** Data kesehatan dan data anak dilindungi hukum secara khusus. Karena itu, riwayat anak disimpan di HP saja, bukan di server. Data anak hanya keluar bila pengasuh menekan "Kirim" pada rujukan, dan bisa dihapus total dari satu tombol.
+
 ## Dasar
 
 Data kesehatan dan data anak termasuk data pribadi yang bersifat spesifik menurut UU 27/2022 tentang Pelindungan Data Pribadi. Pemrosesan data anak memerlukan persetujuan orang tua atau wali.
@@ -14,7 +16,9 @@ PP 33/2026 dibaca dari salinan, bukan dari situs resmi. Cocokkan dengan naskah r
 
 **Alat kesehatan.** [KMK 951/2026](https://jdih.kemkes.go.id/storage/documents/pdfs/2026kepmenkes951.pdf) memasukkan perangkat lunak yang mendukung skrining dan pemantauan sebagai alat kesehatan. Penapisan di aplikasi ini kemungkinan termasuk bila diedarkan di luar demo. Itu kesimpulan tim, bukan pendapat hukum; tanyakan ke Kemenkes sebelum pilot.
 
-MVP berjalan sebagai demo. Data contoh ditawarkan di layar pertama; orang tetap bisa mengisi data sendiri, dan data itu tinggal di HP, sedangkan pesanan dan rujukan hanya sampai ke penerima simulasi. Pernyataan "Diisi orang tua atau wali" di S-01 **bukan** verifikasi menurut Pasal 38. Memakai data keluarga nyata memerlukan persetujuan yang terverifikasi, penilaian dampak, penanggung jawab data, dan prosedur pemberitahuan kebocoran. Itu di luar MVP.
+MVP berjalan sebagai demo. Data contoh ditawarkan di layar pertama; pengguna tetap bisa mengisi data sendiri yang tersimpan di HP, sedangkan pesanan dan rujukan hanya menuju penerima simulasi.
+
+Pernyataan "Diisi orang tua atau wali" di S-01 **bukan** verifikasi menurut Pasal 38. Pemakaian dengan data keluarga nyata memerlukan persetujuan terverifikasi, penilaian dampak, penanggung jawab data, dan prosedur pemberitahuan kebocoran (di luar MVP).
 
 ## Prinsip
 
@@ -46,10 +50,10 @@ Pesan ke pedagang tidak memakai kata "MPASI", "gizi", atau "balita".
 | T-03 | APK palsu atau keystore hilang | Pengguna memasang aplikasi berbahaya | Keystore di rahasia CI dan satu cadangan luring; SHA-256 APK di catatan rilis | P0 |
 | T-04 | Kalimat injeksi di kolom teks atau catatan pedagang | Alergen lolos, pesanan tanpa izin | Alat dibatasi, tidak ada alat penghapus alergen atau pemesan; teks pedagang tidak pernah masuk LLM | P0 |
 | T-05 | API dipanggil langsung untuk memesan tanpa layar | Belanja tanpa izin | Pesanan butuh `persetujuan_id`; trigger database memeriksa hash dan jenis | P0 |
-| T-06 | Tautan mitra diteruskan orang lain | Status palsu, data anak terbaca | Token HMAC 256 bit dari rahasia server dan `event_id`, hanya hash-nya yang disimpan, satu tugas, kedaluwarsa, tindakan lewat POST, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`. Tautan petugas hanya menampilkan kode sampai "Buka" ditekan. Pemegang tautan tetap bisa menekannya; pilot butuh login petugas | P0 |
-| T-07 | HP dipakai bergantian atau dipindah ke HP baru | Status anak terbaca | Tidak ada notifikasi dorong, hapus data, `allowBackup=false`, `dataExtractionRules` yang menolak pindah perangkat, pratinjau aplikasi disembunyikan di daftar aplikasi terakhir; PIN | P0, PIN P1 |
-| T-08 | Isi permintaan masuk log atau pelacak galat | Data anak di log | Penangan 422 membuang nilai masukan; log hanya memuat ID, rute, status, durasi; token disensor dari jalur | P0 |
-| T-09 | Skrip membanjiri solver atau LLM | Demo mati, biaya naik | Batas laju per sesi dan IP, kuota harian, batas waktu solver, batas belanja di akun LLM | P0 |
+| T-06 | Tautan mitra diteruskan orang lain | Status palsu, data anak terbaca | Token HMAC 256-bit (simpan hash), satu tugas, kedaluwarsa, aksi POST, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`. Tautan petugas hanya tampilkan kode sampai "Buka" (pilot butuh login) | P0 |
+| T-07 | HP dipakai bergantian atau dipindah ke HP baru | Status anak terbaca | Tanpa notifikasi dorong; tombol hapus data; `android.allowBackup: false`; `dataExtractionRules` tolak cadangan SQLite & `SecureStore` (Android 12+); `FLAG_SECURE` (`expo-screen-capture`) aktif di data asli, mati di mode contoh; PIN | P0, PIN P1 |
+| T-08 | Isi permintaan masuk log atau pelacak galat | Data anak di log | Penangan `RequestValidationError` (422) di FastAPI membuang nilai masukan; log hanya memuat ID, rute, status, durasi; token disensor dari jalur | P0 |
+| T-09 | Skrip membanjiri solver atau LLM | Demo mati, biaya naik | Batas laju per sesi dan IP, kuota harian, batas langkah dan waktu solver, batas belanja di akun LLM | P0 |
 | T-10 | Webhook dipalsukan atau diputar ulang | Status palsu | HMAC, jendela 5 menit, `event_id` unik | P0 |
 | T-11 | Data demo dianggap nyata | Ibu menunggu petugas yang tidak ada | Label "simulasi" di S-13, S-14, S-15, dan halaman mitra | P0 |
 
@@ -74,7 +78,7 @@ Setiap persetujuan menyimpan versi naskah dan waktunya. Menarik persetujuan sama
 Urutannya penting: token dibutuhkan untuk menghapus data di server, jadi tidak boleh hilang lebih dulu.
 
 1. Pindahkan token ke `hapus_tertunda` di SecureStore.
-2. Tutup dan **hapus berkas** basis data HP beserta berkas `-wal` dan `-shm`, lalu kosongkan cache. Menghapus baris saja meninggalkan isinya di berkas. Layar mulai tampil.
+2. Lepas (`unmount`) `<SQLiteProvider>` agar koneksi tertutup bersih (jangan tutup dari layar anak). Panggil `deleteDatabaseAsync()` di `expo-sqlite` (hapus berkas utama, `-wal`, `-shm`), kosongkan cache, pasang ulang provider dengan `key` baru, lalu buka layar mulai.
 3. Panggil `DELETE /v1/sesi` dengan token itu sampai dijawab 204 atau 401, lalu hapus `hapus_tertunda`. Tanpa sinyal, langkah ini diulang saat aplikasi dibuka.
 4. Sesi baru dibuat hanya setelah langkah 3 selesai.
 
@@ -88,11 +92,11 @@ Server menghapus rencana, snapshot, persetujuan, pesanan, rujukan, dan tautan mi
 
 ## Rilis APK
 
-- Bangun dari tag di CI, bukan dari laptop.
-- `arm64-v8a` dan `armeabi-v7a`; tidak bisa di-*debug*; hanya HTTPS.
+- Bangun dari tag di GitHub Actions (`expo prebuild` + Gradle `assembleRelease`, atau `eas build --local`), bukan dari laptop.
+- Pakai `expo-build-properties` untuk jenis prosesor Android (`buildArchs`: `arm64-v8a`, `armeabi-v7a`), pengecil APK R8 (`enableMinifyInReleaseBuilds` aktif bawaan Expo 58 + `enableShrinkResourcesInReleaseBuilds`), `usesCleartextTraffic: false` (HTTPS saja), dan matikan mode debug.
 - Unggah APK, SHA-256, dan sidik jari sertifikat ke GitHub Release.
-- gitleaks pada riwayat repo sebelum repo dibuka ke publik.
-- Uji pasang bersih dan uji perbarui dari versi sebelumnya.
+- Jalankan `gitleaks` (pemindai kunci rahasia) pada riwayat repo sebelum repo dibuka ke publik.
+- Uji pasang bersih dan uji perbarui dari versi sebelumnya di HP nyata.
 
 ### Verifikasi pengembang Android
 

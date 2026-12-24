@@ -1,5 +1,7 @@
 # 02. Pemetaan Ide ke Fitur
 
+**Inti untuk tim non-teknis:** Peta penghubung antara gagasan di proposal lomba, 18 fitur aplikasi, layar HP, dan data apa saja yang keluar dari HP.
+
 ## Daftar fitur
 
 | ID | Fitur | Prioritas | Layar | Tempat berjalan |
@@ -24,6 +26,8 @@
 | F-18 | Paket data berversi dan rilis APK | P0 | S-17 | CI, server, HP |
 
 ## Hubungan antarfitur
+
+Diagram alur antarfitur dari membuka aplikasi sampai pesanan dan rujukan selesai:
 
 ```mermaid
 flowchart LR
@@ -72,14 +76,14 @@ Setiap pernyataan draf yang menuntut kemampuan sistem ada di sini. "Berubah" ber
 | 1 Tolok ukur | Di bawah 120 detik | F-02 sampai F-10 | Tetap, cara ukur diperjelas | |
 | 4.1, 5.1 | Penapisan deterministik LMS dan kecepatan | F-03 | Tetap | K-01, K-02 |
 | 4.1 | Pisahkan kasus rujukan dari optimasi di rumah | F-04 | Tetap | K-05 |
-| 4.2, 5.2 | Goal programming dengan kendala lunak | F-07 | Berubah menjadi MILP | K-06, K-07 |
+| 4.2, 5.2 | Goal programming dengan kendala lunak | F-07 | Berubah menjadi MILP (mesin pilih resep & kemasan) | K-06, K-07 |
 | 4.3, 5.3 | HITL untuk alergi, uang, dan data | F-10 | Tetap | K-14 |
 | 5.2 | Sarankan suplementasi bila Fe/Zn kurang | F-08, F-12 | Berubah: "tanyakan petugas", tanpa anjuran suplemen | K-18 |
 | 6.1 | WLZ < −3 atau edema: spanduk merah permanen | F-04 | Tetap | K-04, K-05 |
 | 6.2 | Enam pedagang dan webhook sintetis | F-06, F-15 | Tetap | K-15 |
 | 6.3 | 40 bahan pangan lokal | F-06 | Tetap | |
 | 6.4 | Bukan blog resep atau pencatat kalori | semua | Tetap | |
-| 8.1 | Masukan gagal-tertutup | F-02, F-05 | Tetap, masukan ditambah | K-04, K-10 |
+| 8.1 | Masukan gagal-tertutup (aman bila kosong) | F-02, F-05 | Tetap, masukan ditambah | K-04, K-10 |
 | 7, 8.2 | Nutrien bermasalah per kelompok usia: besi, seng, folat, kalsium | F-07 | Tetap; draf 8.5 dilengkapi | K-17 |
 | 8.2 | Agen memecah tujuan jadi lima langkah | F-07, F-09 | Berubah | K-13 |
 | 8.3 | WAZ, LAZ, WLZ, kecepatan, spanduk | F-03, F-04 | Tetap | K-03 |

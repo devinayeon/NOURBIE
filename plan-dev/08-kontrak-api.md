@@ -1,10 +1,14 @@
 # 08. Kontrak API
 
-Dasar: `https://<host>/v1`. Isi JSON UTF-8. Autentikasi `Authorization: Bearer <token sesi>`, kecuali halaman mitra, `/sehat`, dan `/sim/webhook`, yang memakai tanda tangan HMAC. Kontrak final dihasilkan FastAPI sebagai OpenAPI; dokumen ini menjadi acuan awalnya.
+**Inti untuk tim non-teknis:** Dokumen ini adalah kesepakatan cara HP berbicara dengan server, termasuk apa yang dikirim, apa yang dibalas, dan pesan saat gagal.
+
+Alamat dasar: `https://<host>/v1`, format JSON UTF-8. Setiap panggilan memakai `Authorization: Bearer <token sesi>`, kecuali halaman mitra, `/sehat`, dan `/sim/webhook` (tanda tangan digital HMAC). Kontrak final dicetak otomatis oleh FastAPI sebagai OpenAPI 3.1 lalu diubah menjadi tipe TypeScript dan aturan Zod v4 lewat `@hey-api/openapi-ts` (lihat [06-arsitektur.md](06-arsitektur.md#tech-stack)).
 
 ## Daftar endpoint
 
-| Metode dan jalur | Fitur | Guna | Idempoten |
+Kolom **Aman diulang** (*idempoten*) berarti panggilan yang sama boleh dikirim ulang saat sinyal putus tanpa membuat data ganda.
+
+| Metode dan jalur | Fitur | Guna | Aman diulang |
 |---|---|---|---|
 | `POST /v1/sesi` | F-01 | Buat sesi demo, catat izin data | Tidak |
 | `DELETE /v1/sesi` | F-17 | Hapus sesi dan semua turunannya | Ya |
@@ -298,6 +302,8 @@ Header: `X-NB-Waktu`, `X-NB-Tanda` (HMAC-SHA256 dari `waktu.event_id.isi`).
 
 ## Galat
 
+Panduan singkat kode HTTP: `200`/`201` berhasil, `401` sesi habis, `404` tidak ditemukan, `409` bentrok atau harga berubah, `410` kedaluwarsa, `422` isian ditolak, `429` terlalu sering, `503`/`504` AI atau hitung menu sedang sibuk.
+
 Bentuk tunggal:
 
 ```json
@@ -320,11 +326,11 @@ Bentuk tunggal:
 | 422 | `BAHAN_DILARANG` | Rencana memuat bahan yang sudah dilaporkan | Susun ulang menu |
 | 422 | `MENU_TIDAK_LAYAK` | Rencana `TIDAK_LAYAK` atau `KATALOG_KURANG` dicoba dipesan | Kembali ke menu |
 | 422 | `ATURAN_DITARIK` | `versi_aturan` tidak dikenal atau punya `ditarik_pada`; hanya untuk `/v1/rencana`, tidak pernah menghalangi rujukan | Perbarui paket |
-| 422 | `ISI_TIDAK_SAH` | Validasi; nama kolom saja, tanpa nilai | Tandai kolom |
+| 422 | `ISI_TIDAK_SAH` | Validasi gagal; penangan `RequestValidationError` di FastAPI membuang nilai masukan agar data anak tidak masuk log atau balasan (T-08) | Tandai kolom |
 | 422 | `KUNCI_DIPAKAI_ISI_LAIN` | Kunci idempotensi sama, isi berbeda | Laporkan bug |
 | 429 | `TERLALU_SERING` | Batas laju | Tunggu sesuai `Retry-After` |
 | 503 | `AI_TIDAK_TERSEDIA` | Penyedia LLM gagal | Tampilkan tombol cepat |
-| 504 | `SOLVER_LAMA` | Lewat batas waktu, "uang belum cukup" belum terbukti, atau verifikator menolak (`rincian.sebab`) | Pakai atlas |
+| 504 | `SOLVER_LAMA` | Lewat batas langkah atau waktu, "uang belum cukup" belum terbukti, atau verifikator menolak (`rincian.sebab`) | Pakai atlas |
 
 **Jam HP salah.** Bila header `Date` jawaban server berselisih lebih dari satu hari dengan jam HP, HP menampilkan "Tanggal HP salah. Betulkan di Pengaturan." sebagai ganti kalimat 410 dan 422. Tanpa itu, pengasuh diminta memperbarui menu berulang kali tanpa hasil.
 
@@ -337,6 +343,6 @@ Bentuk tunggal:
 | Rencana | 10 per menit per sesi |
 | Asisten | 5 per menit, 30 per hari per sesi; teks maksimal 300 karakter |
 | Ukuran isi | 32 KB |
-| Batas waktu solver | Tahap 1: 2 detik; tahap 2–4: 0,8 detik. Bila < 80%: periksa katalog 1 detik, lalu biaya minimum 3 detik |
+| Batas hitung solver | Batas utama tiap tahap dan cek < 80%: `node_limit` (dikalibrasi di tugas 3.3). Pengaman waktu luar: tahap 1 maks 2 detik; tahap 2–4 maks 0,8 detik; cek katalog maks 1 detik; biaya minimum maks 3 detik |
 | Snapshot pesanan | 15 menit, atau batas pesan pedagang bila lebih awal |
 | Snapshot rujukan | Sampai triase kedaluwarsa |

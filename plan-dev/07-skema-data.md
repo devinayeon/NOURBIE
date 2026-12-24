@@ -1,6 +1,8 @@
 # 07. Skema Data
 
-DDL lengkap: [skema/server.sql](skema/server.sql) dan [skema/hp.sql](skema/hp.sql). Keduanya sudah dijalankan; ujinya ada di [uji/](uji/README.md), hasilnya di [14-rencana-uji.md](14-rencana-uji.md#sudah-dijalankan).
+**Inti untuk tim non-teknis:** Data pribadi anak (nama, berat, panjang, hasil cek) disimpan di HP saja. Server hanya menyimpan katalog bahan, harga warung, menu tanpa nama, dan pesanan atau rujukan yang sudah disetujui pengasuh.
+
+Struktur tabel lengkap (DDL): [skema/server.sql](skema/server.sql) dan [skema/hp.sql](skema/hp.sql). Keduanya sudah diuji jalan; skrip ujinya ada di [uji/](uji/README.md) dan hasilnya di [14-rencana-uji.md](14-rencana-uji.md#sudah-dijalankan).
 
 ## Dua penyimpanan
 
@@ -10,6 +12,8 @@ DDL lengkap: [skema/server.sql](skema/server.sql) dan [skema/hp.sql](skema/hp.sq
 | PostgreSQL | Katalog, harga, sesi, rencana, snapshot, persetujuan, pesanan, rujukan, pengiriman | Tanggal lahir. Nama, ukuran, dan hasil penapisan hanya ada di rujukan yang disetujui |
 
 ## ERD server
+
+Peta hubungan antartabel di server (setiap garis menunjukkan tabel mana terhubung ke tabel mana):
 
 ```mermaid
 erDiagram
@@ -44,6 +48,8 @@ erDiagram
 ```
 
 ## ERD HP
+
+Peta hubungan antartabel yang disimpan di HP:
 
 ```mermaid
 erDiagram
@@ -97,11 +103,17 @@ erDiagram
 
 Data contoh F-01 masuk ke tabel yang sama dengan penanda. `status_server` menyimpan kode ambil, isi, dan status terakhir, supaya terbaca di warung tanpa sinyal.
 
-**Kunci asing di SQLite.** `PRAGMA foreign_keys = ON` dipasang di **setiap** koneksi SQLite. Pakai `withTransactionAsync`, bukan `withExclusiveTransactionAsync`: yang kedua membuka koneksi baru tanpa pragma itu, dan kunci asing tidak dijaga ([dokumentasi Expo](https://docs.expo.dev/versions/v58.0.0/sdk/sqlite/)).
+**Aturan teknis SQLite di HP (`expo-sqlite`):**
+- Pasang `<SQLiteProvider onInit={...}>` dan jalankan `PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;` **di luar** transaksi migrasi pada setiap koneksi baru.
+- Pakai `withTransactionAsync`, bukan `withExclusiveTransactionAsync`, karena yang kedua membuka koneksi baru tanpa `PRAGMA foreign_keys` ([dokumentasi Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/sdk/sqlite/)).
+- Jangan tutup koneksi milik `<SQLiteProvider>` dari layar anak. Saat "Hapus semua data", lepas (`unmount`) provider dulu, panggil `deleteDatabaseAsync()` (hapus berkas utama, `-wal`, dan `-shm`), lalu pasang ulang dengan `key` baru.
 
-**Sesi baru** dibuat bila token lama dijawab 401. Pada saat itu HP mengosongkan `rencana.server_id` semua menu, karena rencana di server ikut terhapus bersama sesi lama. Menu tetap bisa dimasak; untuk memesan atau mengubahnya, HP meminta `POST /v1/rencana` lebih dulu.
+**Sesi baru** dibuat bila token lama dijawab 401. Saat itu HP mengosongkan `rencana.server_id` semua menu karena rencana lama ikut terhapus bersama sesi lama. Menu tetap bisa dimasak; untuk memesan atau mengubahnya, HP meminta `POST /v1/rencana` dulu.
 
-## Aturan yang ditegakkan database
+<a id="aturan-yang-ditegakkan-database"></a>
+## Aturan yang dijaga otomatis oleh database
+
+Aturan di bawah ini terkunci langsung di database, sehingga tetap aman walau ada kesalahan di kode layar atau server.
 
 | Aturan | Mekanisme |
 |---|---|

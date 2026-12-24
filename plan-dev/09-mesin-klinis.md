@@ -1,6 +1,8 @@
 # 09. Mesin Klinis
 
-Fungsi murni di `packages/klinis`, tanpa jaringan dan tanpa LLM. Aturan ini **belum disahkan tenaga kesehatan**. Kolom sumber menunjukkan mana yang sudah dicocokkan dengan dokumen asli.
+**Inti untuk tim non-teknis:** Mesin ini memeriksa tanda bahaya, status pertumbuhan (z-score), dan kecepatan naik berat anak langsung di HP, tanpa sinyal dan tanpa AI. Aturan ini **belum disahkan tenaga kesehatan**; kolom sumber menunjukkan mana yang sudah dicocokkan dengan dokumen resmi.
+
+Implementasi teknis: fungsi murni TypeScript di `packages/klinis`.
 
 ## Tanda tangan fungsi
 
@@ -30,9 +32,14 @@ Bila langkah 1 menghasilkan MERAH, langkah berikutnya tidak diminta. Hasilnya te
 
 Bila pengasuh tidak tahu anaknya lahir cukup bulan, atau tidak tahu minggu lahirnya, z-score tetap memakai usia kronologis, sedangkan umur untuk **menu** dan R11 dianggap 12 minggu lebih muda (ASUMSI). Dengan cara ini menu tertahan sampai sekitar usia 9 bulan, lalu terbuka dengan tekstur yang lebih hati-hati, bukan tertutup selamanya.
 
-**Batas layanan memakai bulan kalender** dari usia kronologis. Bila tanggalnya tidak ada di bulan tujuan, pakai hari terakhir bulan itu: lahir 31 Agustus berarti genap 6 bulan pada 28 Februari. Jangan mengandalkan `Date` di JavaScript, karena hasilnya 3 Maret. Aturannya: dilayani bila tanggal ukur ≥ tanggal lahir + 6 bulan dan < tanggal lahir + 24 bulan. Kelompok usia menu dan batas koreksi 6 bulan juga memakai bulan kalender, tetapi dihitung dari tanggal lahir yang digeser maju `(40 − minggu_lahir) × 7` hari bila prematur. Rumus `usia_hari / 30,4375` hanya untuk memilih baris tabel kecepatan WHO. Dengan rumus itu, anak yang lahir 1 Februari dan diukur 1 Agustus berusia 5,95 bulan dan akan salah ditolak.
+**Batas layanan memakai bulan kalender** dari usia kronologis (tanggal ukur ≥ lahir + 6 bulan dan < lahir + 24 bulan):
+- Bila tanggal tidak ada di bulan tujuan, pakai hari terakhir bulan itu (lahir 31 Agustus genap 6 bulan pada 28 Februari). Jangan andalkan `Date` JavaScript karena menghasilkan 3 Maret.
+- Kelompok usia menu dan batas koreksi 6 bulan juga memakai bulan kalender, dihitung dari tanggal lahir yang digeser maju `(40 − minggu_lahir) × 7` hari bila prematur.
+- Rumus `usia_hari / 30,4375` hanya untuk memilih baris tabel kecepatan WHO (bila dipakai untuk batas layanan, anak lahir 1 Feb yang diukur 1 Agu terbaca 5,95 bulan dan salah ditolak).
 
 ### Z-score LMS
+
+Z-score mengukur seberapa dekat berat atau panjang anak dengan standar pertumbuhan WHO memakai tiga angka kurva resmi (`L`, `M`, `S`).
 
 ```
 z = ((X / M)^L − 1) / (L × S)        bila L ≠ 0
@@ -138,7 +145,9 @@ Database HP menolak hasil bukan MERAH tanpa salah satu catatan itu.
 
 **Ruam dari S-23** membuka S-02 dan S-20 lebih dulu, supaya hasilnya tidak dinilai dari jawaban yang belum ditanyakan. Reaksi berat langsung MERAH.
 
-**Masa berlaku:** 7 × 24 jam sejak dihitung (ASUMSI). Penapisan "terakhir" adalah yang bernomor terbesar, bukan yang jamnya terbaru, karena jam HP bisa mundur. Ukuran yang tersimpan tetapi belum dinilai, misalnya karena aplikasi mati sebelum S-19, menahan menu baru sampai dinilai. Aplikasi membuka S-02 dan S-20 lebih dulu, baru S-19, karena jawabannya ikut hilang. Menyusun atau mengubah menu menanyakan ulang S-02 dan S-20 bila jawaban terakhir bukan dari tanggal yang sama.
+**Masa berlaku:** 7 × 24 jam sejak dihitung (ASUMSI). Penapisan "terakhir" adalah yang bernomor terbesar, bukan jam terbaru, karena jam HP bisa mundur.
+
+Ukuran tersimpan yang belum dinilai (misalnya aplikasi mati sebelum S-19) menahan menu baru; aplikasi membuka S-02, S-20, lalu S-19 karena jawaban sebelumnya ikut hilang. Menyusun atau mengubah menu juga menanyakan ulang S-02 dan S-20 bila jawaban terakhir bukan dari tanggal hari ini.
 
 Panjang lama tidak boleh menghasilkan HIJAU. Contoh hitungan: perempuan 10 bulan, 6,9 kg, panjang sebenarnya 74,5 cm punya WLZ −3,17, yaitu MERAH. Bila 45 hari lalu panjangnya 72,5 cm dan hanya itu yang tersedia, batas atas WLZ-nya −2,64: hasilnya ORANYE, bukan HIJAU.
 

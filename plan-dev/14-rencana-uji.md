@@ -1,5 +1,7 @@
 # 14. Rencana Uji
 
+**Inti untuk tim non-teknis:** Rancangan ini tidak berhenti di kertas. Aturan kesehatan, struktur database, dan mesin menu sudah diuji otomatis memakai data simulasi. Bagian bawah mencatat apa yang sudah lulus, apa yang masih menunggu kode atau ahli gizi, dan 64 kasus uji wajib sebelum rilis.
+
 ## Sudah dijalankan
 
 Belum ada kode aplikasi. Yang sudah diuji adalah rancangannya, pada 23 Desember 2026, memakai data sintetis dan database dalam memori.
@@ -18,7 +20,11 @@ Belum ada kode aplikasi. Yang sudah diuji adalah rancangannya, pada 23 Desember 
 | Naskah layar | `check-comprehension`, 23 layar HP dan M-01; layar yang kalimatnya berubah sesudahnya diperiksa ulang | Lolos. S-03, S-04, S-12, dan S-15 lolos setelah diperbaiki. Pada gambar baru, baru enam layar yang diperiksa ulang: lihat [12-desain-ui.md](12-desain-ui.md#yang-sudah-dan-belum-diperiksa) |
 | Dokumen ini | Diagram, JSON, tautan, tabel, ID, cakupan fitur ke cerita | Lolos |
 
-Yang ditolak oleh database, dan sudah dibuktikan: hash berbeda, snapshot kedaluwarsa, setuju dua kali, kunci idempotensi dipakai ulang, pesanan tanpa persetujuan, pesanan dari penolakan, pesanan dari persetujuan rujukan, rujukan dari persetujuan pesanan, rencana dengan `menu_diizinkan` bukan `true`, total Rp1 di atas anggaran, harga akhir Rp1 di atas persetujuan, token pedagang untuk rujukan, persetujuan pesanan baru saat pesanan lama masih hidup, rujukan yang sama dikirim dua kali, rujukan yang sudah ditarik, menu apa pun di HP untuk hasil berizin TIDAK atau TAHAN, termasuk menu dari hasil lama yang datang sesudah hasil MERAH, serta hasil bukan MERAH sesudah MERAH tanpa jawaban "Sudah diperiksa petugas?".
+**Yang sudah dibuktikan ditolak langsung oleh database:**
+- **Persetujuan & pesanan:** hash berbeda, salinan beku kedaluwarsa, setuju dua kali, kunci idempotensi dipakai ulang, pesanan tanpa persetujuan sah (atau dari penolakan/persetujuan rujukan), serta pesanan baru saat pesanan lama masih hidup.
+- **Rujukan & akses mitra:** rujukan dari persetujuan pesanan, rujukan sama dikirim dua kali, rujukan yang sudah ditarik, dan token pedagang dipakai membuka rujukan.
+- **Batas uang:** rencana dengan `menu_diizinkan` bukan `true`, total Rp1 di atas anggaran, dan harga akhir Rp1 di atas persetujuan.
+- **Keselamatan di HP:** menu apa pun untuk hasil berizin TIDAK atau TAHAN (termasuk menu lama yang masuk sesudah MERAH), dan hasil bukan MERAH sesudah MERAH tanpa jawaban "Sudah diperiksa petugas?".
 
 **Yang diketahui masih lolos:** berat yang turun ≥ 5% secara perlahan, dengan puncak lebih dari 90 hari lalu, hanya menghasilkan KUNING. Pada anak acak, itu 2–9 dari 15.000. Ahli perlu menilai batas 90 hari itu.
 
@@ -36,17 +42,17 @@ Yang ditolak oleh database, dan sudah dibuktikan: hash berbeda, snapshot kedaluw
 
 ## Lapisan uji
 
-| Lapisan | Alat | Isi |
+| Lapisan | Alat | Yang diperiksa |
 |---|---|---|
-| Mesin klinis | Vitest, uji berbasis sifat (fast-check) | V1–V35, batas tiap aturan, monotonisitas tingkat dan izin, hasil sama dengan mesin acuan di [uji/](uji/README.md) |
-| Solver | pytest, Hypothesis | INV-01 sampai INV-13 |
-| Database server | pytest dengan PostgreSQL asli | 27 kasus di atas, ditambah konkurensi |
-| Database HP | `uji_hp.py`, lalu Vitest dengan SQLite | 22 kasus di atas |
-| API | pytest, httpx, schemathesis | Kontrak, uji silang dua sesi, bentuk galat |
-| Agen | Kumpulan emas, 3 kali ulang per kasus | Ambang di [11-agen-dan-hitl.md](11-agen-dan-hitl.md) |
-| Layar | React Native Testing Library | Lima keadaan tiap layar data |
-| Alur penuh | Maestro di HP nyata | Skenario A, B, C, daring dan mode pesawat |
-| Rilis | Skrip CI | Bongkar APK, cari rahasia, cek versi dan tanda tangan |
+| Mesin klinis | `Vitest 5.1.2` (`test.projects`), `fast-check 5.0.1` | V1–V35, batas tiap aturan, ketegasan tingkat dan izin, cocok dengan mesin acuan di [uji/](uji/README.md) |
+| Mesin menu (solver) | `pytest 9.2.0`, `Hypothesis 6.177.4` | Aturan wajib INV-01 sampai INV-13 |
+| Database server | `pytest` dengan PostgreSQL asli | 27 kasus di atas, ditambah dua permintaan di waktu bersamaan |
+| Database HP | `uji_hp.py`, lalu `Vitest` dengan SQLite | 22 kasus di atas |
+| API | `pytest`, `httpx 0.29.0`, `Schemathesis 4.36.5` (`schemathesis.openapi.from_asgi`) | Uji kontrak OpenAPI 3.1 otomatis, isolasi dua sesi, bentuk galat 422 tanpa nilai masukan |
+| Agen AI | Kumpulan emas (60 kalimat), 3 kali ulang per kasus | Ambang rilis di [11-agen-dan-hitl.md](11-agen-dan-hitl.md) |
+| Layar HP (React Native) | `jest-expo ~58.0.18`, `@testing-library/react-native 14.1.1`, `test-renderer 1.3.4` | Lima keadaan tiap layar data (kompatibel React 19.3) |
+| Alur penuh di HP | `Maestro` (uji ketuk otomatis di APK lewat `launchApp`) | Skenario A, B, C, daring dan mode pesawat |
+| Rilis APK | Skrip GitHub Actions + `gitleaks` | Bongkar APK, cek rahasia, cek versi dan tanda tangan |
 
 Semua uji di CI memakai jam tiruan, benih acak tetap, dan tanpa jaringan luar. Kumpulan emas agen memanggil LLM sungguhan, jadi berjalan terpisah: sebelum rilis dan setiap prompt atau model berubah. Uji yang kadang gagal dihitung gagal.
 

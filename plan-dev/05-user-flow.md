@@ -1,5 +1,7 @@
 # 05. User Flow dan Layar
 
+**Inti untuk tim non-teknis:** Peta seluruh layar HP, urutan pindah antarlayar, perilaku tombol Kembali, dan kalimat resmi yang dibaca pengasuh.
+
 ## Navigasi
 
 Empat tab bawah: **Hari ini**, **Menu**, **Status**, **Anak**. Bilah atas semua tab memuat tombol **"Anak sakit?"**, yang membuka S-02, S-20, lalu S-05 tanpa meminta ukuran baru. Bila data anak belum ada, alurnya sama dengan kunjungan pertama. Alur pertama berjalan di atas tab sebagai tumpukan layar.
@@ -43,6 +45,8 @@ flowchart TD
 ```
 
 ## Rute Expo Router
+
+Daftar berkas layar di kode aplikasi (bagian teknis untuk pengembang):
 
 ```
 app/

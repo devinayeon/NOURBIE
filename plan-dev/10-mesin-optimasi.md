@@ -1,16 +1,21 @@
 # 10. Mesin Optimasi Menu
 
-Tujuan: menu tujuh hari yang bisa dimasak, bisa dibeli per kemasan, tidak melewati uang yang ada, dan jujur tentang kekurangan gizinya.
+Tujuan: menyusun menu 7 hari yang bisa dimasak, dibeli per kemasan warung, tidak melebihi uang yang ada, dan jujur bila ada gizi yang masih kurang.
+
+**Inti untuk tim non-teknis:**
+1. Buang dulu semua bahan yang memicu alergi, dilarang untuk usia anak, atau harganya kedaluwarsa.
+2. Mesin hitung (SciPy HiGHS) memilih resep dan jumlah kemasan per hari belanja dengan urutan prioritas: cukup energi dan protein → ada pangan hewani tiap hari dan minimal 2 jenis → kejar zat besi, seng, folat, kalsium → cari biaya termurah.
+3. Pemeriksa terpisah mengecek ulang semua batas uang, alergi, dan batas aman harian sebelum menu tampil ke pengasuh.
 
 ## Alur mesin
 
 1. **Saring.** Buang bahan beralergen, bahan curiga, bahan yang dihindari, bahan di bawah usia minimum, dan harga kedaluwarsa. Buang resep yang memuatnya dan resep untuk kelompok usia lain.
-2. **Optimasi.** MILP memilih jumlah tiap resep dan kemasan per blok belanja.
-3. **Jadwalkan.** Sebar resep ke hari di dalam bloknya: resep yang paling cepat busuk lebih dulu, lalu hari tanpa hewani, lalu hari dengan energi terendah. Seri diputus menurut kode resep.
-4. **Periksa.** Verifikator terpisah menghitung ulang semua batas dari nol.
+2. **Hitung menu (MILP).** Mesin memilih jumlah tiap resep dan kemasan per blok belanja. Di server FastAPI, hitungan ini dibatasi maksimal 2 jalur bersamaan agar permintaan lain tetap lancar (lihat [ADR-11](06-arsitektur.md#keputusan-arsitektur)).
+3. **Jadwalkan.** Sebar resep ke hari di dalam bloknya: resep paling cepat busuk dimasak dulu, lalu isi hari tanpa hewani, lalu hari dengan energi terendah. Seri diputus menurut kode resep.
+4. **Periksa ulang.** Verifikator terpisah menghitung ulang semua batas dari nol.
 5. **Beri status.** `CUKUP`, `SEBAGIAN`, `TIDAK_LAYAK`, atau `KATALOG_KURANG`.
 
-Bila penjadwalan atau verifikator gagal, API menjawab 504 `SOLVER_LAMA` dengan `rincian.sebab = "VERIFIKASI"`, dan HP memakai menu cadangan.
+Bila penjadwalan atau verifikator gagal, API menjawab 504 `SOLVER_LAMA` dengan `rincian.sebab = "VERIFIKASI"`, dan HP memakai menu cadangan (atlas).
 
 ## Blok belanja
 
@@ -20,7 +25,9 @@ Bila penjadwalan atau verifikator gagal, API menjawab 504 `SOLVER_LAMA` dengan `
 | Telur dibuang, ada kulkas | 1, 3, 5 | 2, 2, dan 3 hari |
 | Telur dibuang, tanpa kulkas | 1, 3, 5, 7 | 2, 2, 2, dan 1 hari |
 
-Sebuah resep hanya boleh dimasak pada hari ke-k sesudah belanja bila k tidak melebihi daya simpan **terpendek** bahannya. Kulkas tidak menghapus batas ini: ayam dan daging giling mentah hanya tahan 1–2 hari di kulkas, dan ikan berlemak seperti kembung dan lele 1–3 hari, menurut [foodsafety.gov](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts) (dibaca lewat hasil pencarian). Rancangan ini memakai 1–2 hari untuk semuanya. Hari sesudahnya mengandalkan telur. Karena itu yang menentukan jumlah hari belanja terutama telur, bukan kulkas; [buktinya di bawah](#hasil-spike).
+Sebuah resep hanya boleh dimasak pada hari ke-k sesudah belanja bila k tidak melebihi daya simpan **terpendek** bahannya. Kulkas tidak menghapus batas ini: ayam dan daging mentah hanya tahan 1–2 hari, dan ikan berlemak seperti kembung dan lele 1–3 hari ([foodsafety.gov](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts)).
+
+Rancangan ini memakai batas 1–2 hari untuk semuanya; hari berikutnya mengandalkan telur. Karena itu jumlah hari belanja ditentukan terutama oleh telur, bukan kulkas ([buktinya di bawah](#hasil-spike)).
 
 ## Satu porsi
 
@@ -66,9 +73,9 @@ Semua angka slot dan porsi ASUMSI, dicocokkan dengan pedoman PMBA. Pada spike de
 | Seng | ≤ 5 mg (6–11 bulan) atau 7 mg (12–23 bulan) per hari |
 | Pengulangan | tiap resep ≤ 2× seminggu, semua porsinya digabung |
 
-Menu kosong selalu memenuhi semua kendala keras, jadi model tidak pernah *infeasible*. Itu sebabnya status kelayakan wajib ada.
+Menu kosong selalu memenuhi semua kendala keras, jadi model tidak pernah mustahil (*infeasible*). Itu sebabnya status kelayakan wajib ada.
 
-**Tujuan leksikografis.** Tiap tahap dikunci sebelum tahap berikutnya, dengan toleransi kecil.
+**Urutan prioritas bertingkat (tujuan leksikografis).** Tiap tahap dikunci sebelum tahap berikutnya, dengan toleransi kecil.
 
 | Tahap | Minimalkan | Toleransi (ASUMSI) |
 |---|---|---|
@@ -77,18 +84,18 @@ Menu kosong selalu memenuhi semua kendala keras, jadi model tidak pernah *infeas
 | 3 | Kekurangan nutrien bermasalah: zat besi, seng, dan folat; ditambah kalsium untuk 12–23 bulan | 0,02 |
 | 4 | Biaya | |
 
-Tahap 1 mendapat 2 detik, tahap lain 0,8 detik (ASUMSI). Jika satu tahap kehabisan waktu, solusi tahap terakhir yang sah dipakai.
+Batas utama di setiap tahap dan pengecekan cadangan adalah jumlah langkah pencarian (`node_limit`, dikalibrasi di server demo pada tugas 3.3) agar masukan yang sama selalu memberi hasil sama (INV-08). Sebagai pengaman luar agar server tidak macet, dipasang batas waktu (`time_limit`): tahap 1 maks 2 detik, tahap 2–4 maks 0,8 detik (ASUMSI). Bila satu tahap terhenti karena batas langkah atau waktu, solusi tahap terakhir yang sah dipakai.
 
-**Jangan memutuskan "tidak cukup" dari solusi yang belum selesai.** Pada spike, tahap 1 yang dihentikan di 0,8 detik pernah berhenti di 24% energi, padahal dengan 4 detik kasus serupa mencapai 100%. Karena itu `TIDAK_LAYAK` dan `KATALOG_KURANG` hanya boleh diberikan bila solver membuktikannya. Waktu habis bukan bukti.
+**Jangan memutuskan "tidak cukup" dari solusi yang belum selesai.** Pada spike, tahap 1 yang dihentikan di 0,8 detik pernah berhenti di 24% energi, padahal dengan 4 detik kasus serupa mencapai 100%. Karena itu `TIDAK_LAYAK` dan `KATALOG_KURANG` hanya boleh diberikan bila solver membuktikannya. Terhenti karena batas langkah atau waktu bukan bukti.
 
 **Urutan keputusan di server:**
 
-1. Tahap 1 berjalan 2 detik. Bila energi dan protein ≥ 80%, lanjut ke tahap 2–4.
-2. Bila tidak, periksa apakah energi dan protein ≥ 80% mungkin **tanpa batas uang**, paling lama 1 detik. Solver menyatakan mustahil (`infeasible`) → `KATALOG_KURANG`.
-3. Cari biaya termurah yang mencapai 80%, dengan batas uang per belanja tetap berlaku, paling lama 3 detik:
+1. Tahap 1 berjalan sampai `node_limit` tahap 1 (pengaman waktu maks 2 detik). Bila energi dan protein ≥ 80%, lanjut ke tahap 2–4 (masing-masing memakai `node_limit` sendiri, pengaman waktu maks 0,8 detik).
+2. Bila tidak, periksa apakah energi dan protein ≥ 80% mungkin **tanpa batas uang** sampai `node_limit` cek katalog (pengaman waktu maks 1 detik). Solver menyatakan mustahil (*infeasible*) → `KATALOG_KURANG`.
+3. Cari biaya termurah yang mencapai 80%, dengan batas uang per belanja tetap berlaku, sampai `node_limit` biaya minimum (pengaman waktu maks 3 detik):
    - ketemu dan masih di dalam anggaran → pakai sebagai menu;
-   - mustahil, atau batas bawah biayanya (`mip_dual_bound`) di atas anggaran → `TIDAK_LAYAK`;
-   - selain itu → 504 `SOLVER_LAMA`, dan HP memakai atlas, yang dihitung saat build tanpa batas waktu.
+   - mustahil, atau batas bawah biayanya (`mip_dual_bound`) tersedia (tidak `None`) dan di atas anggaran → `TIDAK_LAYAK`;
+   - selain itu → 504 `SOLVER_LAMA`, dan HP memakai atlas (dihitung saat build dengan batas lebih longgar).
 
 ## Target harian
 
@@ -116,13 +123,15 @@ Energi non-ASI adalah kebutuhan total. Juknis pemantauan MP-ASI Kemenkes halaman
 
 Kekurangan folat dan kalsium ditampilkan tetapi tidak menurunkan status, karena sebagian besar datang dari ASI atau susu yang tidak tercatat.
 
-**`anggaran_minimum_rp`** adalah biaya termurah dari langkah 3, dibagi 7 lalu dibulatkan ke atas ke Rp500, **per hari**. Bila langkah itu belum menemukan solusi, nilainya `null` dan pesannya tanpa angka. Bila yang mengikat adalah uang per belanja, pesannya menyebut itu. Pada spike, hasilnya Rp6.500–15.500 per hari. Karena pencariannya dihentikan oleh waktu, angka ini batas atas, dan layar menulis "sekitar".
+**`anggaran_minimum_rp`** adalah biaya termurah dari langkah 3, dibagi 7 lalu dibulatkan ke atas ke Rp500, **per hari**. Bila belum ketemu solusi, nilainya `null` dan pesan tampil tanpa angka; bila yang mengikat adalah uang per belanja, itu yang disebut. Pada spike hasilnya Rp6.500–15.500 per hari. Karena pencarian dibatasi langkah atau waktu, angka ini batas atas, sehingga layar menulis "sekitar".
 
-**Pada spike dengan Rp18.000 per hari, tidak satu pun kasus mencapai `CUKUP`.** Anak ASI 6–11 bulan hanya mendapat 23–47% target zat besi; kelompok lain terhalang jumlah makan utama, hari tanpa hewani, atau seng. Jadi `SEBAGIAN` akan menjadi hasil yang biasa, dan kalimatnya harus tenang. Ini sejalan dengan draf, yang menyebut zat besi sulit terpenuhi dari pangan segar murah. Kalsium anak ASI 20–46% dari target. Uji ulang dengan nilai TKPI sebelum menetapkan ambang.
+**Pada spike dengan Rp18.000 per hari, belum ada kasus yang mencapai `CUKUP`.** Anak ASI 6–11 bulan hanya mendapat 23–47% zat besi dan 20–46% kalsium; kelompok lain terhalang jumlah makan utama, hari tanpa hewani, atau seng.
+
+Jadi `SEBAGIAN` adalah hasil yang wajar, sehingga kalimatnya harus tenang (sejalan dengan draf bahwa zat besi sulit penuh dari pangan segar murah). Uji ulang dengan nilai TKPI sebelum menetapkan ambang.
 
 ## Hasil spike
 
-Yang disimpan hanya model akhirnya, di [uji/solver/model.py](uji/solver/model.py). SciPy 1.18.1, HiGHS, mesin pengembang, satu utas per proses. Resep, gizi, dan harga **sintetis**; angka ini menguji struktur dan kecepatan, bukan kecukupan gizi.
+Yang disimpan hanya model akhirnya, di [uji/solver/model.py](uji/solver/model.py). SciPy 1.18.1, HiGHS (setelan bawaan), satu proses di laptop pengembang. Resep, gizi, dan harga **sintetis**; angka ini menguji struktur dan kecepatan, bukan kecukupan gizi.
 
 | Model | Kasus | Tanpa solusi | Melanggar batas | Waktu | Catatan |
 |---|---|---|---|---|---|
@@ -249,7 +258,7 @@ Untuk MVP, tiap bahan-kemasan diambil dari penawaran termurah yang berlaku. **Be
 
 ## Invarian
 
-Diperiksa verifikator pada setiap rencana, dan diuji dengan masukan acak di CI.
+Aturan mutlak yang tidak pernah boleh dilanggar hasil menu. Semua dicek ulang oleh verifikator terpisah pada setiap rencana dan diuji acak di CI.
 
 | ID | Invarian |
 |---|---|
@@ -267,7 +276,11 @@ Diperiksa verifikator pada setiap rencana, dan diuji dengan masukan acak di CI.
 | INV-12 | Resep sesuai kelompok usia dan tekstur; `CUKUP` hanya bila makan utama minimum terpenuhi setiap hari |
 | INV-13 | Minyak ≤ 10 g per hari; hati ≤ 8 g per sajian dan sekali seminggu |
 
-INV-08 tidak terjamin bila solver berhenti karena waktu, sebab hasilnya bergantung pada kecepatan mesin. Gunakan batas simpul (`node_limit`) sebagai pembatas utama, dan simpan **hasilnya saja** per kunci masukan. Kunci = SHA-256 dari kendala terurut ditambah versi katalog, harga, dan aturan. Setiap sesi tetap mendapat baris `rencana` sendiri, supaya ID milik sesi lain tidak pernah dikembalikan.
+**Cara menjaga hasil tetap sama (`INV-08`):**
+- Pakai batas langkah (`node_limit`, dipetakan SciPy `1.18.1` ke `mip_max_nodes` HiGHS) sebagai batas utama di tiap tahap dan pengecekan < 80% (dikalibrasi di tugas 3.3); `time_limit` hanya pengaman luar agar kecepatan CPU tidak mengubah hasil.
+- Periksa solusi lewat `r.x is not None`, bukan hanya `r.status in (0, 1)`: saat `node_limit` tercapai, SciPy `1.18.1` mengembalikan `status == 4` (HiGHS Status 16) meski solusi sah tetap ada di `r.x`. Jika `r.x is None`, `r.mip_dual_bound` juga `None` dan wajib dicek sebelum dibandingkan dengan anggaran.
+- Kirim kamus `options` baru di tiap panggilan (SciPy mengubahnya di tempat) dan jangan kirim `threads` (memicu `RuntimeWarning` dan bisa gagal dengan galat *global scheduler* HiGHS bila nilainya berbeda dari inisialisasi awal).
+- Simpan hasilnya saja per kunci masukan (SHA-256 dari kendala terurut ditambah versi katalog, harga, dan aturan); setiap sesi tetap mendapat baris `rencana` sendiri agar ID sesi lain tidak pernah keluar.
 
 ## Menjelaskan hasil ke pengasuh
 

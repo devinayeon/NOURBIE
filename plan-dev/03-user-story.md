@@ -1,6 +1,6 @@
 # 03. User Story
 
-Format kriteria terima: **Bila** kondisi, **ketika** tindakan, **maka** hasil. Setiap kriteria dapat diuji.
+**Inti untuk tim non-teknis:** Daftar cerita pemakaian dari sudut pengasuh, warung, petugas Puskesmas, dan tim, lengkap dengan syarat lulus yang bisa diuji (format: **Bila** kondisi, **ketika** tindakan, **maka** hasil).
 
 ## Epik 1: Mulai dan data anak
 
@@ -149,6 +149,6 @@ Sebagai pengembang, saya ingin pesan ke mitra selamat dari gangguan jaringan, su
 
 ### US-21 Menarik aturan yang salah (F-18, P0)
 Sebagai penanggung jawab klinis, saya ingin mengganti aturan tanpa menunggu semua orang memasang APK baru, supaya kesalahan tidak bertahan.
-- Bila paket baru gagal pemeriksaan checksum atau skema, maka HP tetap memakai paket lama.
+- Bila paket baru gagal pemeriksaan kode cek berkas (checksum) atau skema, maka HP tetap memakai paket lama.
 - Setiap hasil penapisan menyimpan versi aturannya.
 - Bila versi aplikasi di bawah versi minimum, maka menyusun menu terkunci, tetapi tanda bahaya tetap berjalan.

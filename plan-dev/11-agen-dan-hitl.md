@@ -1,14 +1,16 @@
 # 11. Agen AI dan Gerbang Persetujuan
 
+**Inti untuk tim non-teknis:** AI hanya menerjemahkan kalimat pengasuh di "Ubah menu" menjadi perubahan aturan (misalnya "tanpa ikan"). AI tidak menghitung gizi, tidak menghitung harga, tidak bisa menghapus alergi, dan tidak bisa mengirim pesanan atau rujukan. Semua keputusan uang dan pengiriman data ada di tangan pengasuh lewat dua layar persetujuan terpisah (*human-in-the-loop* / HITL).
+
 ## Pembagian peran
 
 | Pekerjaan | Dikerjakan oleh |
 |---|---|
-| Triase, z-score, izin menu | Kode (`packages/klinis`) |
-| Memilih resep, menghitung uang dan gizi | Solver |
-| Kalimat tindak lanjut dan isi rujukan | Templat |
-| Mengubah kalimat bebas pengasuh menjadi kendala | **LLM** |
-| Menyetujui, membelanjakan uang, mengirim data | **Pengasuh** |
+| Cek bahaya, z-score, izin menu | Kode di HP (`packages/klinis`) |
+| Pilih resep, hitung uang dan gizi | Mesin menu (solver) |
+| Kalimat tindak lanjut dan isi rujukan | Templat tetap |
+| Ubah kalimat bebas pengasuh menjadi perubahan aturan | **AI (LLM)** |
+| Setujui, belanjakan uang, kirim data | **Pengasuh** |
 
 ## Agen "Ubah menu" (F-09)
 
@@ -35,7 +37,7 @@ flowchart TD
 | `susun_ulang` | tanpa masukan bebas | Memakai penyusun menu yang sama dengan `POST /v1/rencana` |
 | `bandingkan` | dua ID rencana milik sesi ini | Hitungan kode |
 
-Maksimal tiga panggilan alat, 8 detik total. Saringan kata tanda bahaya berjalan **di HP sebelum teks dikirim**, supaya "anak lemas sekali" membuka S-02 walau tanpa sinyal. Server memeriksanya lagi. Kuota diperiksa di server.
+Maksimal tiga panggilan alat, total 8 detik. Bawaan adaptor memakai SDK `anthropic` (`2.25.0`) dengan model `claude-haiku-5-5`, pemanggilan alat terstruktur (`tools`), dan batas waktu per panggilan; penyedia AI bisa ditukar lewat antarmuka `Penafsir` ([ADR-06](06-arsitektur.md#keputusan-arsitektur)). Saringan kata tanda bahaya berjalan **di HP sebelum teks dikirim**, supaya "anak lemas sekali" membuka S-02 walau tanpa sinyal. Server memeriksanya lagi. Kuota diperiksa di server.
 
 ### Jenis perubahan
 
@@ -122,9 +124,11 @@ Satu transaksi: kunci sesi → cari kunci idempotensi → periksa → simpan per
 
 ## Pengiriman webhook
 
-1. Pekerja mengambil baris dengan `FOR UPDATE SKIP LOCKED` dan sewa 30 detik. Batas waktu HTTP 10 detik, lebih pendek dari sewanya.
+Webhook adalah pesan otomatis dari server ke sistem warung atau Puskesmas setelah pengasuh menekan setuju.
+
+1. Pekerja mengambil antrean dengan `FOR UPDATE SKIP LOCKED` (mengunci baris agar tidak diproses ganda) dan sewa 30 detik. Batas waktu HTTP 10 detik, lebih pendek dari sewanya.
 2. Kirim isi tipis: jenis, kode, versi, tautan mitra. Tanpa data anak.
-3. Token tautan = HMAC-SHA256(rahasia server, `event_id`). Database hanya menyimpan hash-nya, dan percobaan ulang menghasilkan tautan yang sama.
+3. Token tautan = tanda tangan digital HMAC-SHA256(rahasia server, `event_id`). Database hanya menyimpan hash-nya, dan percobaan ulang menghasilkan tautan yang sama.
 4. Tanda tangan HMAC-SHA256 atas `waktu.event_id.isi`, kunci berbeda per penerima, dibuat ulang pada tiap percobaan supaya waktunya tidak basi.
 5. Penerima menolak selisih waktu > 5 menit. `event_id` yang sudah diterima dijawab **200 tanpa diproses lagi**; menjawab galat akan membuat pengirim mengulang terus.
 6. Coba ulang setelah 5 detik, 30 detik, 2 menit, 10 menit (ASUMSI). Galat 4xx selain 408 dan 429 langsung `MATI`.

@@ -1,6 +1,6 @@
 # 15. Rencana Bangun
 
-Tenggat lomba 1 Desember 2027, dan tim berisi 4 orang. Untuk mulai bekerja, langsung ke [papan tugas](#papan-tugas).
+**Inti untuk tim non-teknis:** Dokumen ini adalah peta kerja 4 orang sampai 1 Desember 2027, lengkap dengan urutan tugas, skenario demo panggung, dan rencana bila waktu menipis. Untuk mulai bekerja, langsung ke [papan tugas](#papan-tugas).
 
 ## Urutan
 
@@ -21,7 +21,7 @@ flowchart LR
 
 | # | Fase | Ukuran | Selesai bila |
 |---|---|---|---|
-| 1 | Fondasi dan data | L | CI hijau; kontrak menghasilkan tipe TS; tabel WHO terimpor dengan checksum; server menyajikan paket data; 20 bahan punya nilai TKPI bersumber dan 12 resep per kelompok usia; `POST /v1/sesi` dan `GET /v1/paket` berjalan; kerangka Expo dengan SQLite; satu rencana contoh sebagai data uji; APK kosong terpasang di HP nyata |
+| 1 | Fondasi dan data | L | CI hijau (`expo lint`, `ruff`); kontrak `@hey-api/openapi-ts` (TS + Zod v4); WHO ber-checksum; 20 bahan TKPI + 12 resep/usia; `/v1/sesi` & `/v1/paket`; Expo SDK 58 (React) + `SQLiteProvider`; 1 rencana contoh; APK kosong jalan di HP |
 | 2 | Mesin klinis | M | V1–V35 lulus; HP membaca paket bawaan tanpa sinyal; `periksaRencana` lulus pada rencana contoh; aturan dibaca ahli gizi |
 | 3 | Mesin optimasi | L | US-19, kecuali penolakan persetujuan (di 5a); INV-01 sampai INV-13 lulus dengan 40 bahan dan 21 resep per kelompok usia; waktu terukur di server demo; atlas terbentuk |
 | 4 | Alur utama HP | L | US-01 sampai US-05, US-07 sampai US-09, dan US-18 lulus dalam mode pesawat dan daring, kecuali soal pesanan (di 5b) |
@@ -30,7 +30,9 @@ flowchart LR
 | 6 | Agen "Ubah menu" | M | US-10; kumpulan emas melewati ambang; tombol cepat berfungsi saat LLM mati |
 | 7 | Pengerasan dan rilis | M | US-17 dan US-21; S-01 sampai S-23 dan M-01 diperiksa di HP nyata; skrip demo berjalan tiga kali berturut tanpa galat, termasuk mode pesawat |
 
-**Jalur kritis adalah data di fase 1, bukan kode.** Nilai TKPI, resep per usia, dan pengesahan ahli gizi butuh manusia dan tidak bisa dipercepat dengan menambah pengembang. Syarat kurasi resep yang mudah terlewat, untuk fase 3 (tugas 3.4): **resep utama yang bebas telur, ikan, sapi, dan kedelai, minimal 7 untuk 6–8 bulan dan 11 untuk 9–11 serta 12–23 bulan** (anak ASI; anak non-ASI butuh 11 dan 14). Tanpa itu, anak dengan empat alergi tersebut hanya mendapat `KATALOG_KURANG` ([alasannya](10-mesin-optimasi.md#hasil-spike)). US-14 (titip kader) adalah P1, di luar fase ini.
+**Jalur kritis adalah data di fase 1, bukan kode.** Nilai TKPI, resep per usia, dan pengesahan ahli gizi butuh kerja manusia dan tidak bisa dipercepat dengan menambah pengembang. US-14 (titip kader) adalah P1, di luar fase ini.
+
+**Syarat kurasi resep yang mudah terlewat (tugas 3.4):** sediakan resep utama bebas telur, ikan, sapi, dan kedelai minimal **7 resep** untuk 6–8 bulan dan **11 resep** untuk 9–23 bulan (anak ASI; non-ASI butuh 11 dan 14). Tanpa itu, anak dengan empat alergi hanya mendapat `KATALOG_KURANG` ([alasannya](10-mesin-optimasi.md#hasil-spike)).
 
 ## Pembagian peran yang disarankan
 
@@ -73,16 +75,16 @@ Nomor di kolom "Orang" mengikuti [pembagian peran](#pembagian-peran-yang-disaran
 |---|---|---|---|---|---|---|
 | 0.1 | Perbaiki draf proposal | 4 | | 17 Jan | [00](00-temuan-draf.md) | Baris 1 sampai 3 di [README](README.md#yang-wajib-diselesaikan-sebelum-mengirim-proposal) masuk ke draf |
 | 0.2 | Dapatkan panduan dan kriteria lomba | 4 | | 10 Jan | [01](01-prd.md#pertanyaan-terbuka) | Kriteria nilai, bentuk berkas, dan cara juri mencoba aplikasi tertulis di 01 |
-| 1.1 | Repo, CI, `docker compose` | 2 | | 10 Jan | [06](06-arsitektur.md#struktur-repo) | CI hijau pada repo kosong |
-| 1.2 | Kerangka Expo, empat tab, SQLite | 1 | 1.1 | 7 Feb | [05](05-user-flow.md#rute-expo-router), [hp.sql](skema/hp.sql), [uji/](uji/README.md) | APK kosong terpasang di HP nyata; 22 uji di `uji_hp.py` lulus di repo |
-| 1.3 | PostgreSQL dan migrasi | 2 | 1.1 | 31 Jan | [server.sql](skema/server.sql), [07](07-skema-data.md), [uji/](uji/README.md) | 27 uji di `uji_server.mjs` ditulis ulang di pytest dan lulus |
-| 1.4 | Endpoint sesi (buat dan hapus) dan paket | 2 | 1.3 | 28 Feb | [08](08-kontrak-api.md) | Tipe TypeScript terbentuk dari OpenAPI; `DELETE /v1/sesi` menghapus semua turunannya |
+| 1.1 | Repo (`Node 22.18+/24.3+`, `Python 3.12+`, `pnpm` `nodeLinker: hoisted`), CI (`expo lint`, `ruff`), `docker compose` | 2 | | 10 Jan | [06](06-arsitektur.md#struktur-repo) | CI hijau pada repo kosong |
+| 1.2 | Kerangka Expo SDK 58 (React), empat tab, SQLite (`SQLiteProvider`), dan paket inti di [06](06-arsitektur.md#frontend-react) | 1 | 1.1 | 7 Feb | [05](05-user-flow.md#rute-expo-router), [hp.sql](skema/hp.sql), [uji/](uji/README.md) | APK kosong terpasang di HP nyata; 22 uji di `uji_hp.py` lulus di repo |
+| 1.3 | PostgreSQL (`psycopg[binary]` v3), SQLAlchemy Core sinkron (`create_engine`), dan migrasi Alembic | 2 | 1.1 | 31 Jan | [server.sql](skema/server.sql), [06](06-arsitektur.md#keputusan-arsitektur), [07](07-skema-data.md), [uji/](uji/README.md) | 27 uji `uji_server.mjs` lulus di pytest; pola rute `def` sinkron + `async def` khusus solver/AI (`ADR-11`) aktif |
+| 1.4 | Endpoint sesi (buat dan hapus) dan paket, kontrak `@hey-api/openapi-ts` | 2 | 1.3 | 28 Feb | [08](08-kontrak-api.md) | Tipe TS dan skema Zod v4 terbentuk otomatis dari OpenAPI 3.1; `DELETE /v1/sesi` menghapus semua turunannya |
 | 1.5 | Impor tabel WHO | 3 | | 17 Jan | [09](09-mesin-klinis.md#perhitungan), [uji/](uji/README.md#tabel-who) | 20 baris acak cocok dengan berkas asli |
 | 1.6 | Nilai gizi [20 bahan pertama](10-mesin-optimasi.md#katalog-40-bahan) dari TKPI dan sumber kedua | 3 | | 31 Jan | [10](10-mesin-optimasi.md#katalog-40-bahan) | Tiap angka punya sumber; folat terisi; izin memuat nilai TKPI di repo publik sudah ditanyakan |
 | 1.7 | 12 resep per kelompok usia: 8 utama, 4 selingan | 3 | 1.6 | 28 Feb | [10](10-mesin-optimasi.md#satu-porsi), [09](09-mesin-klinis.md#gerbang-pangan-menurut-usia) | Takaran sendok dan gram terisi; tanpa gula dan garam tambahan; resep 6–8 bulan minimal 75 kkal |
 | 1.8 | Harga sintetis enam warung | 3 | 1.6 | 14 Feb | [10](10-mesin-optimasi.md#enam-pedagang-sintetis) | Tiap bahan punya minimal satu kemasan |
 | 1.9 | Cari ahli gizi pendamping | 3 | | 31 Jan | [Pertanyaan untuk ahli](09-mesin-klinis.md#pertanyaan-untuk-ahli) | Ada nama dan jadwal |
-| 1.10 | Token warna dan komponen dasar | 4 | 1.2 | 28 Feb | [12](12-desain-ui.md) | Terbaca pada huruf 200% |
+| 1.10 | Token warna (`StyleSheet`), `expo-image` SVG, dan komponen dasar | 4 | 1.2 | 28 Feb | [12](12-desain-ui.md) | Terbaca pada huruf 200%; uji komponen pakai `jest-expo` + RNTL v14 + `test-renderer` |
 | 1.12 | Gambar layar utama S-01 sampai S-15, S-18 sampai S-21, S-23 | 4 | | 31 Jan | [05](05-user-flow.md#naskah-layar), [12](12-desain-ui.md) | Seluruh tim menyepakati gambarnya. S-16, S-17, S-22, dan M-01 menyusul sebelum tugasnya |
 | 1.11 | Satu rencana contoh dalam JSON | 3 | 1.7, 1.8 | 7 Mar | [08](08-kontrak-api.md#post-v1rencana) | Dipakai uji fase 2 dan 5a |
 | 1.13 | Pemuat data dan pembentuk paket | 2 | 1.3, 1.6, 1.7, 1.8 | 7 Mar | [07](07-skema-data.md), [08](08-kontrak-api.md) | Bahan, resep, dan harga dari `data/` masuk ke database; bahan tanpa nilai gizi bersumber ditolak (US-19); empat paket selain atlas terbentuk dengan SHA-256 |
@@ -104,7 +106,7 @@ Nomor di kolom "Orang" mengikuti [pembagian peran](#pembagian-peran-yang-disaran
 |---|---|---|---|---|---|---|
 | 3.1 | Penyaringan dan model MILP | 2 | 1.7, 1.8, 1.13 | 28 Mar | [10](10-mesin-optimasi.md#formulasi), [model.py](uji/solver/model.py) | Menu keluar untuk anak contoh A |
 | 3.2 | Penjadwalan dan verifikator | 2 | 3.1 | 25 Apr | [10](10-mesin-optimasi.md#invarian) | INV-01 sampai INV-08, INV-11, dan INV-13 lulus; INV-12 untuk resep dan tekstur |
-| 3.3 | Status kelayakan dan `POST /v1/rencana` | 2 | 3.2, 1.4, 3.7 | 9 Mei | [10](10-mesin-optimasi.md#status-kelayakan-ambang-asumsi) | INV-09, INV-10, dan syarat `CUKUP` di INV-12 lulus; waktu terukur di server demo; harga kedaluwarsa tidak dipakai (US-19) |
+| 3.3 | Status kelayakan, utas terbatas solver (`ADR-11`), dan `POST /v1/rencana` | 2 | 3.2, 1.4, 3.7 | 9 Mei | [10](10-mesin-optimasi.md#status-kelayakan-ambang-asumsi), [06](06-arsitektur.md#keputusan-arsitektur) | INV-09, INV-10, dan syarat `CUKUP` (INV-12) lulus; rute web tetap responsif saat solver jalan; `node_limit` semua tahap terkalibrasi di server demo; harga basi ditolak (US-19) |
 | 3.4 | Genapi 40 bahan dan 21 resep per kelompok usia | 3 | 1.7, 1.8 | 9 Mei | [10](10-mesin-optimasi.md#katalog-40-bahan) | 20 bahan baru punya nilai bersumber dan minimal satu kemasan berharga; 14 resep utama dan 7 selingan; syarat resep bebas empat alergen terpenuhi |
 | 3.5 | Atlas menu cadangan beserta paketnya, dan ukur ulang solver dengan 40 bahan | 2 | 3.3, 3.4 | 23 Mei | [06](06-arsitektur.md#atlas-menu-cadangan-di-apk) | Paket atlas ada di APK; INV lulus lagi dengan 40 bahan; p95 di bawah 5 detik |
 | 3.6 | `tools/ubah_harga.py` | 3 | 1.13, 3.3 | 23 Mei | [10](10-mesin-optimasi.md#enam-pedagang-sintetis) | Menu baru memakai harga baru |
@@ -147,7 +149,7 @@ Nomor di kolom "Orang" mengikuti [pembagian peran](#pembagian-peran-yang-disaran
 | 6.2 | 60 kalimat uji beserta jawaban benarnya | 3 | | 6 Jun | [11](11-agen-dan-hitl.md#evaluasi) | Dibaca orang kedua |
 | 6.3 | Ubah menu: S-12 | 1 | 4.6, 6.1 | 19 Sep | [05](05-user-flow.md#naskah-layar) | US-10; tombol cepat jalan tanpa AI |
 | 7.1 | Privasi dan hapus data: S-17 | 4 | 5b.3 | 5 Sep | [13](13-keamanan-privasi.md#hapus-data) | US-17, termasuk aplikasi dimatikan di tengah penghapusan |
-| 7.2 | Keystore, akun pengembang Android, dan APK bertanda tangan di GitHub Release | 1 | 1.2 | 5 Sep | [13](13-keamanan-privasi.md#rilis-apk) | Nama paket terdaftar; keystore punya satu cadangan luring; tidak ada rahasia di APK; pasang bersih dan perbarui berhasil di HP yang bukan milik tim |
+| 7.2 | Keystore, akun pengembang Android, `expo-build-properties`, dan APK bertanda tangan di GitHub Release | 1 | 1.2 | 5 Sep | [13](13-keamanan-privasi.md#rilis-apk) | Nama paket terdaftar; keystore cadangan luring; `allowBackup: false`, `dataExtractionRules` (SQLite + `SecureStore`), R8, HTTPS saja, dan ABI aktif; bebas rahasia; pasang bersih & perbarui sukses di HP luar tim |
 | 7.5 | Pembaruan paket dan penarikan aturan | 4 | 1.13, 4.5 | 19 Sep | [04](04-fitur-dan-alur.md#f-18-paket-data-berversi-dan-rilis-apk) | US-21 |
 | 7.6 | Tanyakan izin etik dan rekrut lima pengasuh | 3 | 0.2 | 25 Jul | [14](14-rencana-uji.md#uji-pemahaman) | Lima nama bersedia; jawaban soal izin etik tertulis |
 | 7.3 | Uji pemahaman lima pengasuh | 3 | 5b.3, 7.6 | 3 Okt | [14](14-rencana-uji.md#uji-pemahaman) | Empat dari lima paham |

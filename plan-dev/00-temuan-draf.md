@@ -1,6 +1,6 @@
 # 00. Temuan atas Draf
 
-Draf diperiksa terhadap sumber aslinya dan diuji dengan solver sungguhan. Tabel ini memuat hal yang mengubah rancangan. Setiap temuan punya keputusan.
+**Inti untuk tim non-teknis:** Draf proposal lomba diperiksa terhadap tabel resmi WHO, aturan Kemenkes, dan uji mesin menu sungguhan. Tabel ini merangkum 18 koreksi penting agar klaim proposal dan aplikasi tetap akurat.
 
 ## Ringkasan
 
@@ -94,12 +94,14 @@ Draf meminta kekurangan nutrien bersifat lunak, dan itu benar. Yang belum ditent
 <a id="k-07"></a>
 ### K-07. LP atau MILP
 
-Syarat "minimal dua jenis" memerlukan variabel biner, dan kemasan memerlukan bilangan bulat. Pakai `scipy.optimize.milp`. Istilah *goal programming* di proposal tetap benar; sebutkan "MILP leksikografis".
+Syarat "minimal dua jenis" membutuhkan pilihan ya/tidak (biner), dan kemasan warung harus bilangan bulat. Hitungan linear biasa (LP) tidak cukup; sistem memakai `scipy.optimize.milp` (MILP, mesin hitung bilangan bulat). Istilah *goal programming* di proposal tetap benar; sebutkan "MILP leksikografis" (prioritas bertingkat).
 
 <a id="k-08"></a>
 ### K-08. Hati ayam dan vitamin A
 
-Batas atas vitamin A praform untuk 0–12 bulan dan 1–3 tahun adalah 600 mcg per hari (Linus Pauling Institute, merujuk IOM). Hati ayam menurut TKPI sekitar 4.957 mcg per 100 g (sumber sekunder, PERLU VERIFIKASI). Maka 25 g ≈ 1.240 mcg. Minyak sawit terfortifikasi menambah vitamin A praform juga, sekitar 13,5 mcg per gram (PERLU VERIFIKASI). Komite toksikologi Inggris juga menyarankan paling banyak satu porsi hati per minggu untuk anak di atas 6 bulan.
+Batas atas vitamin A praform (bentuk aktif dari hewani dan fortifikasi) untuk usia 0–3 tahun adalah 600 mcg per hari (Linus Pauling Institute, merujuk IOM).
+
+Hati ayam menurut TKPI sekitar 4.957 mcg per 100 g (sumber sekunder, PERLU VERIFIKASI), sehingga 25 g ≈ 1.240 mcg. Minyak sawit terfortifikasi menambah ~13,5 mcg per gram (PERLU VERIFIKASI), dan komite toksikologi Inggris menyarankan maksimal satu porsi hati per minggu untuk anak > 6 bulan.
 
 **Keputusan.** Batas keras harian 600 mcg, dihitung dari hati, telur, dan minyak. Hati maksimal 8 g per sajian, sekali seminggu: 8 g ≈ 397 mcg, ditambah 10 g minyak ≈ 135 mcg dan satu telur ≈ 30 mcg, masih di bawah 600. Dengan 12 g, sepuluh dari 162 kasus uji melewati batas. Hitung ulang setelah nilai TKPI diverifikasi.
 
@@ -135,7 +137,9 @@ Warung menjual butir, ikat, dan ekor. Rencana gram pecahan senilai Rp24.985 per 
 
 Rp121.800 sekaligus berat bagi keluarga berpenghasilan harian, dan ikan tidak tahan tujuh hari tanpa kulkas.
 
-**Keputusan.** Pengasuh mengisi uang per belanja dan punya kulkas atau tidak. Belanja hari 1 dan 4, ikan dan ayam dimasak pada hari belanja, dan telur mengisi hari lain. Kulkas pun hanya menahan ikan dan ayam mentah 1–2 hari. Bila telur dibuang, belanja menjadi 3× dengan kulkas atau 4× tanpa kulkas. Spike menunjukkan alasannya: tanpa kulkas dan tanpa telur, dua kali belanja menyisakan 5 dari 7 hari tanpa pangan hewani; empat kali belanja menurunkannya menjadi 3–4. Bila telur boleh, belanja 4× justru memperburuk menu keluarga beranggaran rendah.
+**Keputusan.** Pengasuh mengisi uang per belanja dan status kulkas. Jadwal normal: belanja hari 1 dan 4; ikan dan ayam dimasak pada hari belanja (di kulkas pun hanya tahan 1–2 hari), sedangkan telur mengisi hari lain.
+
+Bila telur dibuang, belanja menjadi 3× (ada kulkas) atau 4× (tanpa kulkas). Hasil spike: tanpa kulkas dan tanpa telur, belanja 2× menyisakan 5 hari tanpa hewani, sedangkan 4× menurunkannya jadi 3–4 hari; sebaliknya, bila telur boleh, belanja 4× justru merugikan keluarga beranggaran rendah.
 
 <a id="k-13"></a>
 ### K-13. Di mana agen AI berguna

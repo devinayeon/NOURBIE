@@ -1,5 +1,7 @@
 # 12. Desain UI
 
+**Inti untuk tim non-teknis:** Dokumen ini berisi panduan tampilan layar, warna, huruf, grafik, dan maskot agar aplikasi mudah dibaca pengasuh di HP murah dan di bawah sinar matahari.
+
 Gambar semua layar ada di Figma, berkas **UI Buna**, halaman **NOURBIE UI**, bagian [Draft](https://www.figma.com/design/P0eAykTNk5Ib7wjvfrB51g/UI-Buna?node-id=110-1546). Isinya 72 gambar layar dan keadaannya, tiga contoh huruf 200%, pustaka komponen, variabel warna, gaya huruf, dan prototipe yang bisa diketuk. Dokumen ini menjelaskan aturan di balik gambar itu. Bila keduanya berbeda, ikuti gambarnya, lalu perbaiki dokumen ini.
 
 ## Arah
@@ -25,7 +27,7 @@ Mode terang saja untuk MVP. Hijau, kuning, dan putih adalah warna utama. Warna l
 
 ### Token
 
-Nama token sama dengan nama variabel di koleksi **NOURBIE** di Figma. Kontras dihitung dengan rumus WCAG terhadap `Tinta/1`, kecuali disebut lain.
+Nama token sama dengan nama variabel di koleksi **NOURBIE** di Figma. Kontras dihitung dengan standar keterbacaan WCAG terhadap `Tinta/1`, kecuali disebut lain.
 
 | Token | Nilai | Tugas | Kontras |
 |---|---|---|---|
@@ -70,7 +72,7 @@ Kode memakai variabel berawalan `Peran/`, misalnya `Peran/Aksi utama` dan `Peran
 
 ## Huruf, jarak, bentuk
 
-Huruf: **Plus Jakarta Sans**, dibuat untuk Kota Jakarta oleh Tokotype. Hurufnya bulat dan lebar, jadi tetap terbaca pada ukuran 14. Muat berkas per ketebalan (500, 600, 700, 800) lewat `expo-font`.
+Huruf: **Plus Jakarta Sans**, dibuat untuk Kota Jakarta oleh Tokotype. Hurufnya bulat dan lebar, jadi tetap terbaca pada ukuran 14. Tanam berkas per ketebalan (500, 600, 700, 800) saat bangun APK lewat plugin konfigurasi `expo-font` di `app.json` (cara resmi Expo SDK 58 untuk Android agar tidak ada kedip huruf dan langsung jalan tanpa sinyal).
 
 | Gaya | Ukuran/baris | Tebal | Dipakai untuk |
 |---|---|---|---|
@@ -89,7 +91,7 @@ Kolom harga dan berat memakai `fontVariant: ['tabular-nums']` supaya angkanya se
 |---|---|
 | Jarak | 4, 8, 12, 16, 20, 24, 32 |
 | Lengkung | 14 untuk benda kecil, 16 untuk kolom isian, 20 untuk tombol, 28 untuk kartu, 32 untuk lembar |
-| Target sentuh | minimal 48 × 48 dp, jarak antartarget 8 dp |
+| Target sentuh | minimal 48 × 48 dp (satuan ukuran layar Android), jarak antartarget 8 dp |
 | Tombol utama | tinggi 56 dp, selebar layar dikurangi 20 dp tiap sisi, di bawah layar |
 
 Tidak ada kotak teks bertinggi tetap.
@@ -211,7 +213,7 @@ Kolom Figma adalah nama di bagian [Komponen](https://www.figma.com/design/P0eAyk
 | `PenandaContoh` | Pita ungu | semua | "Data contoh · Keluar", tampil bila data contoh |
 | `PeringatanBahan` | Baris hitam | semua tab | "Jangan berikan {bahan} kepada anak." |
 
-Komponen dasar ada di `components/ui`. Gabungan yang dipakai dua layar atau lebih ada di `components/blocks`. Ilustrasi (42 ikon, 23 bahan, 8 hidangan, 19 pose maskot) diekspor dari Figma sebagai SVG, satu berkas satu gambar.
+Komponen dasar ada di `components/ui`, memakai `StyleSheet` dan token di `theme/`. Gabungan yang dipakai dua layar atau lebih ada di `components/blocks`. Ilustrasi diam (42 ikon, 23 bahan, 8 hidangan, 19 pose maskot) diekspor dari Figma sebagai SVG satu berkas satu gambar, lalu ditampilkan lewat `expo-image` agar ringan dan tersimpan otomatis di memori Android. Grafik yang berubah ikut angka (`BusurKenaikan`, `GrafikBerat`, `BatangUang`, dacin, manik, koin) tetap memakai `react-native-svg`.
 
 **Tombol tidak pernah mati tanpa penjelasan.** Tombol yang syaratnya belum terpenuhi tetap bisa ditekan, lalu fokus pindah ke isian yang kurang dan kalimatnya tampil, misalnya "Jawab dulu pertanyaan alergi." Pengecualian: tombol yang sedang mengirim.
 

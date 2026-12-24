@@ -1,10 +1,10 @@
 # 01. PRD: NOURBIE
 
-Jawaban atas pertanyaan PRD diambil dari draf ide. Bagian yang tidak terjawab di draf ditulis sebagai ASUMSI atau pertanyaan terbuka.
+**Inti untuk tim non-teknis:** Dokumen ini merangkum masalah yang diselesaikan NOURBIE, siapa penggunanya, fitur yang dibuat dan tidak dibuat, serta ukuran keberhasilannya. Bagian yang belum dijawab draf ditandai ASUMSI atau pertanyaan terbuka.
 
 ## Pernyataan masalah
 
-Pengasuh anak 6–23 bulan dari keluarga desil 1–4 pulang dari Posyandu dengan tanda "T" di KMS tanpa tahu harus memasak apa dengan uang yang ada. Brosur tidak mengikuti harga pasar, dan chatbot bisa mengarang takaran. Jika dibiarkan, berat yang tidak naik dapat berlanjut menjadi stunting, yang jauh lebih sulit dipulihkan setelah usia dua tahun.
+Pengasuh anak 6–23 bulan dari keluarga desil 1–4 (40% berpenghasilan terendah) pulang dari Posyandu dengan tanda "T" di KMS tanpa tahu harus memasak apa sesuai uang belanja. Brosur tidak mengikuti harga pasar, dan chatbot bisa mengarang takaran. Jika dibiarkan, berat tidak naik dapat berlanjut menjadi stunting yang jauh lebih sulit dipulihkan setelah usia dua tahun.
 
 ## Bukti
 
@@ -15,7 +15,7 @@ Pengasuh anak 6–23 bulan dari keluarga desil 1–4 pulang dari Posyandu dengan
 
 ## Solusi yang diusulkan
 
-Aplikasi Android yang menapis pertumbuhan di HP, menampilkan tindak lanjut yang jelas, menyusun menu 7 hari dari resep yang sudah dikurasi sesuai anggaran, alergi, dan harga warung, lalu meminta persetujuan terpisah untuk prapesan dan rujukan. Pendekatan ini dipilih karena hitungan klinis dan biaya dapat diperiksa ulang, sesuatu yang tidak bisa dijamin oleh jawaban bebas model bahasa.
+Aplikasi Android yang menapis pertumbuhan di HP, menampilkan arahan tindak lanjut, menyusun menu 7 hari dari resep terkurasi sesuai anggaran, alergi, dan harga warung, lalu meminta persetujuan terpisah untuk prapesan dan rujukan. Hitungan klinis dan biaya dapat diperiksa ulang secara pasti, berbeda dari jawaban bebas AI.
 
 ## Hipotesis utama
 
@@ -43,7 +43,7 @@ Kami percaya menu berbiaya pasti yang bisa langsung dipesan akan membantu pengas
 | Triase cocok dengan vektor uji | 100% | Vektor di [09-mesin-klinis.md](09-mesin-klinis.md) |
 | Tindakan keluar tanpa persetujuan | 0 | Uji API dan database |
 | Waktu alur pertama, dari layar berat (S-04) sampai persetujuan | < 120 detik | Stopwatch pada uji pengguna, HP murah; peserta mengisi data anak fiktif, bukan memakai "Coba contoh" |
-| Waktu sistem menyusun menu | p95 < 5 detik; HP pindah ke menu cadangan setelah 7 detik | Log durasi |
+| Waktu sistem menyusun menu | p95 < 5 detik (95% percobaan di bawah 5 detik); HP pindah ke menu cadangan setelah 7 detik | Log durasi |
 | Naskah tindak lanjut dipahami | 4 dari 5 pengasuh | Uji pengguna |
 | Dampak pada anak | Belum ditetapkan; MVP tidak mengklaimnya | Pilot: proporsi anak berstatus T yang kembali N pada timbang berikutnya, dibanding kelompok pembanding |
 
@@ -101,6 +101,8 @@ Draf menjanjikan ekonomi dua sisi, tetapi tidak menyebut siapa menjalankan sisi 
 
 ## Kemampuan inti (MoSCoW)
 
+Pengelompokan prioritas: **Must** = wajib untuk demo, **Should** = penting bila sempat, **Could** = opsional nanti, **Won't** = sengaja tidak dibuat.
+
 | Prioritas | Kemampuan | Alasan |
 |---|---|---|
 | Must | Penapisan dan arahan tindak lanjut di HP | Inti keselamatan |
@@ -131,7 +133,7 @@ Mesin klinis dan solver sudah dibuktikan lewat spike. Yang belum terbukti adalah
 | Resep dan data gizi terlambat | Tinggi | Mulai pada fase pertama, paralel dengan kode |
 | Aturan klinis tidak disahkan | Sedang | Tandai ASUMSI, mode demo, jangan klaim siap pakai |
 | Server atau LLM mati saat demo | Sedang | Atlas di APK, tombol pengganti agen |
-| Solver lambat dengan 40 bahan | Sedang | Batas waktu per tahap, atlas, ukur ulang |
+| Solver lambat dengan 40 bahan | Sedang | Batas langkah (`node_limit`) dan waktu pengaman per tahap, atlas, ukur ulang |
 | APK ditolak HP juri karena pengembangnya tidak terdaftar | Sedang | Daftarkan akun pengembang; lihat [13](13-keamanan-privasi.md#verifikasi-pengembang-android) |
 
 ## Fase pembangunan

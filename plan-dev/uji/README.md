@@ -1,6 +1,8 @@
 # Uji rancangan
 
-Kode di folder ini menguji **rancangannya**, sebelum ada kode aplikasi. Pindahkan ke repo aplikasi saat mengerjakan tugas 1.2 (`uji_hp.py`), 1.3 (`uji_server.mjs`), dan 2.3 (`klinis/`).
+**Inti untuk tim non-teknis:** Folder ini berisi skrip pengujian otomatis untuk membuktikan struktur database, aturan kesehatan anak, dan mesin hitung menu sudah berjalan benar sebelum aplikasi dibangun.
+
+Pindahkan ke repo aplikasi saat mengerjakan tugas 1.2 (`uji_hp.py`), 1.3 (`uji_server.mjs`), dan 2.3 (`klinis/`).
 
 | Berkas | Yang diuji | Cara menjalankan |
 |---|---|---|
@@ -10,7 +12,7 @@ Kode di folder ini menguji **rancangannya**, sebelum ada kode aplikasi. Pindahka
 | `klinis/uji_acak.py` | Sifat aturan triase pada anak acak, lalu disimpan ke `hp.sql` | `python uji_acak.py 5000 1` di folder `klinis` |
 | `solver/model.py` | Percobaan solver di [10-mesin-optimasi.md](../10-mesin-optimasi.md#hasil-spike) | `python model.py 9-11 asi` di folder `solver`, sekitar 30 detik |
 
-Butuh Python 3.11 ke atas. `solver/` juga butuh `numpy` dan `scipy`. Uji klinis dan uji HP hanya memakai pustaka bawaan.
+Butuh Python 3.12 ke atas (syarat resmi SciPy 1.18.1). `solver/` juga butuh `numpy` dan `scipy`. Uji klinis dan uji HP hanya memakai pustaka bawaan.
 
 `klinis/mesin.py` adalah **mesin acuan**, bukan kode aplikasi. Kode aplikasi ditulis terpisah di `packages/klinis`, lalu keduanya dibandingkan dengan vektor yang sama.
 

@@ -1,6 +1,6 @@
 # 04. Fitur dan Alurnya
 
-Setiap fitur memuat pemicu, alur utama, jalur gagal, keluaran, dan rujukan teknis. Urutannya mengikuti perjalanan pengguna.
+**Inti untuk tim non-teknis:** Panduan langkah demi langkah untuk 18 fitur dari aplikasi dibuka sampai pesanan selesai, lengkap dengan pemicu, jalur gagal, dan hasilnya.
 
 ## F-01 Mulai, izin data, dan mode demo
 
@@ -13,16 +13,16 @@ Setiap fitur memuat pemicu, alur utama, jalur gagal, keluaran, dan rujukan tekni
 
 Persetujuan memuat pernyataan "Diisi orang tua atau wali". Versi naskah dan waktunya disimpan di tabel `izin`.
 
-**Jalur gagal:** tanpa sinyal, sesi dibuat nanti; fitur di HP tetap berjalan. Menolak izin berarti hanya "Coba contoh" yang tersedia; mode itu tetap membuat sesi dengan `versi_izin_data` bernilai `CONTOH`, karena yang dikirim hanya data contoh dan tidak ada izin yang diberikan.
-**Keluar dari contoh** menjalankan urutan [Hapus data](13-keamanan-privasi.md#hapus-data), termasuk sesi di server, supaya pesanan contoh lama tidak menghalangi contoh berikutnya.
-**Keluaran:** token sesi di SecureStore, penanda mode.
+- **Jalur gagal:** tanpa sinyal, sesi dibuat nanti dan fitur HP tetap jalan. Menolak izin berarti hanya "Coba contoh" yang tersedia (sesi memakai `versi_izin_data = CONTOH`, hanya mengirim data contoh).
+- **Keluar dari contoh:** menjalankan urutan [Hapus data](13-keamanan-privasi.md#hapus-data), termasuk sesi di server, agar pesanan contoh lama tidak menghalangi contoh berikutnya.
+- **Keluaran:** token sesi di SecureStore, penanda mode.
 
 ## F-02 Data anak dan riwayat ukur
 
-**Pemicu:** setelah tanda bahaya dijawab "tidak".
-**Masukan:** nama panggilan, jenis kelamin, tanggal lahir, lahir cukup bulan atau tidak, minggu lahir bila prematur, minimal dua berat dengan tanggal, panjang dengan tanggal dan posisi ukur, tanda KMS untuk penimbangan ini, LiLA (opsional). Usia di atas 12 bulan ditanya berat dua bulan lalu.
-**Alur:** isi → bacakan ulang angka → simpan ke SQLite → lanjut ke penapisan.
-**Jalur gagal:**
+- **Pemicu:** setelah tanda bahaya dijawab "tidak".
+- **Masukan:** nama panggilan, jenis kelamin, tanggal lahir, lahir cukup bulan atau tidak (minggu lahir bila prematur), minimal dua berat dengan tanggal, panjang dengan tanggal dan posisi ukur, tanda KMS untuk penimbangan ini, LiLA (opsional). Usia di atas 12 bulan ditanya berat dua bulan lalu.
+- **Alur:** isi → bacakan ulang angka → simpan ke SQLite → lanjut ke penapisan.
+- **Jalur gagal:**
 
 | Kejadian | Perilaku |
 |---|---|
@@ -52,11 +52,11 @@ flowchart TD
   G --> H[Simpan hasil dan versi aturan]
 ```
 
-Semua aturan dievaluasi, bukan berhenti pada aturan pertama, supaya semua alasan tampil.
-**"Anak sakit?"** hanya mengulang tanda bahaya dan sakit lain, lalu menilai ulang dengan ukuran dan tanda KMS terakhir.
-**Hasil MERAH** disimpan walau data anak belum ada. Saat aplikasi dibuka lagi, layar darurat tampil lebih dulu.
-**Jalur gagal:** data kurang menghasilkan ABU, tidak pernah HIJAU.
-**Keluaran:** `penapisan` dengan tingkat, izin menu, daftar aturan, dan masa berlaku 7 hari (ASUMSI). Rincian di [09-mesin-klinis.md](09-mesin-klinis.md).
+- Semua aturan dievaluasi (tidak berhenti di aturan pertama) agar semua alasan tampil.
+- **"Anak sakit?"** hanya mengulang tanda bahaya dan sakit lain, lalu menilai ulang dengan ukuran dan tanda KMS terakhir.
+- **Hasil MERAH** tetap disimpan walau data anak belum ada; saat aplikasi dibuka lagi, layar darurat tampil lebih dulu.
+- **Jalur gagal:** data kurang menghasilkan ABU, tidak pernah HIJAU.
+- **Keluaran:** `penapisan` dengan tingkat, izin menu, daftar aturan, dan masa berlaku 7 hari (ASUMSI). Rincian di [09-mesin-klinis.md](09-mesin-klinis.md).
 
 ## F-04 Hasil dan tindak lanjut
 
@@ -71,26 +71,25 @@ Semua aturan dievaluasi, bukan berhenti pada aturan pertama, supaya semua alasan
 | HIJAU | "Tidak ada tanda yang kami kenali dari data ini" | Susun menu | Terbuka |
 | Di luar usia 6–23 bulan | "Aplikasi ini untuk usia 6 sampai 23 bulan" | Ubah tanggal lahir | Menu baru tertahan |
 
-Spanduk MERAH tetap tampil di semua tab sampai ada penapisan baru. Alasan tampil sebagai daftar pendek, misalnya "KMS bertanda T" dan "Berat turun 100 gram".
-**Menu yang sedang berjalan** berhenti bila hasil baru MERAH atau ORANYE. Persetujuan pesanan yang masih mengantre di HP ditarik, dan pesanan yang belum siap diambil ditawarkan untuk dibatalkan. TAHAN karena data kurang hanya menahan menu baru.
-**Jalur gagal:** hasil lebih dari 7 hari meminta penapisan ulang sebelum menu baru.
+- Spanduk MERAH tetap tampil di semua tab sampai ada penapisan baru. Alasan tampil sebagai daftar pendek, misalnya "KMS bertanda T" dan "Berat turun 100 gram".
+- **Menu yang sedang berjalan** berhenti bila hasil baru MERAH atau ORANYE: persetujuan pesanan yang mengantre di HP ditarik, dan pesanan yang belum siap diambil ditawarkan batal. TAHAN karena data kurang hanya menahan menu baru.
+- **Jalur gagal:** hasil lebih dari 7 hari meminta penapisan ulang sebelum menu baru.
 
 ## F-05 Alergi, ASI, dan anggaran
 
-**Masukan:** status tiap kelompok alergen, bahan lain yang dihindari, masih ASI atau tidak, anggaran per hari, uang per belanja, ada kulkas atau tidak. Stok di rumah diisi lewat "Ubah menu" (F-09); isiannya di S-08 adalah P1.
-**Tiga pertanyaan di S-07:** Masih minum ASI? Sudah pernah makan apa? Apa yang memicu reaksi?
-**Pemetaan jawaban:** makanan yang dipilih "sudah pernah" menjadi `PERNAH_AMAN`. Yang memicu reaksi menjadi `CURIGA`, atau `TERDIAGNOSIS` bila dokter yang menyatakan. Yang tidak dipilih menjadi `BELUM_PERNAH`. Jawaban "Tidak ada" pada pertanyaan ketiga **tidak** membuat kelompok lain dianggap aman.
-**Aturan gagal-tertutup:** menu tidak disusun sebelum pertanyaan reaksi dijawab. Tombolnya tetap bisa ditekan dan menjawab "Jawab dulu pertanyaan alergi."
-**Alergen baru:** satu rencana memuat paling banyak satu kelompok `BELUM_PERNAH`.
-**Turunan alergen:** krustasea mencakup udang, rebon, terasi, dan petis. Resep mewarisi alergen semua bahannya.
-**Keluaran:** `alergen_anak`, `bahan_curiga`, `preferensi`.
+- **Masukan:** status tiap kelompok alergen, bahan lain yang dihindari, status ASI, anggaran per hari, uang per belanja, ada kulkas atau tidak. Stok di rumah diisi lewat "Ubah menu" (F-09); isiannya di S-08 adalah P1.
+- **Tiga pertanyaan di S-07:** Masih minum ASI? Sudah pernah makan apa? Apa yang memicu reaksi?
+- **Pemetaan jawaban:** "sudah pernah" menjadi `PERNAH_AMAN`; pemicu reaksi menjadi `CURIGA` (atau `TERDIAGNOSIS` bila dari dokter); sisanya menjadi `BELUM_PERNAH`. Jawaban "Tidak ada" pada pertanyaan ketiga **tidak** membuat kelompok lain dianggap aman.
+- **Aturan gagal-tertutup (aman bila kosong):** menu tidak disusun sebelum pertanyaan reaksi dijawab. Tombol tetap bisa ditekan dan menjawab "Jawab dulu pertanyaan alergi."
+- **Alergen baru & turunan:** satu rencana memuat paling banyak satu kelompok `BELUM_PERNAH`. Krustasea mencakup udang, rebon, terasi, dan petis; resep mewarisi alergen semua bahannya.
+- **Keluaran:** `alergen_anak`, `bahan_curiga`, `preferensi`.
 
 ## F-06 Katalog pangan dan harga warung
 
-**Isi:** 40 bahan, enam pedagang sintetis, penawaran per kemasan dengan tanggal harga dan masa berlaku.
-**Alur:** server menyajikan daftar versi lewat `GET /v1/paket`; HP mengunduh jenis yang berubah dan menyimpan salinannya. APK sudah membawa kelima paket sebagai aset.
-**Aturan:** server tidak memakai harga kedaluwarsa. Menu cadangan di HP boleh memakainya dengan label "Harga {tanggal}, mungkin sudah berubah", dan menu itu tidak bisa dipesan. Harga yang menyimpang > 3× dari median bahan ditandai untuk diperiksa (ASUMSI).
-**Jalur gagal:** semua harga suatu bahan kedaluwarsa berarti bahan itu dianggap tidak ada; bila menu tidak bisa disusun, statusnya `KATALOG_KURANG`.
+- **Isi:** 40 bahan, enam pedagang sintetis, penawaran per kemasan dengan tanggal harga dan masa berlaku.
+- **Alur:** server menyajikan daftar versi lewat `GET /v1/paket`; HP mengunduh jenis yang berubah dan menyimpan salinannya. APK sudah membawa kelima paket sebagai aset.
+- **Aturan:** server menolak harga kedaluwarsa. Menu cadangan di HP boleh memakainya dengan label "Harga {tanggal}, mungkin sudah berubah" dan tidak bisa dipesan. Harga menyimpang > 3× median ditandai untuk diperiksa (ASUMSI).
+- **Jalur gagal:** semua harga satu bahan kedaluwarsa berarti bahan dianggap tidak ada; bila menu gagal tersusun, statusnya `KATALOG_KURANG`.
 
 ## F-07 Penyusun menu
 
@@ -154,7 +153,7 @@ Layar S-09 menunjukkan langkah yang benar-benar berjalan: memeriksa alergi, menc
 
 ## F-10 Gerbang persetujuan
 
-**Prinsip:** yang disetujui adalah salinan beku yang persis tampil. Diagram ini untuk pesanan.
+**Prinsip:** yang disetujui adalah salinan beku (*snapshot*) yang persis tampil di layar. Diagram ini untuk pesanan.
 
 ```mermaid
 sequenceDiagram
@@ -181,24 +180,22 @@ Gerbang rujukan tampil lebih dulu dan berbeda satu hal: HP sendiri yang membuat 
 
 **Harga berubah:** "Perbarui harga" memanggil `POST /v1/rencana` lagi, menampilkan menu dengan harga baru, lalu membuat snapshot baru. Membuat snapshot lagi dari rencana lama akan gugur terus.
 
-**Jalur gagal:** tanpa sinyal, gerbang pesanan tidak bisa dibuka; pengasuh memakai daftar belanja. Rujukan boleh disetujui tanpa sinyal, dan dikirim saat aplikasi terbuka dengan sinyal selama triase masih berlaku. Bila sinyal putus sesudah tombol ditekan, HP mengirim ulang dengan kunci yang sama. Server mencari kunci itu **sebelum** memeriksa masa berlaku, jadi percobaan setelah kedaluwarsa tetap mengembalikan pesanan yang sudah terbentuk. Status "Belum terkirim" terlihat sampai ada jawaban.
+- **Jalur gagal (pesanan):** tanpa sinyal, gerbang pesanan ditutup; pengasuh memakai daftar belanja.
+- **Jalur gagal (rujukan & sinyal putus):** rujukan boleh disetujui tanpa sinyal (dikirim saat sinyal balik selama triase berlaku). Bila sinyal putus sesudah tombol ditekan, HP mengirim ulang dengan kunci sama; server mengecek kunci itu **sebelum** masa berlaku agar pesanan yang sudah jadi tetap kembali. Status "Belum terkirim" tampil sampai ada jawaban.
 
 ## F-11 Prapesan warung
 
-**Alur:** satu persetujuan menghasilkan satu pesanan per pedagang per tanggal ambil. Setiap pesanan punya kode pendek untuk ditunjukkan di warung.
-**Aturan harga:** harga yang disetujui adalah batas atas. Harga turun ditagih lebih murah. Harga naik mengubah item menjadi `HARGA_NAIK`, dan item itu tidak dibeli.
-**Sebagian habis atau naik:** item lain tetap berjalan. "Lanjut tanpa ini" menutup item itu dan menyebut kekurangan gizinya. Memesan pengganti adalah P1.
-**Memesan lagi:** selama sesi masih punya pesanan hidup, pesanan baru ditolak dengan `PESANAN_MASIH_BERJALAN`.
-**Alergi atau reaksi setelah setuju:** item terkait dibatalkan dan warung diberi tahu. Bila sudah diambil, "Jangan berikan {bahan}" tampil di atas semua tab.
+- **Alur:** satu persetujuan menghasilkan satu pesanan per pedagang per tanggal ambil, masing-masing berkode pendek untuk ditunjukkan di warung.
+- **Aturan harga:** harga yang disetujui adalah batas atas. Harga turun ditagih lebih murah; harga naik mengubah item menjadi `HARGA_NAIK` dan tidak dibeli.
+- **Sebagian habis atau naik:** item lain tetap berjalan. "Lanjut tanpa ini" menutup item itu dan menyebut kekurangan gizinya (pengganti otomatis adalah P1).
+- **Pesanan ganda & reaksi:** selama ada pesanan hidup, pesanan baru ditolak (`PESANAN_MASIH_BERJALAN`). Bila muncul alergi/reaksi setelah setuju, item terkait dibatalkan dan warung diberi tahu; bila sudah diambil, "Jangan berikan {bahan}" tampil di atas semua tab.
 
 ## F-12 Rujukan Puskesmas
 
-**Isi ringkasan:** nama panggilan, jenis kelamin, usia dalam bulan, riwayat berat dan panjang bertanggal, z-score, status KMS, tanda bahaya dan sakit lain yang dijawab, alasan (ID aturan dan kalimatnya), versi aturan.
-**Alur:** ringkasan selalu dapat ditunjukkan di layar. Pengiriman lewat gerbang adalah tambahan.
-**Status yang tampil:** Belum terkirim, Terkirim, Dibuka petugas, Ditindaklanjuti. Bila belum dibuka dalam dua hari kerja (ASUMSI), aplikasi meminta pengasuh datang langsung.
-**Menarik rujukan** memakai kunci idempotensi, bukan ID rujukan, sehingga tetap bisa dilakukan saat jawaban pengiriman belum sampai. Permintaan yang datang terlambat ditolak.
-**Gagal terkirim:** "Tunjukkan ringkasan" selalu tersedia, dan rujukan bisa dikirim ulang.
-**MERAH:** arahan tampil tanpa menunggu persetujuan apa pun.
+- **Isi ringkasan:** nama panggilan, jenis kelamin, usia bulan, riwayat berat/panjang bertanggal, z-score, status KMS, jawaban tanda bahaya dan sakit lain, alasan (ID aturan dan kalimatnya), versi aturan.
+- **Alur & status:** ringkasan selalu bisa ditunjukkan di layar; pengiriman lewat gerbang adalah tambahan. Status: Belum terkirim, Terkirim, Dibuka petugas, Ditindaklanjuti (bila belum dibuka 2 hari kerja [ASUMSI], aplikasi meminta datang langsung).
+- **Penarikan & gagal kirim:** penarikan memakai kunci anti-ganda (*idempotensi*), bukan ID rujukan, sehingga aman walau kiriman belum sampai (permintaan terlambat ditolak). Bila gagal kirim, "Tunjukkan ringkasan" tetap tersedia dan bisa dikirim ulang.
+- **MERAH:** arahan darurat tampil tanpa menunggu persetujuan apa pun.
 
 ## F-13 Halaman mitra
 
@@ -218,7 +215,9 @@ Cara ambil dan cara bayar dipilih terpisah. Titip berarti uang diserahkan ke kad
 
 ## F-15 Webhook dan penerima simulasi
 
-Persetujuan, pesanan, dan antrean kirim ditulis dalam satu transaksi. Pekerja mengirim HTTP bertanda tangan ke penerima simulasi. Skenario penerima: `sanggup`, `habis_ikan`, `harga_naik`, `diam`, `error_500`. Skenario dan jedanya diatur lewat `SIM_SKENARIO` dan `SIM_JEDA_DETIK`; jeda 0 mematikannya. Bawaannya `sanggup` setelah 60 detik (ASUMSI), berlabel "simulasi", supaya juri yang mencoba sendirian tidak menunggu. Di mode DEMO, S-15 juga memuat tautan ke halaman mitra, sehingga juri bisa menjadi pedagang. Di panggung, penjawab otomatis dimatikan.
+Persetujuan, pesanan, dan antrean kirim ditulis dalam satu transaksi. Pekerja mengirim HTTP bertanda tangan ke penerima simulasi dengan skenario `sanggup`, `habis_ikan`, `harga_naik`, `diam`, atau `error_500`.
+
+Skenario dan jedanya diatur lewat `SIM_SKENARIO` dan `SIM_JEDA_DETIK` (jeda 0 mematikannya; bawaan `sanggup` setelah 60 detik [ASUMSI], berlabel "simulasi"). Di mode DEMO, S-15 memuat tautan halaman mitra agar juri bisa mencoba peran warung; di panggung, penjawab otomatis dimatikan.
 
 ## F-16 Mode luring
 
@@ -236,4 +235,6 @@ Hapus semua data, tarik rujukan atau pesanan, lihat data yang pernah dikirim, da
 
 ## F-18 Paket data berversi dan rilis APK
 
-HP memeriksa daftar versi di `GET /v1/paket` saat ada sinyal, mengunduh jenis yang berubah, mencocokkan SHA-256 atas byte yang diterima, memeriksa skema, lalu mengganti paket lama dalam satu transaksi. Paket yang gagal diperiksa dibuang dan paket lama tetap dipakai. Paket memuat versi harga, katalog, resep, aturan klinis, dan `versi_minimum`. Aplikasi di bawah versi minimum menampilkan tautan unduhan dan menutup menu, tetapi tanda bahaya dan rujukan tetap berjalan.
+HP memeriksa daftar versi di `GET /v1/paket` saat ada sinyal, mengunduh jenis yang berubah, mencocokkan SHA-256 dan skema, lalu mengganti paket lama dalam satu transaksi (paket rusak dibuang dan versi lama tetap dipakai).
+
+Paket memuat versi harga, katalog, resep, aturan klinis, dan `versi_minimum`. Aplikasi di bawah versi minimum menampilkan tautan unduhan dan menutup menu, tetapi tanda bahaya dan rujukan tetap jalan.
