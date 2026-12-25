@@ -8,6 +8,7 @@ on:
       - "tools/**"
       - "data/**"
       - "infra/**"
+      - "packages/kontrak/**"
       - ".github/workflows/backend-ci.yml"
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - "tools/**"
       - "data/**"
       - "infra/**"
+      - "packages/kontrak/**"
       - ".github/workflows/backend-ci.yml"
 
 jobs:
@@ -115,23 +117,4 @@ jobs:
 
       - name: Cek drift OpenAPI
         working-directory: services/api
-        run: |
-          if [ -f main.py ] && [ -f ../../packages/kontrak/openapi.json ]; then
-            uv run python - <<'PY'
-          import json
-          from pathlib import Path
-          from main import app
-          baru = json.dumps(app.openapi(), indent=2, sort_keys=True, ensure_ascii=False)
-          lama = json.dumps(
-              json.loads(Path("../../packages/kontrak/openapi.json").read_text(encoding="utf-8")),
-              indent=2,
-              sort_keys=True,
-              ensure_ascii=False,
-          )
-          if baru != lama:
-              raise SystemExit("OpenAPI drift terdeteksi! Perbarui packages/kontrak/openapi.json.")
-          print("OpenAPI cocok.")
-          PY
-          else
-            echo "main.py atau packages/kontrak/openapi.json belum ada; cek drift dilewati."
-          fi
+        run: uv run python ../../tools/ekspor_openapi.py --check
