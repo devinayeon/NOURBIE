@@ -1,0 +1,51 @@
+"""Ekspor tunggal metadata dan seluruh 20 tabel server NOURBIE."""
+
+from db.tabel_katalog import (
+    bahan,
+    bahan_alergen,
+    bahan_gizi,
+    metadata,
+    pedagang,
+    penawaran,
+    rencana,
+    resep,
+    resep_bahan,
+    sesi,
+    versi_data,
+)
+from db.tabel_transaksi import (
+    audit,
+    kunci_ditarik,
+    pengiriman,
+    persetujuan,
+    pesanan,
+    pesanan_item,
+    rujukan,
+    sim_masuk,
+    snapshot,
+    token_mitra,
+)
+
+__all__ = [
+    "audit",
+    "bahan",
+    "bahan_alergen",
+    "bahan_gizi",
+    "kunci_ditarik",
+    "metadata",
+    "pedagang",
+    "penawaran",
+    "pengiriman",
+    "persetujuan",
+    "pesanan",
+    "pesanan_item",
+    "rencana",
+    "resep",
+    "resep_bahan",
+    "rujukan",
+    "sesi",
+    "sim_masuk",
+    "snapshot",
+    "token_mitra",
+    "versi_data",
+]

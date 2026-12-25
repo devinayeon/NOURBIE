@@ -1,0 +1,137 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "services/api/**"
+      - "tools/**"
+      - "data/**"
+      - "infra/**"
+      - ".github/workflows/backend-ci.yml"
+  pull_request:
+    paths:
+      - "services/api/**"
+      - "tools/**"
+      - "data/**"
+      - "infra/**"
+      - ".github/workflows/backend-ci.yml"
+
+jobs:
+  backend-check:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: nourbie
+          POSTGRES_PASSWORD: nourbie_ci_password
+          POSTGRES_DB: nourbie_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nourbie -d nourbie_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql+psycopg://nourbie:nourbie_ci_password@127.0.0.1:5432/nourbie_test
+      TEST_DATABASE_URL: postgresql+psycopg://nourbie:nourbie_ci_password@127.0.0.1:5432/nourbie_test
+      APP_ENV: ci
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pasang uv dan Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sinkronisasi dependensi
+        working-directory: services/api
+        run: uv sync --python 3.12 --frozen
+
+      - name: Ruff check dan format
+        working-directory: services/api
+        run: |
+          uv run ruff check . ../../tools
+          uv run ruff format --check . ../../tools
+
+      - name: Cek batas panjang berkas <= 400 baris
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          gagal = []
+          for pola in ("services/api", "tools", "infra", ".github/workflows"):
+              for p in Path(pola).rglob("*"):
+                  if p.is_file() and p.suffix in {".py", ".html", ".yml"} and ".venv" not in p.parts:
+                      n = sum(1 for _ in p.open("r", encoding="utf-8"))
+                      if n > 400:
+                          gagal.append(f"{p}: {n} baris")
+          if gagal:
+              raise SystemExit("Melebihi 400 baris:\n" + "\n".join(gagal))
+          print("Semua berkas kode <= 400 baris.")
+          PY
+
+      - name: Cek pola rahasia terlarang
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          pola = re.compile(r"(sk-ant-[A-Za-z0-9_-]{10,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC )?PRIVATE KEY)")
+          temuan = []
+          for p in Path(".").rglob("*"):
+              if not p.is_file() or any(x in p.parts for x in (".git", ".venv", "__pycache__")):
+                  continue
+              if p.suffix not in {".py", ".json", ".yml", ".yaml", ".md", ".toml", ".ini", ".env"}:
+                  continue
+              teks = p.read_text(encoding="utf-8", errors="ignore")
+              if pola.search(teks):
+                  temuan.append(str(p))
+          if temuan:
+              raise SystemExit("Potensi rahasia ditemukan:\n" + "\n".join(temuan))
+          print("Tidak ditemukan pola rahasia terlarang.")
+          PY
+
+      - name: Migrasi Alembic dan muat data demo
+        working-directory: services/api
+        run: |
+          uv run alembic upgrade head
+          uv run alembic downgrade base
+          uv run alembic upgrade head
+          uv run python ../../tools/muat_data.py
+          uv run python ../../tools/muat_data.py
+
+      - name: Jalankan pytest
+        working-directory: services/api
+        run: |
+          if [ -d tests ] && [ -n "$(find tests -name 'test_*.py' -print -quit)" ]; then
+            uv run pytest
+          else
+            echo "Belum ada test_*.py; dilewati sementara."
+          fi
+
+      - name: Cek drift OpenAPI
+        working-directory: services/api
+        run: |
+          if [ -f main.py ] && [ -f ../../packages/kontrak/openapi.json ]; then
+            uv run python - <<'PY'
+          import json
+          from pathlib import Path
+          from main import app
+          baru = json.dumps(app.openapi(), indent=2, sort_keys=True, ensure_ascii=False)
+          lama = json.dumps(
+              json.loads(Path("../../packages/kontrak/openapi.json").read_text(encoding="utf-8")),
+              indent=2,
+              sort_keys=True,
+              ensure_ascii=False,
+          )
+          if baru != lama:
+              raise SystemExit("OpenAPI drift terdeteksi! Perbarui packages/kontrak/openapi.json.")
+          print("OpenAPI cocok.")
+          PY
+          else
+            echo "main.py atau packages/kontrak/openapi.json belum ada; cek drift dilewati."
+          fi
