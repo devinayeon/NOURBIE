@@ -1,0 +1,2646 @@
+{
+  "components": {
+    "schemas": {
+      "AsistenTafsirRequest": {
+        "additionalProperties": false,
+        "description": "Permintaan ubah menu lewat teks bebas atau daftar perubahan tombol cepat.",
+        "properties": {
+          "perubahan": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "maxItems": 20,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Perubahan"
+          },
+          "rencana_id": {
+            "format": "uuid",
+            "title": "Rencana Id",
+            "type": "string"
+          },
+          "teks": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Teks"
+          },
+          "triase_berlaku_sampai": {
+            "format": "date-time",
+            "title": "Triase Berlaku Sampai",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rencana_id",
+          "triase_berlaku_sampai"
+        ],
+        "title": "AsistenTafsirRequest",
+        "type": "object"
+      },
+      "AsistenTafsirResponse": {
+        "description": "Respons penafsiran perubahan menu.",
+        "properties": {
+          "dipahami": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Dipahami",
+            "type": "array"
+          },
+          "sumber_tafsir": {
+            "enum": [
+              "AI",
+              "PALSU",
+              "TOMBOL"
+            ],
+            "title": "Sumber Tafsir",
+            "type": "string"
+          },
+          "tanda_bahaya": {
+            "title": "Tanda Bahaya",
+            "type": "boolean"
+          },
+          "tidak_dipahami": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tidak Dipahami",
+            "type": "array"
+          },
+          "usulan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UsulanRencana"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "dipahami",
+          "tidak_dipahami",
+          "tanda_bahaya",
+          "sumber_tafsir"
+        ],
+        "title": "AsistenTafsirResponse",
+        "type": "object"
+      },
+      "BahanDilarangRequest": {
+        "additionalProperties": false,
+        "description": "Laporan bahan dan/atau kelompok alergen yang memicu reaksi anak.",
+        "properties": {
+          "alergen": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Alergen",
+            "type": "array"
+          },
+          "bahan": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Bahan",
+            "type": "array"
+          }
+        },
+        "title": "BahanDilarangRequest",
+        "type": "object"
+      },
+      "BahanDilarangResponse": {
+        "description": "Respons setelah penambahan bahan dilarang monoton pada sesi.",
+        "properties": {
+          "bahan_dilarang": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Bahan Dilarang",
+            "type": "array"
+          },
+          "item_dibatalkan": {
+            "items": {
+              "$ref": "#/components/schemas/ItemDampak"
+            },
+            "title": "Item Dibatalkan",
+            "type": "array"
+          },
+          "item_sudah_diambil": {
+            "items": {
+              "$ref": "#/components/schemas/ItemDampak"
+            },
+            "title": "Item Sudah Diambil",
+            "type": "array"
+          },
+          "pesanan_terdampak": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Pesanan Terdampak",
+            "type": "array"
+          },
+          "snapshot_gugur": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Snapshot Gugur",
+            "type": "array"
+          }
+        },
+        "required": [
+          "bahan_dilarang",
+          "snapshot_gugur",
+          "item_dibatalkan",
+          "item_sudah_diambil",
+          "pesanan_terdampak"
+        ],
+        "title": "BahanDilarangResponse",
+        "type": "object"
+      },
+      "BandingRencana": {
+        "description": "Perbandingan deterministik antara rencana induk dan rencana usulan.",
+        "properties": {
+          "bahan_keluar": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Bahan Keluar",
+            "type": "array"
+          },
+          "bahan_masuk": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Bahan Masuk",
+            "type": "array"
+          },
+          "hari_hewani": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Hari Hewani",
+            "type": "array"
+          },
+          "selisih_rp": {
+            "title": "Selisih Rp",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "selisih_rp",
+          "hari_hewani",
+          "bahan_keluar",
+          "bahan_masuk"
+        ],
+        "title": "BandingRencana",
+        "type": "object"
+      },
+      "BelanjaHariResponse": {
+        "description": "Kelompok belanja per tanggal dan pedagang.",
+        "properties": {
+          "item": {
+            "items": {
+              "$ref": "#/components/schemas/ItemBelanjaResponse"
+            },
+            "title": "Item",
+            "type": "array"
+          },
+          "pedagang": {
+            "title": "Pedagang",
+            "type": "string"
+          },
+          "subtotal_rp": {
+            "title": "Subtotal Rp",
+            "type": "integer"
+          },
+          "tanggal": {
+            "format": "date",
+            "title": "Tanggal",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tanggal",
+          "pedagang",
+          "subtotal_rp",
+          "item"
+        ],
+        "title": "BelanjaHariResponse",
+        "type": "object"
+      },
+      "BuatRencanaRequest": {
+        "additionalProperties": false,
+        "description": "Permintaan penyusunan menu 7 hari tanpa identitas anak.",
+        "properties": {
+          "alergen_belum_pernah": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Alergen Belum Pernah",
+            "type": "array"
+          },
+          "alergen_dibuang": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Alergen Dibuang",
+            "type": "array"
+          },
+          "anggaran_harian_rp": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Anggaran Harian Rp",
+            "type": "integer"
+          },
+          "bahan_dihindari": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Bahan Dihindari",
+            "type": "array"
+          },
+          "kas_per_belanja_rp": {
+            "maximum": 7000000.0,
+            "minimum": 0.0,
+            "title": "Kas Per Belanja Rp",
+            "type": "integer"
+          },
+          "kelompok_usia": {
+            "enum": [
+              "6-8",
+              "9-11",
+              "12-23"
+            ],
+            "title": "Kelompok Usia",
+            "type": "string"
+          },
+          "menu_diizinkan": {
+            "title": "Menu Diizinkan",
+            "type": "boolean"
+          },
+          "minum_asi": {
+            "title": "Minum Asi",
+            "type": "boolean"
+          },
+          "mulai": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mulai"
+          },
+          "punya_kulkas": {
+            "title": "Punya Kulkas",
+            "type": "boolean"
+          },
+          "stok_rumah": {
+            "items": {
+              "$ref": "#/components/schemas/StokRumahItem"
+            },
+            "maxItems": 50,
+            "title": "Stok Rumah",
+            "type": "array"
+          },
+          "triase_berlaku_sampai": {
+            "format": "date-time",
+            "title": "Triase Berlaku Sampai",
+            "type": "string"
+          },
+          "versi_aturan": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Versi Aturan",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kelompok_usia",
+          "minum_asi",
+          "menu_diizinkan",
+          "triase_berlaku_sampai",
+          "versi_aturan",
+          "anggaran_harian_rp",
+          "kas_per_belanja_rp",
+          "punya_kulkas"
+        ],
+        "title": "BuatRencanaRequest",
+        "type": "object"
+      },
+      "BuatSesiRequest": {
+        "additionalProperties": false,
+        "description": "Permintaan pembuatan sesi anonim beserta catatan izin data.",
+        "properties": {
+          "izin_data_pada": {
+            "format": "date-time",
+            "title": "Izin Data Pada",
+            "type": "string"
+          },
+          "mode": {
+            "default": "DEMO",
+            "enum": [
+              "DEMO",
+              "PILOT"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "versi_izin_data": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Versi Izin Data",
+            "type": "string"
+          }
+        },
+        "required": [
+          "versi_izin_data",
+          "izin_data_pada"
+        ],
+        "title": "BuatSesiRequest",
+        "type": "object"
+      },
+      "BuatSesiResponse": {
+        "description": "Respons pembuatan sesi baru (token hanya dikembalikan sekali).",
+        "properties": {
+          "kedaluwarsa_at": {
+            "format": "date-time",
+            "title": "Kedaluwarsa At",
+            "type": "string"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "kedaluwarsa_at"
+        ],
+        "title": "BuatSesiResponse",
+        "type": "object"
+      },
+      "DaftarPaketResponse": {
+        "description": "Daftar seluruh paket data aktif yang tersedia di server.",
+        "properties": {
+          "paket": {
+            "items": {
+              "$ref": "#/components/schemas/PaketItem"
+            },
+            "title": "Paket",
+            "type": "array"
+          }
+        },
+        "required": [
+          "paket"
+        ],
+        "title": "DaftarPaketResponse",
+        "type": "object"
+      },
+      "DaftarPesananRes": {
+        "description": "Pembungkus daftar pesanan milik sesi.",
+        "properties": {
+          "pesanan": {
+            "items": {
+              "$ref": "#/components/schemas/PesananRes"
+            },
+            "title": "Pesanan",
+            "type": "array"
+          }
+        },
+        "required": [
+          "pesanan"
+        ],
+        "title": "DaftarPesananRes",
+        "type": "object"
+      },
+      "DaftarRujukanRes": {
+        "description": "Pembungkus daftar rujukan milik sesi.",
+        "properties": {
+          "rujukan": {
+            "items": {
+              "$ref": "#/components/schemas/RujukanRes"
+            },
+            "title": "Rujukan",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rujukan"
+        ],
+        "title": "DaftarRujukanRes",
+        "type": "object"
+      },
+      "GalatResponse": {
+        "description": "Amplop respons galat tunggal sesuai kontrak API.",
+        "properties": {
+          "id_permintaan": {
+            "title": "Id Permintaan",
+            "type": "string"
+          },
+          "kode": {
+            "title": "Kode",
+            "type": "string"
+          },
+          "pesan": {
+            "title": "Pesan",
+            "type": "string"
+          },
+          "rincian": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rincian"
+          }
+        },
+        "required": [
+          "kode",
+          "pesan",
+          "id_permintaan"
+        ],
+        "title": "GalatResponse",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HariMenuItem": {
+        "description": "Daftar sajian untuk satu tanggal.",
+        "properties": {
+          "sajian": {
+            "items": {
+              "$ref": "#/components/schemas/SajianItem"
+            },
+            "title": "Sajian",
+            "type": "array"
+          },
+          "tanggal": {
+            "format": "date",
+            "title": "Tanggal",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tanggal",
+          "sajian"
+        ],
+        "title": "HariMenuItem",
+        "type": "object"
+      },
+      "ItemBelanjaResponse": {
+        "description": "Satu baris kemasan bahan pada daftar belanja.",
+        "properties": {
+          "bahan": {
+            "title": "Bahan",
+            "type": "string"
+          },
+          "harga_rp": {
+            "title": "Harga Rp",
+            "type": "integer"
+          },
+          "jumlah": {
+            "title": "Jumlah",
+            "type": "integer"
+          },
+          "kemasan": {
+            "title": "Kemasan",
+            "type": "string"
+          },
+          "nama": {
+            "title": "Nama",
+            "type": "string"
+          },
+          "penawaran_id": {
+            "title": "Penawaran Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "penawaran_id",
+          "bahan",
+          "nama",
+          "kemasan",
+          "jumlah",
+          "harga_rp"
+        ],
+        "title": "ItemBelanjaResponse",
+        "type": "object"
+      },
+      "ItemDampak": {
+        "description": "Rincian item pesanan yang terdampak laporan bahan dilarang.",
+        "properties": {
+          "bahan": {
+            "title": "Bahan",
+            "type": "string"
+          },
+          "item_id": {
+            "title": "Item Id",
+            "type": "integer"
+          },
+          "kode_pesanan": {
+            "title": "Kode Pesanan",
+            "type": "string"
+          },
+          "pesanan_id": {
+            "format": "uuid",
+            "title": "Pesanan Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_id",
+          "pesanan_id",
+          "kode_pesanan",
+          "bahan"
+        ],
+        "title": "ItemDampak",
+        "type": "object"
+      },
+      "KekuranganItem": {
+        "description": "Satu kekurangan zat gizi pada rencana menu.",
+        "properties": {
+          "nutrien": {
+            "title": "Nutrien",
+            "type": "string"
+          },
+          "tingkat": {
+            "title": "Tingkat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nutrien",
+          "tingkat"
+        ],
+        "title": "KekuranganItem",
+        "type": "object"
+      },
+      "PaketItem": {
+        "description": "Ringkasan satu paket data referensi aktif.",
+        "properties": {
+          "disahkan_oleh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disahkan Oleh"
+          },
+          "disahkan_pada": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disahkan Pada"
+          },
+          "jenis": {
+            "enum": [
+              "KATALOG",
+              "HARGA",
+              "RESEP",
+              "ATURAN_KLINIS",
+              "ATLAS"
+            ],
+            "title": "Jenis",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "untuk_demo": {
+            "title": "Untuk Demo",
+            "type": "boolean"
+          },
+          "versi": {
+            "title": "Versi",
+            "type": "string"
+          },
+          "versi_minimum": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Versi Minimum"
+          }
+        },
+        "required": [
+          "jenis",
+          "versi",
+          "sha256",
+          "untuk_demo"
+        ],
+        "title": "PaketItem",
+        "type": "object"
+      },
+      "PersetujuanPesananReq": {
+        "additionalProperties": false,
+        "description": "Persetujuan atau penolakan atas snapshot pesanan yang sudah dibuat server.",
+        "properties": {
+          "hash": {
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Hash",
+            "type": "string"
+          },
+          "keputusan": {
+            "enum": [
+              "SETUJU",
+              "TOLAK"
+            ],
+            "title": "Keputusan",
+            "type": "string"
+          },
+          "snapshot_id": {
+            "format": "uuid",
+            "title": "Snapshot Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshot_id",
+          "hash",
+          "keputusan"
+        ],
+        "title": "PersetujuanPesananReq",
+        "type": "object"
+      },
+      "PersetujuanRes": {
+        "description": "Respons POST /v1/persetujuan untuk pesanan maupun rujukan.",
+        "properties": {
+          "keputusan": {
+            "anyOf": [
+              {
+                "enum": [
+                  "SETUJU",
+                  "TOLAK"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Keputusan"
+          },
+          "pesanan": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PesananRingkasRes"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pesanan"
+          },
+          "rujukan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RujukanRes"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "PersetujuanRes",
+        "type": "object"
+      },
+      "PersetujuanRujukanReq": {
+        "additionalProperties": false,
+        "description": "Persetujuan pengiriman rujukan beserta isi beku mentah dari perangkat.",
+        "properties": {
+          "hash": {
+            "maxLength": 64,
+            "minLength": 64,
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Hash",
+            "type": "string"
+          },
+          "isi_teks": {
+            "minLength": 2,
+            "title": "Isi Teks",
+            "type": "string"
+          },
+          "jenis": {
+            "const": "RUJUKAN",
+            "title": "Jenis",
+            "type": "string"
+          },
+          "keputusan": {
+            "enum": [
+              "SETUJU",
+              "TOLAK"
+            ],
+            "title": "Keputusan",
+            "type": "string"
+          }
+        },
+        "required": [
+          "jenis",
+          "isi_teks",
+          "hash",
+          "keputusan"
+        ],
+        "title": "PersetujuanRujukanReq",
+        "type": "object"
+      },
+      "PesananItemRes": {
+        "description": "Rincian satu baris barang dalam pesanan.",
+        "properties": {
+          "bahan": {
+            "title": "Bahan",
+            "type": "string"
+          },
+          "dilewati": {
+            "title": "Dilewati",
+            "type": "boolean"
+          },
+          "harga_akhir_rp": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Harga Akhir Rp"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "jumlah": {
+            "title": "Jumlah",
+            "type": "integer"
+          },
+          "kemasan": {
+            "title": "Kemasan",
+            "type": "string"
+          },
+          "nama": {
+            "title": "Nama",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "bahan",
+          "nama",
+          "kemasan",
+          "jumlah",
+          "status",
+          "harga_akhir_rp",
+          "dilewati"
+        ],
+        "title": "PesananItemRes",
+        "type": "object"
+      },
+      "PesananRes": {
+        "description": "Representasi lengkap satu pesanan untuk S-15.",
+        "properties": {
+          "batas_jawab_at": {
+            "format": "date-time",
+            "title": "Batas Jawab At",
+            "type": "string"
+          },
+          "bayar_rp": {
+            "title": "Bayar Rp",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "item": {
+            "items": {
+              "$ref": "#/components/schemas/PesananItemRes"
+            },
+            "title": "Item",
+            "type": "array"
+          },
+          "kode": {
+            "title": "Kode",
+            "type": "string"
+          },
+          "pesan_sampai": {
+            "title": "Pesan Sampai",
+            "type": "boolean"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "tanggal_ambil": {
+            "format": "date",
+            "title": "Tanggal Ambil",
+            "type": "string"
+          },
+          "tautan_simulasi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tautan Simulasi"
+          },
+          "total_rp": {
+            "title": "Total Rp",
+            "type": "integer"
+          },
+          "versi": {
+            "title": "Versi",
+            "type": "integer"
+          },
+          "warung": {
+            "$ref": "#/components/schemas/WarungRes"
+          }
+        },
+        "required": [
+          "id",
+          "kode",
+          "status",
+          "versi",
+          "warung",
+          "tanggal_ambil",
+          "batas_jawab_at",
+          "total_rp",
+          "bayar_rp",
+          "item",
+          "pesan_sampai"
+        ],
+        "title": "PesananRes",
+        "type": "object"
+      },
+      "PesananRingkasRes": {
+        "description": "Ringkasan pesanan hasil persetujuan.",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kode": {
+            "title": "Kode",
+            "type": "string"
+          },
+          "pedagang": {
+            "title": "Pedagang",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kode",
+          "pedagang",
+          "status"
+        ],
+        "title": "PesananRingkasRes",
+        "type": "object"
+      },
+      "RencanaResponse": {
+        "description": "Respons penyusunan atau pembacaan rencana menu.",
+        "properties": {
+          "anggaran_minimum_rp": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Anggaran Minimum Rp"
+          },
+          "batas_rp": {
+            "title": "Batas Rp",
+            "type": "integer"
+          },
+          "belanja": {
+            "items": {
+              "$ref": "#/components/schemas/BelanjaHariResponse"
+            },
+            "title": "Belanja",
+            "type": "array"
+          },
+          "harga_per": {
+            "title": "Harga Per",
+            "type": "string"
+          },
+          "hari": {
+            "items": {
+              "$ref": "#/components/schemas/HariMenuItem"
+            },
+            "title": "Hari",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kedaluwarsa_at": {
+            "format": "date-time",
+            "title": "Kedaluwarsa At",
+            "type": "string"
+          },
+          "kekurangan": {
+            "items": {
+              "$ref": "#/components/schemas/KekuranganItem"
+            },
+            "title": "Kekurangan",
+            "type": "array"
+          },
+          "penyebab": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Penyebab"
+          },
+          "status_kelayakan": {
+            "enum": [
+              "CUKUP",
+              "SEBAGIAN",
+              "TIDAK_LAYAK",
+              "KATALOG_KURANG"
+            ],
+            "title": "Status Kelayakan",
+            "type": "string"
+          },
+          "sumber": {
+            "enum": [
+              "LANGSUNG",
+              "TERSIMPAN"
+            ],
+            "title": "Sumber",
+            "type": "string"
+          },
+          "total_rp": {
+            "title": "Total Rp",
+            "type": "integer"
+          },
+          "versi_harga": {
+            "title": "Versi Harga",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "status_kelayakan",
+          "sumber",
+          "total_rp",
+          "batas_rp",
+          "versi_harga",
+          "harga_per",
+          "kekurangan",
+          "hari",
+          "belanja",
+          "kedaluwarsa_at"
+        ],
+        "title": "RencanaResponse",
+        "type": "object"
+      },
+      "RujukanRes": {
+        "description": "Representasi rujukan pada daftar, kirim ulang, dan hasil persetujuan.",
+        "properties": {
+          "dibuat_at": {
+            "format": "date-time",
+            "title": "Dibuat At",
+            "type": "string"
+          },
+          "dibuka_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dibuka At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kode": {
+            "title": "Kode",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "tautan_simulasi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tautan Simulasi"
+          }
+        },
+        "required": [
+          "id",
+          "kode",
+          "status",
+          "dibuka_at",
+          "dibuat_at"
+        ],
+        "title": "RujukanRes",
+        "type": "object"
+      },
+      "SajianItem": {
+        "description": "Satu sajian resep dalam satu hari menu.",
+        "properties": {
+          "porsi": {
+            "title": "Porsi",
+            "type": "number"
+          },
+          "resep": {
+            "title": "Resep",
+            "type": "string"
+          },
+          "slot": {
+            "enum": [
+              "UTAMA",
+              "SELINGAN"
+            ],
+            "title": "Slot",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slot",
+          "resep",
+          "porsi"
+        ],
+        "title": "SajianItem",
+        "type": "object"
+      },
+      "SehatResponse": {
+        "description": "Respons pemeriksaan kesehatan server.",
+        "properties": {
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "SehatResponse",
+        "type": "object"
+      },
+      "SnapshotReq": {
+        "additionalProperties": false,
+        "description": "Permintaan pembuatan salinan beku pesanan.",
+        "properties": {
+          "cara_ambil": {
+            "const": "AMBIL_SENDIRI",
+            "default": "AMBIL_SENDIRI",
+            "title": "Cara Ambil",
+            "type": "string"
+          },
+          "cara_bayar": {
+            "const": "BAYAR_DI_WARUNG",
+            "default": "BAYAR_DI_WARUNG",
+            "title": "Cara Bayar",
+            "type": "string"
+          },
+          "jenis": {
+            "const": "PESANAN",
+            "title": "Jenis",
+            "type": "string"
+          },
+          "rencana_id": {
+            "format": "uuid",
+            "title": "Rencana Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "jenis",
+          "rencana_id"
+        ],
+        "title": "SnapshotReq",
+        "type": "object"
+      },
+      "SnapshotRes": {
+        "description": "Respons salinan beku pesanan yang siap ditinjau pengasuh.",
+        "properties": {
+          "hash": {
+            "title": "Hash",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "isi_teks": {
+            "title": "Isi Teks",
+            "type": "string"
+          },
+          "kedaluwarsa_at": {
+            "format": "date-time",
+            "title": "Kedaluwarsa At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "isi_teks",
+          "hash",
+          "kedaluwarsa_at"
+        ],
+        "title": "SnapshotRes",
+        "type": "object"
+      },
+      "StokRumahItem": {
+        "additionalProperties": false,
+        "description": "Satu bahan yang sudah tersedia di rumah beserta takaran gram.",
+        "properties": {
+          "bahan": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Bahan",
+            "type": "string"
+          },
+          "gram": {
+            "maximum": 50000.0,
+            "minimum": 0.0,
+            "title": "Gram",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "bahan",
+          "gram"
+        ],
+        "title": "StokRumahItem",
+        "type": "object"
+      },
+      "TarikRes": {
+        "description": "Respons penarikan persetujuan pesanan atau rujukan.",
+        "properties": {
+          "ditemukan": {
+            "title": "Ditemukan",
+            "type": "boolean"
+          },
+          "pesanan_tidak_bisa_batal": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pesanan Tidak Bisa Batal",
+            "type": "array"
+          },
+          "sudah_dibuka": {
+            "title": "Sudah Dibuka",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ditemukan",
+          "sudah_dibuka",
+          "pesanan_tidak_bisa_batal"
+        ],
+        "title": "TarikRes",
+        "type": "object"
+      },
+      "UsulanRencana": {
+        "description": "Ringkasan rencana anak yang dihasilkan dari perubahan kendala.",
+        "properties": {
+          "banding": {
+            "$ref": "#/components/schemas/BandingRencana"
+          },
+          "rencana_id": {
+            "format": "uuid",
+            "title": "Rencana Id",
+            "type": "string"
+          },
+          "status_kelayakan": {
+            "enum": [
+              "CUKUP",
+              "SEBAGIAN",
+              "TIDAK_LAYAK",
+              "KATALOG_KURANG"
+            ],
+            "title": "Status Kelayakan",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rencana_id",
+          "status_kelayakan",
+          "banding"
+        ],
+        "title": "UsulanRencana",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WarungRes": {
+        "description": "Identitas warung tempat pengambilan pesanan.",
+        "properties": {
+          "alamat": {
+            "title": "Alamat",
+            "type": "string"
+          },
+          "nama": {
+            "title": "Nama",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nama",
+          "alamat"
+        ],
+        "title": "WarungRes",
+        "type": "object"
+      },
+      "WebhookGalatResponse": {
+        "description": "Respons penolakan webhook simulasi.",
+        "properties": {
+          "diterima": {
+            "title": "Diterima",
+            "type": "boolean"
+          },
+          "kode": {
+            "title": "Kode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "diterima",
+          "kode"
+        ],
+        "title": "WebhookGalatResponse",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "NOURBIE API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/m/{token}": {
+      "get": {
+        "description": "Tampilkan halaman mitra tanpa mengubah state atau membocorkan data anak.",
+        "operationId": "lihat_halaman_mitra_m__token__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Lihat Halaman Mitra M  Token  Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Sumber daya sudah kedaluwarsa atau ditarik."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Lihat Halaman Mitra",
+        "tags": [
+          "mitra"
+        ]
+      }
+    },
+    "/m/{token}/aksi": {
+      "post": {
+        "description": "Proses tindakan pedagang atau TPG via JSON maupun form HTML.",
+        "operationId": "aksi_halaman_mitra_m__token__aksi_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Aksi Halaman Mitra M  Token  Aksi Post"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Konflik status, versi, atau hash data."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Sumber daya sudah kedaluwarsa atau ditarik."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
+          }
+        },
+        "summary": "Aksi Halaman Mitra",
+        "tags": [
+          "mitra"
+        ]
+      }
+    },
+    "/sehat": {
+      "get": {
+        "description": "Periksa apakah API dan koneksi database PostgreSQL dapat dijangkau.",
+        "operationId": "sehat_sehat_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SehatResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Layanan sementara tidak tersedia."
+          }
+        },
+        "summary": "Sehat",
+        "tags": [
+          "sistem"
+        ]
+      }
+    },
+    "/sim/webhook/{peran}": {
+      "post": {
+        "description": "Terima webhook simulasi dengan verifikasi tanda tangan HMAC.",
+        "operationId": "webhook_simulasi_sim_webhook__peran__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "peran",
+            "required": true,
+            "schema": {
+              "title": "Peran",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookGalatResponse"
+                }
+              }
+            },
+            "description": "Payload webhook tidak sah."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookGalatResponse"
+                }
+              }
+            },
+            "description": "Tanda tangan webhook tidak sah."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookGalatResponse"
+                }
+              }
+            },
+            "description": "Peran webhook tidak dikenal."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Webhook Simulasi",
+        "tags": [
+          "simulasi"
+        ]
+      }
+    },
+    "/v1/asisten/tafsir": {
+      "post": {
+        "description": "Tafsirkan perubahan menu dari teks bebas (tanpa disimpan/dicatat) atau tombol cepat.",
+        "operationId": "tafsir_asisten_v1_asisten_tafsir_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AsistenTafsirRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AsistenTafsirResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Permintaan terlalu sering."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Layanan sementara tidak tersedia."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Waktu pemrosesan optimasi terlampaui."
+          }
+        },
+        "summary": "Tafsir Asisten",
+        "tags": [
+          "asisten"
+        ]
+      }
+    },
+    "/v1/bahan-dilarang": {
+      "post": {
+        "description": "Tambahkan bahan atau alergen dilarang secara monoton, gugurkan snapshot, batalkan item.",
+        "operationId": "tambah_bahan_dilarang_v1_bahan_dilarang_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BahanDilarangRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BahanDilarangResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Konflik status, versi, atau hash data."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
+          }
+        },
+        "summary": "Tambah Bahan Dilarang",
+        "tags": [
+          "bahan-dilarang"
+        ]
+      }
+    },
+    "/v1/paket": {
+      "get": {
+        "description": "Kembalikan metadata seluruh paket data aktif.",
+        "operationId": "daftar_paket_v1_paket_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DaftarPaketResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Daftar Paket",
+        "tags": [
+          "paket"
+        ]
+      }
+    },
+    "/v1/paket/{jenis}/{versi}": {
+      "get": {
+        "description": "Kembalikan isi JSON mentah satu paket beserta header ETag SHA-256.",
+        "operationId": "ambil_isi_paket_v1_paket__jenis___versi__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "jenis",
+            "required": true,
+            "schema": {
+              "title": "Jenis",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "versi",
+            "required": true,
+            "schema": {
+              "title": "Versi",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ambil Isi Paket",
+        "tags": [
+          "paket"
+        ]
+      }
+    },
+    "/v1/persetujuan": {
+      "post": {
+        "description": "Catat persetujuan pesanan atau rujukan dengan urutan pemeriksaan 5 langkah.",
+        "operationId": "catat_persetujuan_v1_persetujuan_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/PersetujuanPesananReq"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PersetujuanRujukanReq"
+                  }
+                ],
+                "title": "Req"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersetujuanRes"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Konflik status, versi, atau hash data."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sumber daya sudah kedaluwarsa atau ditarik."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
+          }
+        },
+        "summary": "Catat Persetujuan",
+        "tags": [
+          "hitl"
+        ]
+      }
+    },
+    "/v1/persetujuan/{kunci_idempotensi}/tarik": {
+      "post": {
+        "description": "Tarik rujukan atau pesanan berdasarkan kunci idempotensi.",
+        "operationId": "tarik_persetujuan_v1_persetujuan__kunci_idempotensi__tarik_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kunci_idempotensi",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Kunci Idempotensi",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TarikRes"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Tarik Persetujuan",
+        "tags": [
+          "hitl"
+        ]
+      }
+    },
+    "/v1/pesanan": {
+      "get": {
+        "description": "Ambil seluruh pesanan milik sesi aktif.",
+        "operationId": "daftar_pesanan_v1_pesanan_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DaftarPesananRes"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          }
+        },
+        "summary": "Daftar Pesanan",
+        "tags": [
+          "pesanan"
+        ]
+      }
+    },
+    "/v1/pesanan/{pesanan_id}/batal": {
+      "post": {
+        "description": "Batalkan satu pesanan bila belum berstatus SIAP.",
+        "operationId": "batal_pesanan_v1_pesanan__pesanan_id__batal_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pesanan_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Pesanan Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PesananRes"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Konflik status, versi, atau hash data."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Batal Pesanan",
+        "tags": [
+          "pesanan"
+        ]
+      }
+    },
+    "/v1/pesanan/{pesanan_id}/item/{item_id}/lewati": {
+      "post": {
+        "description": "Tandai 'Lanjut tanpa ini' tanpa mengubah jawaban warung.",
+        "operationId": "lewati_item_pesanan_v1_pesanan__pesanan_id__item__item_id__lewati_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pesanan_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Pesanan Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "title": "Item Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PesananRes"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
+          }
+        },
+        "summary": "Lewati Item Pesanan",
+        "tags": [
+          "pesanan"
+        ]
+      }
+    },
+    "/v1/rencana": {
+      "post": {
+        "description": "Susun menu 7 hari (async def sesuai ADR-11; Semaphore hanya membungkus solver).",
+        "operationId": "buat_rencana_v1_rencana_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuatRencanaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RencanaResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Permintaan terlalu sering."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Layanan sementara tidak tersedia."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Waktu pemrosesan optimasi terlampaui."
+          }
+        },
+        "summary": "Buat Rencana",
+        "tags": [
+          "rencana"
+        ]
+      }
+    },
+    "/v1/rencana/{id}": {
+      "get": {
+        "description": "Ambil ulang satu rencana milik sesi pemanggil (404 untuk milik sesi lain, T-01).",
+        "operationId": "ambil_rencana_v1_rencana__id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RencanaResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ambil Rencana",
+        "tags": [
+          "rencana"
+        ]
+      }
+    },
+    "/v1/rujukan": {
+      "get": {
+        "description": "Ambil seluruh rujukan milik sesi aktif.",
+        "operationId": "daftar_rujukan_v1_rujukan_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DaftarRujukanRes"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          }
+        },
+        "summary": "Daftar Rujukan",
+        "tags": [
+          "rujukan"
+        ]
+      }
+    },
+    "/v1/rujukan/{rujukan_id}/kirim-ulang": {
+      "post": {
+        "description": "Antrekan ulang RUJUKAN_BARU dengan event_id yang sama.",
+        "operationId": "kirim_ulang_rujukan_v1_rujukan__rujukan_id__kirim_ulang_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rujukan_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Rujukan Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RujukanRes"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Konflik status, versi, atau hash data."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Kirim Ulang Rujukan",
+        "tags": [
+          "rujukan"
+        ]
+      }
+    },
+    "/v1/sesi": {
+      "delete": {
+        "description": "Hapus sesi pemanggil beserta seluruh turunannya (ON DELETE CASCADE).",
+        "operationId": "hapus_sesi_v1_sesi_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          }
+        },
+        "summary": "Hapus Sesi",
+        "tags": [
+          "sesi"
+        ]
+      },
+      "post": {
+        "description": "Buat sesi demo atau pilot baru dan simpan hanya hash SHA-256 tokennya.",
+        "operationId": "buat_sesi_v1_sesi_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuatSesiRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuatSesiResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Buat Sesi",
+        "tags": [
+          "sesi"
+        ]
+      }
+    },
+    "/v1/snapshot": {
+      "post": {
+        "description": "Buat snapshot kanonik pesanan dari rencana milik sesi aktif.",
+        "operationId": "buat_snapshot_pesanan_v1_snapshot_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SnapshotReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SnapshotRes"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Konflik status, versi, atau hash data."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sumber daya sudah kedaluwarsa atau ditarik."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
+          }
+        },
+        "summary": "Buat Snapshot Pesanan",
+        "tags": [
+          "hitl"
+        ]
+      }
+    }
+  }
+}
