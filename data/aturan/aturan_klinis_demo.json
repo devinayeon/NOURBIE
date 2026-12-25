@@ -1,0 +1,50 @@
+{
+  "versi": "klinis-1.0.0",
+  "untuk_demo": true,
+  "versi_minimum": "0.1.0",
+  "sumber": "DEMO_SINTETIS_PERLU_VERIFIKASI_TKPI",
+  "disahkan_oleh": null,
+  "disahkan_pada": null,
+  "catatan": "Aturan klinis dan optimasi untuk demo. Wajib diverifikasi tenaga kesehatan sebelum pilot.",
+  "usia_layanan_bulan": {"min": 6, "maks_eksklusif": 24},
+  "masa_berlaku_triase_hari": 7,
+  "selisih_wlz_hari_maks": 30,
+  "batas_timbang_segar_hari": 31,
+  "koreksi_minggu_tidak_diketahui": 12,
+  "energi_susu_kkal": 0,
+  "batas_harian": {
+    "vit_a_praform_mcg": 600,
+    "vit_a_minyak_mcg_per_gram": 13.5,
+    "minyak_g": 10,
+    "hati_gram_per_sajian": 8,
+    "hati_maks_kali_per_minggu": 1,
+    "seng_mg_6_11": 5,
+    "seng_mg_12_23": 7
+  },
+  "batas_zscore_ketik_ulang": {
+    "waz": [-6.0, 5.0],
+    "laz": [-6.0, 6.0],
+    "wlz": [-5.0, 5.0],
+    "lila_cm": [8.0, 22.0],
+    "panjang_turun_cm": 1.0
+  },
+  "kbm_gram_per_bulan": {
+    "L": {"6": 400, "7": 400, "8": 300, "9": 300, "10": 300, "11": 300, "12_24": 200},
+    "P": {"6": 400, "7": 300, "8": 300, "9": 300, "10": 300, "11": 200, "12_24": 200}
+  },
+  "jendela_kecepatan_hari": {
+    "1_bulan": [26, 35],
+    "2_bulan": [54, 68]
+  },
+  "gerbang_pangan": {
+    "6-8": {"tekstur": "LUMAT", "makan_utama_min": 2, "slot_utama_asi": 2, "slot_selingan_asi": 1},
+    "9-11": {"tekstur": "CINCANG", "makan_utama_min": 3, "slot_utama_asi": 3, "slot_selingan_asi": 1},
+    "12-23": {"tekstur": "KELUARGA", "makan_utama_min": 3, "slot_utama_asi": 3, "slot_selingan_asi": 2}
+  },
+  "target_harian": {
+    "6-8": {"energi_asi": 200, "energi_non_asi": 600, "protein_asi": 9, "protein_non_asi": 15, "besi_mg": 11, "seng_mg": 3, "folat_mcg": 80, "kalsium_mg": 270},
+    "9-11": {"energi_asi": 300, "energi_non_asi": 700, "protein_asi": 9, "protein_non_asi": 15, "besi_mg": 11, "seng_mg": 3, "folat_mcg": 80, "kalsium_mg": 270},
+    "12-23": {"energi_asi": 550, "energi_non_asi": 900, "protein_asi": 11, "protein_non_asi": 20, "besi_mg": 7, "seng_mg": 3, "folat_mcg": 160, "kalsium_mg": 650}
+  },
+  "alergen_baru_maks_per_rencana": 1
+}
