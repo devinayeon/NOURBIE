@@ -156,9 +156,9 @@ class AksiMitraReq(BaseModel):
         "TINDAK_LANJUTI",
         "SELESAI",
     ]
-    item_id: int | None = Field(default=None, ge=1)
-    harga_baru_rp: int | None = Field(default=None, ge=1)
-    versi: int = Field(ge=1)
+    item_id: int | None = Field(default=None, ge=1, le=9_000_000_000_000_000_000)
+    harga_baru_rp: int | None = Field(default=None, ge=1, le=100_000_000)
+    versi: int = Field(ge=1, le=1_000_000)
 
     @field_validator("item_id", "harga_baru_rp", "versi", mode="before")
     @classmethod

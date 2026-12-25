@@ -132,7 +132,11 @@ def _ambil_tujuan_dan_rahasia(
 
 
 def _bangun_payload_kirim(
-    baris: dict[str, Any], *, base_url: str, hmac_secret: str
+    baris: dict[str, Any],
+    *,
+    base_url: str,
+    hmac_secret: str,
+    event_id_tautan: str | None = None,
 ) -> tuple[str, bytes]:
     mentah = baris["payload"]
     isi = json.loads(mentah) if isinstance(mentah, str) else dict(mentah or {})
@@ -140,7 +144,10 @@ def _bangun_payload_kirim(
     isi["event_id"] = event_id_str
     isi.setdefault("jenis", str(baris["jenis"]))
     isi.setdefault("versi", int(baris["versi_objek"]))
-    isi["tautan"] = f"{base_url.rstrip('/')}/m/{buat_token_mitra(hmac_secret, event_id_str)}"
+    if event_id_tautan is not None:
+        isi["tautan"] = f"{base_url.rstrip('/')}/m/{buat_token_mitra(hmac_secret, event_id_tautan)}"
+    else:
+        isi.pop("tautan", None)
     body_bytes = json.dumps(isi, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
     return event_id_str, body_bytes
 
@@ -212,10 +219,28 @@ def proses_satu_pengiriman(
         _tandai_mati(conn, bid, jenis, baris["rujukan_id"], galat_awal or "KONFIG_KOSONG")
         conn.commit()
         return True
+    event_id_tautan: str | None
+    if jenis in ("PESANAN_BARU", "RUJUKAN_BARU"):
+        event_id_tautan = str(baris["event_id"])
+    elif jenis == "ITEM_BATAL" and baris["pesanan_id"] is not None:
+        row_awal = conn.execute(
+            text(
+                "SELECT event_id FROM pengiriman "
+                "WHERE pesanan_id = :pid AND jenis = 'PESANAN_BARU' "
+                "ORDER BY id DESC LIMIT 1"
+            ),
+            {"pid": baris["pesanan_id"]},
+        ).first()
+        event_id_tautan = str(row_awal[0]) if row_awal is not None else None
+    else:
+        event_id_tautan = None
     conn.commit()
 
     event_id_str, body_bytes = _bangun_payload_kirim(
-        baris, base_url=base_url, hmac_secret=hmac_secret
+        baris,
+        base_url=base_url,
+        hmac_secret=hmac_secret,
+        event_id_tautan=event_id_tautan,
     )
     berhasil, langsung_mati, galat_kirim = _kirim_http(
         http_client, url, rahasia, event_id_str, body_bytes, int(waktu.timestamp())

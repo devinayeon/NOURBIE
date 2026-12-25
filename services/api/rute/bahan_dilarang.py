@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
@@ -20,12 +21,15 @@ from db.tabel import (
     pengiriman,
     pesanan,
     pesanan_item,
+    rencana,
     sesi,
     snapshot,
+    token_mitra,
 )
 from galat import GalatApi
 from keamanan import ambil_sesi
 from kirim.pekerja import tentukan_status_pesanan
+from rute.hitl_bantu import ambil_bahan_dari_resep, kumpulkan_kode_resep_hari
 from skema.galat import respons_galat
 from skema.rencana_asisten import BahanDilarangRequest, BahanDilarangResponse, ItemDampak
 
@@ -35,17 +39,26 @@ _STATUS_PESANAN_AKTIF = ("MENUNGGU_PEDAGANG", "DISANGGUPI", "SIAP")
 _STATUS_ITEM_BISA_BATAL = ("DIMINTA", "DISANGGUPI")
 
 
+def _urai_objek_json(nilai: Any) -> dict[str, Any]:
+    if isinstance(nilai, dict):
+        return nilai
+    if isinstance(nilai, str):
+        try:
+            data = json.loads(nilai)
+        except json.JSONDecodeError:
+            return {}
+        return data if isinstance(data, dict) else {}
+    return {}
+
+
 def _snapshot_memuat_dilarang(
     isi_teks: str,
     semua_dilarang: set[str],
     peta_penawaran_kode: dict[int, str],
+    hasil_rencana: dict[str, Any] | None = None,
+    peta_resep_bahan: dict[str, set[str]] | None = None,
 ) -> bool:
-    try:
-        data = json.loads(isi_teks)
-    except json.JSONDecodeError:
-        return False
-    if not isinstance(data, dict):
-        return False
+    data = _urai_objek_json(isi_teks)
     for kelompok in data.get("belanja", []):
         if not isinstance(kelompok, dict):
             continue
@@ -57,6 +70,10 @@ def _snapshot_memuat_dilarang(
                 return True
             pen_id = item.get("penawaran_id")
             if isinstance(pen_id, int) and peta_penawaran_kode.get(pen_id) in semua_dilarang:
+                return True
+    if hasil_rencana and peta_resep_bahan:
+        for kode_resep in kumpulkan_kode_resep_hari(hasil_rencana):
+            if peta_resep_bahan.get(kode_resep, set()) & semua_dilarang:
                 return True
     return False
 
@@ -149,21 +166,34 @@ def tambah_bahan_dilarang(
 
         snap_rows = (
             conn.execute(
-                select(snapshot.c.id, snapshot.c.isi_teks)
+                select(snapshot.c.id, snapshot.c.isi_teks, rencana.c.hasil.label("hasil_rencana"))
+                .select_from(snapshot.outerjoin(rencana, snapshot.c.rencana_id == rencana.c.id))
                 .where(
                     snapshot.c.sesi_id == sesi_id,
                     snapshot.c.status == "MENUNGGU",
                     snapshot.c.jenis == "PESANAN",
                 )
-                .with_for_update()
+                .with_for_update(of=snapshot)
             )
             .mappings()
             .all()
         )
+        hasil_per_snap = {r["id"]: _urai_objek_json(r["hasil_rencana"]) for r in snap_rows}
+        semua_kode_resep: set[str] = set()
+        for h_dict in hasil_per_snap.values():
+            semua_kode_resep.update(kumpulkan_kode_resep_hari(h_dict))
+        peta_resep_bahan = ambil_bahan_dari_resep(conn, semua_kode_resep)
+
         snapshot_gugur_ids = [
             r["id"]
             for r in snap_rows
-            if _snapshot_memuat_dilarang(str(r["isi_teks"]), semua_dilarang, peta_pen_kode)
+            if _snapshot_memuat_dilarang(
+                str(r["isi_teks"]),
+                semua_dilarang,
+                peta_pen_kode,
+                hasil_rencana=hasil_per_snap[r["id"]],
+                peta_resep_bahan=peta_resep_bahan,
+            )
         ]
         if snapshot_gugur_ids:
             conn.execute(
@@ -215,13 +245,14 @@ def tambah_bahan_dilarang(
             i_status = str(row["status_item"])
             b_kode = str(row["kode_bahan"]).lower()
             dampak = ItemDampak(item_id=item_id, pesanan_id=pid, kode_pesanan=p_kode, bahan=b_kode)
-            if p_status == "DIAMBIL":
+            if p_status == "DIAMBIL" and i_status == "DISANGGUPI":
                 item_sudah_diambil.append(dampak)
-            elif i_status in _STATUS_ITEM_BISA_BATAL:
+            elif p_status != "DIAMBIL" and i_status in _STATUS_ITEM_BISA_BATAL:
                 item_dibatalkan.append(dampak)
                 batal_per_pesanan.setdefault(pid, []).append(item_id)
                 info_pesanan[pid] = (p_kode, p_status, p_versi)
 
+        sekarang = datetime.now(UTC)
         pesanan_terdampak: list[UUID] = []
         for pid, item_ids in batal_per_pesanan.items():
             p_kode, p_status, p_versi = info_pesanan[pid]
@@ -260,6 +291,25 @@ def tambah_bahan_dilarang(
                     409,
                     "VERSI_BERUBAH",
                     "Status pesanan berubah bersamaan. Muat ulang dan coba lagi.",
+                )
+
+            if status_baru == "DIBATALKAN":
+                conn.execute(
+                    update(pengiriman)
+                    .where(
+                        pengiriman.c.pesanan_id == pid,
+                        pengiriman.c.jenis == "PESANAN_BARU",
+                        pengiriman.c.status.in_(("ANTRE", "MENGIRIM")),
+                    )
+                    .values(status="DIABAIKAN", sewa_sampai=None)
+                )
+                conn.execute(
+                    update(token_mitra)
+                    .where(
+                        token_mitra.c.pesanan_id == pid,
+                        token_mitra.c.dicabut_at.is_(None),
+                    )
+                    .values(dicabut_at=sekarang)
                 )
 
             jenis_kirim = "PESANAN_BATAL" if status_baru == "DIBATALKAN" else "ITEM_BATAL"
