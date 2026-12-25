@@ -457,6 +457,42 @@
         "title": "DaftarRujukanRes",
         "type": "object"
       },
+      "GalatResponse": {
+        "description": "Amplop respons galat tunggal sesuai kontrak API.",
+        "properties": {
+          "id_permintaan": {
+            "title": "Id Permintaan",
+            "type": "string"
+          },
+          "kode": {
+            "title": "Kode",
+            "type": "string"
+          },
+          "pesan": {
+            "title": "Pesan",
+            "type": "string"
+          },
+          "rincian": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rincian"
+          }
+        },
+        "required": [
+          "kode",
+          "pesan",
+          "id_permintaan"
+        ],
+        "title": "GalatResponse",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -1344,6 +1380,25 @@
         ],
         "title": "WarungRes",
         "type": "object"
+      },
+      "WebhookGalatResponse": {
+        "description": "Respons penolakan webhook simulasi.",
+        "properties": {
+          "diterima": {
+            "title": "Diterima",
+            "type": "boolean"
+          },
+          "kode": {
+            "title": "Kode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "diterima",
+          "kode"
+        ],
+        "title": "WebhookGalatResponse",
+        "type": "object"
       }
     }
   },
@@ -1378,6 +1433,21 @@
               }
             },
             "description": "Successful Response"
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Sumber daya sudah kedaluwarsa atau ditarik."
           },
           "422": {
             "content": {
@@ -1422,15 +1492,65 @@
             },
             "description": "Successful Response"
           },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Konflik status, versi, atau hash data."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Sumber daya sudah kedaluwarsa atau ditarik."
+          },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
           }
         },
         "summary": "Aksi Halaman Mitra",
@@ -1453,6 +1573,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Layanan sementara tidak tersedia."
           }
         },
         "summary": "Sehat",
@@ -1484,6 +1614,36 @@
               }
             },
             "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookGalatResponse"
+                }
+              }
+            },
+            "description": "Payload webhook tidak sah."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookGalatResponse"
+                }
+              }
+            },
+            "description": "Tanda tangan webhook tidak sah."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookGalatResponse"
+                }
+              }
+            },
+            "description": "Peran webhook tidak dikenal."
           },
           "422": {
             "content": {
@@ -1527,15 +1687,65 @@
             },
             "description": "Successful Response"
           },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/GalatResponse"
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Permintaan terlalu sering."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Layanan sementara tidak tersedia."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Waktu pemrosesan optimasi terlampaui."
           }
         },
         "summary": "Tafsir Asisten",
@@ -1569,15 +1779,35 @@
             },
             "description": "Successful Response"
           },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Konflik status, versi, atau hash data."
+          },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/GalatResponse"
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
           }
         },
         "summary": "Tambah Bahan Dilarang",
@@ -1641,6 +1871,16 @@
             },
             "description": "Successful Response"
           },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
           "422": {
             "content": {
               "application/json": {
@@ -1703,15 +1943,55 @@
             },
             "description": "Successful Response"
           },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Konflik status, versi, atau hash data."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sumber daya sudah kedaluwarsa atau ditarik."
+          },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/GalatResponse"
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
           }
         },
         "summary": "Catat Persetujuan",
@@ -1747,6 +2027,26 @@
             },
             "description": "Successful Response"
           },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
           "422": {
             "content": {
               "application/json": {
@@ -1778,6 +2078,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
           }
         },
         "summary": "Daftar Pesanan",
@@ -1812,6 +2122,36 @@
               }
             },
             "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Konflik status, versi, atau hash data."
           },
           "422": {
             "content": {
@@ -1866,15 +2206,35 @@
             },
             "description": "Successful Response"
           },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/GalatResponse"
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
           }
         },
         "summary": "Lewati Item Pesanan",
@@ -1908,15 +2268,55 @@
             },
             "description": "Successful Response"
           },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/GalatResponse"
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Permintaan terlalu sering."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Layanan sementara tidak tersedia."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Waktu pemrosesan optimasi terlampaui."
           }
         },
         "summary": "Buat Rencana",
@@ -1952,6 +2352,26 @@
             },
             "description": "Successful Response"
           },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
           "422": {
             "content": {
               "application/json": {
@@ -1983,6 +2403,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
           }
         },
         "summary": "Daftar Rujukan",
@@ -2018,6 +2448,36 @@
             },
             "description": "Successful Response"
           },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Konflik status, versi, atau hash data."
+          },
           "422": {
             "content": {
               "application/json": {
@@ -2042,6 +2502,16 @@
         "responses": {
           "204": {
             "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
           }
         },
         "summary": "Hapus Sesi",
@@ -2115,15 +2585,55 @@
             },
             "description": "Successful Response"
           },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sesi tidak ditemukan atau sudah berakhir."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Data tidak ditemukan."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Konflik status, versi, atau hash data."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GalatResponse"
+                }
+              }
+            },
+            "description": "Sumber daya sudah kedaluwarsa atau ditarik."
+          },
           "422": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/GalatResponse"
                 }
               }
             },
-            "description": "Validation Error"
+            "description": "Isian permintaan tidak sah atau tidak diizinkan."
           }
         },
         "summary": "Buat Snapshot Pesanan",

@@ -22,6 +22,7 @@ from kirim.tanda import hash_token_mitra
 from konfigurasi import ambil_pengaturan
 from rute.hitl_bantu import format_rp, pastikan_utc
 from rute.mitra_aksi import HEADER_MITRA, proses_aksi_pedagang, proses_aksi_tpg
+from skema.galat import respons_galat
 from skema.hitl import AksiMitraReq
 
 router = APIRouter(tags=["mitra"])
@@ -161,7 +162,17 @@ def _respons_kedaluwarsa(request: Request, paksa_json: bool = False) -> Any:
     return _render_mitra(request, 410, {"peran": None, "kode": "", "kedaluwarsa": True})
 
 
-@router.get("/m/{token}")
+_RESPONS_MITRA_LIHAT = {
+    kode: {**spec, "content": {"text/html": {"schema": {"type": "string"}}}}
+    for kode, spec in respons_galat(410).items()
+}
+_RESPONS_MITRA_AKSI = {
+    kode: {**spec, "content": {"text/html": {"schema": {"type": "string"}}}}
+    for kode, spec in respons_galat(404, 409, 410, 422).items()
+}
+
+
+@router.get("/m/{token}", responses=_RESPONS_MITRA_LIHAT)
 def lihat_halaman_mitra(
     token: str,
     request: Request,
@@ -202,7 +213,7 @@ def lihat_halaman_mitra(
     )
 
 
-@router.post("/m/{token}/aksi")
+@router.post("/m/{token}/aksi", responses=_RESPONS_MITRA_AKSI)
 def aksi_halaman_mitra(
     token: str,
     request: Request,

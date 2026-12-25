@@ -230,7 +230,7 @@ def muat_hasil_persetujuan_tersimpan(
                 )
                 .join(pedagang, pedagang.c.id == pesanan.c.pedagang_id)
                 .where(pesanan.c.persetujuan_id == pers_row["id"])
-                .order_by(pesanan.c.tanggal_ambil.asc(), pesanan.c.kode.asc())
+                .order_by(pesanan.c.tanggal_ambil.asc(), pedagang.c.kode.asc())
             )
             .mappings()
             .all()

@@ -16,12 +16,18 @@ from galat import GalatApi
 from keamanan import ambil_sesi
 from konfigurasi import ambil_pengaturan
 from rute.hitl_bantu import serialisasi_rujukan
+from skema.galat import respons_galat
 from skema.hitl import DaftarRujukanRes, RujukanRes
 
 router = APIRouter(prefix="/v1", tags=["rujukan"])
 
 
-@router.get("/rujukan", response_model=DaftarRujukanRes, response_model_exclude_unset=True)
+@router.get(
+    "/rujukan",
+    response_model=DaftarRujukanRes,
+    response_model_exclude_unset=True,
+    responses=respons_galat(401),
+)
 def daftar_rujukan(
     sesi_aktif: dict[str, Any] = Depends(ambil_sesi),  # noqa: B008
     conn: Connection = Depends(ambil_koneksi),  # noqa: B008
@@ -55,6 +61,7 @@ def daftar_rujukan(
     "/rujukan/{rujukan_id}/kirim-ulang",
     response_model=RujukanRes,
     response_model_exclude_unset=True,
+    responses=respons_galat(401, 404, 409),
 )
 def kirim_ulang_rujukan(
     rujukan_id: UUID,

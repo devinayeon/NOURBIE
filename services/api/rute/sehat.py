@@ -8,12 +8,13 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from db.mesin import ambil_mesin
 from galat import GalatApi
+from skema.galat import respons_galat
 from skema.sesi_paket import SehatResponse
 
 router = APIRouter(tags=["sistem"])
 
 
-@router.get("/sehat", response_model=SehatResponse)
+@router.get("/sehat", response_model=SehatResponse, responses=respons_galat(503))
 def sehat() -> SehatResponse:
     """Periksa apakah API dan koneksi database PostgreSQL dapat dijangkau."""
     try:
