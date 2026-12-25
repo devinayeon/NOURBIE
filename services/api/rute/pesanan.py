@@ -16,12 +16,18 @@ from galat import GalatApi
 from keamanan import ambil_sesi
 from konfigurasi import ambil_pengaturan
 from rute.hitl_bantu import serialisasi_pesanan
+from skema.galat import respons_galat
 from skema.hitl import DaftarPesananRes, PesananRes
 
 router = APIRouter(prefix="/v1", tags=["pesanan"])
 
 
-@router.get("/pesanan", response_model=DaftarPesananRes, response_model_exclude_unset=True)
+@router.get(
+    "/pesanan",
+    response_model=DaftarPesananRes,
+    response_model_exclude_unset=True,
+    responses=respons_galat(401),
+)
 def daftar_pesanan(
     sesi_aktif: dict[str, Any] = Depends(ambil_sesi),  # noqa: B008
     conn: Connection = Depends(ambil_koneksi),  # noqa: B008
@@ -55,6 +61,7 @@ def daftar_pesanan(
     "/pesanan/{pesanan_id}/batal",
     response_model=PesananRes,
     response_model_exclude_unset=True,
+    responses=respons_galat(401, 404, 409),
 )
 def batal_pesanan(
     pesanan_id: UUID,
@@ -165,6 +172,7 @@ def batal_pesanan(
     "/pesanan/{pesanan_id}/item/{item_id}/lewati",
     response_model=PesananRes,
     response_model_exclude_unset=True,
+    responses=respons_galat(401, 404, 422),
 )
 def lewati_item_pesanan(
     pesanan_id: UUID,

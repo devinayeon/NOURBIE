@@ -31,6 +31,7 @@ from rute.rencana_bantu import (
     susun_kendala_dan_permintaan,
     validasi_versi_aturan,
 )
+from skema.galat import respons_galat
 from skema.rencana_asisten import BuatRencanaRequest, RencanaResponse
 
 router = APIRouter(prefix="/v1", tags=["rencana"])
@@ -148,7 +149,11 @@ def _simpan_hasil_baru_sync(
         )
 
 
-@router.post("/rencana", response_model=RencanaResponse)
+@router.post(
+    "/rencana",
+    response_model=RencanaResponse,
+    responses=respons_galat(401, 422, 429, 503, 504),
+)
 async def buat_rencana(request: Request, payload: BuatRencanaRequest) -> RencanaResponse:
     """Susun menu 7 hari (async def sesuai ADR-11; Semaphore hanya membungkus solver)."""
     sekarang_utc = datetime.now(UTC)
@@ -195,7 +200,11 @@ async def buat_rencana(request: Request, payload: BuatRencanaRequest) -> Rencana
     return _bangun_respons(rencana_id, hasil_dict, "LANGSUNG", kedaluwarsa_at)
 
 
-@router.get("/rencana/{id}", response_model=RencanaResponse)
+@router.get(
+    "/rencana/{id}",
+    response_model=RencanaResponse,
+    responses=respons_galat(401, 404),
+)
 def ambil_rencana(
     id: UUID,
     sesi_aktif: dict[str, Any] = Depends(ambil_sesi),  # noqa: B008

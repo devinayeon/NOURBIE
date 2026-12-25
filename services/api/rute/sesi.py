@@ -12,6 +12,7 @@ from sqlalchemy.engine import Connection
 from db.mesin import ambil_koneksi
 from db.tabel import audit, sesi
 from keamanan import ambil_sesi, buat_token_sesi, hash_sha256_teks
+from skema.galat import respons_galat
 from skema.sesi_paket import BuatSesiRequest, BuatSesiResponse
 
 router = APIRouter(prefix="/v1", tags=["sesi"])
@@ -60,7 +61,7 @@ def buat_sesi(
     return BuatSesiResponse(token=token, kedaluwarsa_at=kedaluwarsa_at)
 
 
-@router.delete("/sesi", status_code=204)
+@router.delete("/sesi", status_code=204, responses=respons_galat(401))
 def hapus_sesi(
     sesi_aktif: dict[str, Any] = Depends(ambil_sesi),  # noqa: B008
     conn: Connection = Depends(ambil_koneksi),  # noqa: B008

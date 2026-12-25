@@ -15,6 +15,7 @@ from sqlalchemy.engine import Connection
 from db.mesin import ambil_koneksi
 from db.tabel import versi_data
 from galat import GalatApi
+from skema.galat import respons_galat
 from skema.sesi_paket import DaftarPaketResponse, PaketItem
 
 router = APIRouter(prefix="/v1", tags=["paket"])
@@ -59,7 +60,7 @@ def daftar_paket(
     return DaftarPaketResponse(paket=items)
 
 
-@router.get("/paket/{jenis}/{versi}")
+@router.get("/paket/{jenis}/{versi}", responses=respons_galat(404))
 def ambil_isi_paket(
     jenis: str,
     versi: str,

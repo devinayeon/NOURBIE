@@ -136,7 +136,10 @@ def buat_pesanan_dari_snapshot(
     daftar_hasil: list[dict[str, Any]] = []
     tanggal_terakhir: date | None = None
 
-    for kelompok in isi_snap.get("belanja", []):
+    for kelompok in sorted(
+        isi_snap.get("belanja", []),
+        key=lambda k: (str(k["tanggal"]), str(k["pedagang"])),
+    ):
         ped_kode = str(kelompok["pedagang"])
         ped_row = conn.execute(select(pedagang.c.id).where(pedagang.c.kode == ped_kode)).first()
         if ped_row is None:

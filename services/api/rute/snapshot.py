@@ -15,6 +15,7 @@ from db.tabel import rencana, snapshot
 from galat import GalatApi
 from keamanan import ambil_sesi, hash_sha256_teks, json_kanonik
 from rute.hitl_bantu import ada_pesanan_hidup, format_waktu_utc, pastikan_utc
+from skema.galat import respons_galat
 from skema.hitl import SnapshotReq, SnapshotRes
 
 router = APIRouter(prefix="/v1", tags=["hitl"])
@@ -41,7 +42,12 @@ def _normalkan_kekurangan(nilai: Any) -> list[str]:
     return hasil
 
 
-@router.post("/snapshot", response_model=SnapshotRes, status_code=201)
+@router.post(
+    "/snapshot",
+    response_model=SnapshotRes,
+    status_code=201,
+    responses=respons_galat(401, 404, 409, 410, 422),
+)
 def buat_snapshot_pesanan(
     req: SnapshotReq,
     sesi_aktif: dict[str, Any] = Depends(ambil_sesi),  # noqa: B008

@@ -31,6 +31,7 @@ from rute.persetujuan_bantu import (
     kunci_sesi,
 )
 from rute.tarik_bantu import jalankan_tarik
+from skema.galat import respons_galat
 from skema.hitl import PersetujuanPesananReq, PersetujuanReq, PersetujuanRes, TarikRes
 
 router = APIRouter(prefix="/v1", tags=["hitl"])
@@ -45,6 +46,7 @@ class _SinyalSnapshotGugur(Exception):
     response_model=PersetujuanRes,
     response_model_exclude_unset=True,
     status_code=201,
+    responses=respons_galat(401, 404, 409, 410, 422),
 )
 def catat_persetujuan(
     req: PersetujuanReq,
@@ -214,7 +216,11 @@ def catat_persetujuan(
         raise
 
 
-@router.post("/persetujuan/{kunci_idempotensi}/tarik", response_model=TarikRes)
+@router.post(
+    "/persetujuan/{kunci_idempotensi}/tarik",
+    response_model=TarikRes,
+    responses=respons_galat(401, 404),
+)
 def tarik_persetujuan(
     kunci_idempotensi: UUID,
     sesi_aktif: dict[str, Any] = Depends(ambil_sesi),  # noqa: B008

@@ -41,6 +41,7 @@ from rute.rencana_bantu import (
     simpan_rencana_db,
     susun_kendala_dan_permintaan,
 )
+from skema.galat import respons_galat
 from skema.rencana_asisten import (
     AsistenTafsirRequest,
     AsistenTafsirResponse,
@@ -189,7 +190,11 @@ def _respons_bahaya(tidak_dipahami: list[str], sumber_tafsir: str) -> AsistenTaf
     )
 
 
-@router.post("/asisten/tafsir", response_model=AsistenTafsirResponse)
+@router.post(
+    "/asisten/tafsir",
+    response_model=AsistenTafsirResponse,
+    responses=respons_galat(401, 404, 422, 429, 503, 504),
+)
 async def tafsir_asisten(request: Request, payload: AsistenTafsirRequest) -> AsistenTafsirResponse:
     """Tafsirkan perubahan menu dari teks bebas (tanpa disimpan/dicatat) atau tombol cepat."""
     teks_bersih = payload.teks.strip() if payload.teks is not None else ""

@@ -26,6 +26,7 @@ from db.tabel import (
 from galat import GalatApi
 from keamanan import ambil_sesi
 from kirim.pekerja import tentukan_status_pesanan
+from skema.galat import respons_galat
 from skema.rencana_asisten import BahanDilarangRequest, BahanDilarangResponse, ItemDampak
 
 router = APIRouter(prefix="/v1", tags=["bahan-dilarang"])
@@ -60,7 +61,11 @@ def _snapshot_memuat_dilarang(
     return False
 
 
-@router.post("/bahan-dilarang", response_model=BahanDilarangResponse)
+@router.post(
+    "/bahan-dilarang",
+    response_model=BahanDilarangResponse,
+    responses=respons_galat(401, 409, 422),
+)
 def tambah_bahan_dilarang(
     payload: BahanDilarangRequest,
     sesi_aktif: dict[str, Any] = Depends(ambil_sesi),  # noqa: B008

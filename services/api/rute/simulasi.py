@@ -9,6 +9,7 @@ from sqlalchemy.engine import Connection
 from db.mesin import ambil_koneksi
 from kirim.simulasi import terima_webhook_simulasi
 from konfigurasi import ambil_pengaturan
+from skema.galat import WebhookGalatResponse
 
 router = APIRouter(tags=["simulasi"])
 
@@ -17,7 +18,14 @@ async def _baca_body_mentah(request: Request) -> bytes:
     return await request.body()
 
 
-@router.post("/sim/webhook/{peran}")
+@router.post(
+    "/sim/webhook/{peran}",
+    responses={
+        400: {"model": WebhookGalatResponse, "description": "Payload webhook tidak sah."},
+        401: {"model": WebhookGalatResponse, "description": "Tanda tangan webhook tidak sah."},
+        403: {"model": WebhookGalatResponse, "description": "Peran webhook tidak dikenal."},
+    },
+)
 def webhook_simulasi(
     peran: str,
     request: Request,
