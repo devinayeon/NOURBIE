@@ -253,11 +253,11 @@ def proses_aksi_pedagang(
             .values(status="HABIS", harga_akhir_rp=None)
         )
     else:
-        if req.harga_baru_rp is None or int(req.harga_baru_rp) <= 0:
+        if req.harga_baru_rp is None or int(req.harga_baru_rp) <= harga_setuju:
             raise GalatApi(
                 422,
                 "ISI_TIDAK_SAH",
-                "harga_baru_rp wajib diisi untuk HARGA_NAIK.",
+                "Harga baru harus lebih tinggi dari harga yang disetujui.",
                 headers=HEADER_MITRA,
             )
         conn.execute(

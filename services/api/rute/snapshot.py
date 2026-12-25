@@ -14,7 +14,13 @@ from db.mesin import ambil_koneksi
 from db.tabel import rencana, snapshot
 from galat import GalatApi
 from keamanan import ambil_sesi, hash_sha256_teks, json_kanonik
-from rute.hitl_bantu import ada_pesanan_hidup, format_waktu_utc, pastikan_utc
+from rute.hitl_bantu import (
+    ada_pesanan_hidup,
+    ambil_bahan_dari_resep,
+    format_waktu_utc,
+    kumpulkan_kode_resep_hari,
+    pastikan_utc,
+)
 from skema.galat import respons_galat
 from skema.hitl import SnapshotReq, SnapshotRes
 
@@ -86,20 +92,23 @@ def buat_snapshot_pesanan(
     kendala = json.loads(kendala_raw) if isinstance(kendala_raw, str) else dict(kendala_raw or {})
 
     bahan_dilarang_sesi = [str(x) for x in (sesi_aktif.get("bahan_dilarang") or [])]
-    set_dilarang = set(bahan_dilarang_sesi)
+    set_dilarang = {x.strip().lower() for x in bahan_dilarang_sesi if x.strip()}
     belanja_raw = hasil.get("belanja") or []
-    belanja_terlarang: list[str] = []
+    bahan_terlarang: set[str] = set()
     for kelompok in belanja_raw:
         for item in kelompok.get("item", []):
-            kode_bahan = str(item.get("bahan", ""))
+            kode_bahan = str(item.get("bahan", "")).strip().lower()
             if kode_bahan in set_dilarang:
-                belanja_terlarang.append(kode_bahan)
-    if belanja_terlarang:
+                bahan_terlarang.add(kode_bahan)
+    peta_resep = ambil_bahan_dari_resep(conn, kumpulkan_kode_resep_hari(hasil))
+    for kode_bahan_set in peta_resep.values():
+        bahan_terlarang.update(kode_bahan_set & set_dilarang)
+    if bahan_terlarang:
         raise GalatApi(
             422,
             "BAHAN_DILARANG",
             "Rencana memuat bahan yang sudah dilaporkan terlarang.",
-            rincian={"bahan": sorted(set(belanja_terlarang))},
+            rincian={"bahan": sorted(bahan_terlarang)},
         )
 
     if ada_pesanan_hidup(conn, sesi_id):

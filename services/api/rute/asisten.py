@@ -22,7 +22,13 @@ from agen import (
     terapkan_perubahan,
     validasi_perubahan,
 )
-from agen.penafsir import ALERGEN_SAH, JENIS_PERUBAHAN_SAH, KELOMPOK_BAHAN_SAH, KUNCI_PERUBAHAN_SAH
+from agen.penafsir import (
+    ALERGEN_SAH,
+    JENIS_PERUBAHAN_SAH,
+    KELOMPOK_BAHAN_SAH,
+    KUNCI_PERUBAHAN_SAH,
+    MAKS_ANGGARAN_HARIAN_RP,
+)
 from db.mesin import ambil_mesin
 from db.tabel import rencana
 from galat import GalatApi
@@ -94,8 +100,13 @@ def _validasi_tombol(
             )
         elif jenis == "UBAH_ANGGARAN":
             nilai = data.get("nilai")
-            if not isinstance(nilai, int) or isinstance(nilai, bool) or nilai <= 0:
-                raise _galat_tombol("Nilai anggaran harus bilangan bulat positif.")
+            if (
+                not isinstance(nilai, int)
+                or isinstance(nilai, bool)
+                or nilai <= 0
+                or nilai > MAKS_ANGGARAN_HARIAN_RP
+            ):
+                raise _galat_tombol("Nilai anggaran harus bilangan bulat antara 1 dan 1.000.000.")
             hasil.append(PerubahanMenu(jenis=jenis, nilai=nilai))
         else:
             nilai, b = data.get("nilai"), data.get("bahan")

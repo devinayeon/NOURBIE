@@ -39,6 +39,7 @@ ALERGEN_SAH: frozenset[str] = frozenset(
 )
 
 KUNCI_PERUBAHAN_SAH: frozenset[str] = frozenset({"jenis", "nilai", "bahan", "jumlah", "satuan"})
+MAKS_ANGGARAN_HARIAN_RP = 1_000_000
 
 INSTRUKSI_SISTEM = (
     "Tugasmu mengubah permintaan pengasuh menjadi daftar perubahan menu.\n"
@@ -326,7 +327,12 @@ def _validasi_satu(
 
     if jenis == "UBAH_ANGGARAN":
         nilai = data.get("nilai")
-        if not _angka_valid(nilai) or float(nilai) <= 0 or not float(nilai).is_integer():
+        if (
+            not _angka_valid(nilai)
+            or float(nilai) <= 0
+            or float(nilai) > MAKS_ANGGARAN_HARIAN_RP
+            or not float(nilai).is_integer()
+        ):
             return None, f"Anggaran tidak sah: {nilai}"
         anggaran = int(nilai)
         if not _angka_muncul_di_teks(anggaran, angka_teks):

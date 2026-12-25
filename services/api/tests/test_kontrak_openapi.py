@@ -75,6 +75,7 @@ def test_schemathesis_smoke_non_destruktif(engine) -> None:
         ("GET", "/v1/paket/{jenis}/{versi}"),
         ("GET", "/m/{token}"),
     )
+
     def _buat_pemeriksa(op, metode: str, jalur: str):
         kecuali = [
             schemathesis.checks.not_a_server_error,

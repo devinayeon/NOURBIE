@@ -11,18 +11,31 @@ from uuid import UUID
 from sqlalchemy import func, insert, select
 from sqlalchemy.engine import Connection
 
-from db.tabel import audit, bahan, pedagang, penawaran, pesanan, rujukan, snapshot, versi_data
+from db.tabel import (
+    audit,
+    bahan,
+    pedagang,
+    penawaran,
+    pesanan,
+    resep,
+    resep_bahan,
+    rujukan,
+    snapshot,
+    versi_data,
+)
 from galat import GalatApi
 from keamanan import hash_sha256_bytes
 from rute.hitl_serial import serialisasi_pesanan, serialisasi_rujukan
 
 __all__ = [
     "ada_pesanan_hidup",
+    "ambil_bahan_dari_resep",
     "buat_kode_unik",
     "buat_snapshot_rujukan_valid",
     "catat_audit",
     "format_rp",
     "format_waktu_utc",
+    "kumpulkan_kode_resep_hari",
     "muat_hasil_persetujuan_tersimpan",
     "pastikan_utc",
     "serialisasi_pesanan",
@@ -258,6 +271,48 @@ def muat_hasil_persetujuan_tersimpan(
         "keputusan": "SETUJU",
         "rujukan": serialisasi_rujukan(conn, ruj_row, mode_sesi, base_url, hmac_secret),
     }
+
+
+def kumpulkan_kode_resep_hari(hasil: Any) -> set[str]:
+    """Kumpulkan seluruh kode resep dari hasil['hari'] secara aman."""
+    if not isinstance(hasil, dict):
+        return set()
+    hari = hasil.get("hari")
+    if not isinstance(hari, list):
+        return set()
+    kode_resep: set[str] = set()
+    for item_hari in hari:
+        if not isinstance(item_hari, dict):
+            continue
+        sajian = item_hari.get("sajian")
+        if not isinstance(sajian, list):
+            continue
+        for item_sajian in sajian:
+            if not isinstance(item_sajian, dict):
+                continue
+            kode = item_sajian.get("resep")
+            if isinstance(kode, str) and kode.strip():
+                kode_resep.add(kode.strip())
+    return kode_resep
+
+
+def ambil_bahan_dari_resep(conn: Connection, kode_resep: set[str]) -> dict[str, set[str]]:
+    """Petakan kode resep ke himpunan kode bahan (lowercase) penyusunnya."""
+    if not kode_resep:
+        return {}
+    rows = conn.execute(
+        select(resep.c.kode, bahan.c.kode)
+        .select_from(
+            resep.join(resep_bahan, resep.c.id == resep_bahan.c.resep_id).join(
+                bahan, resep_bahan.c.bahan_id == bahan.c.id
+            )
+        )
+        .where(resep.c.kode.in_(sorted(kode_resep)))
+    ).all()
+    peta: dict[str, set[str]] = {}
+    for r_kode, b_kode in rows:
+        peta.setdefault(str(r_kode), set()).add(str(b_kode).lower())
+    return peta
 
 
 def ada_pesanan_hidup(conn: Connection, sesi_id: UUID) -> bool:
