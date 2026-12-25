@@ -75,8 +75,15 @@ def test_schemathesis_smoke_non_destruktif(engine) -> None:
         ("GET", "/v1/paket/{jenis}/{versi}"),
         ("GET", "/m/{token}"),
     )
-    for metode, jalur in ops_aman:
-        op = schema[jalur][metode]
+    def _buat_pemeriksa(op, metode: str, jalur: str):
+        kecuali = [
+            schemathesis.checks.not_a_server_error,
+            schemathesis.checks.response_headers_conformance,
+        ]
+        # Token mitra acak yang tidak terdaftar memang dijawab 410 (T-06/T-11),
+        # bukan 2xx; status_code_conformance dan schema check tetap aktif.
+        if jalur == "/m/{token}":
+            kecuali.append(schemathesis.checks.positive_data_acceptance)
 
         @settings(
             max_examples=3,
@@ -85,15 +92,12 @@ def test_schemathesis_smoke_non_destruktif(engine) -> None:
             suppress_health_check=[HealthCheck.too_slow, HealthCheck.filter_too_much],
         )
         @given(case=op.as_strategy())
-        def _cek(case, _m: str = metode, _j: str = jalur) -> None:
+        def _cek(case) -> None:
             resp = case.call()
-            assert resp.status_code < 500, f"{_m} {_j} -> {resp.status_code}: {resp.text}"
-            case.validate_response(
-                resp,
-                excluded_checks=(
-                    schemathesis.checks.not_a_server_error,
-                    schemathesis.checks.response_headers_conformance,
-                ),
-            )
+            assert resp.status_code < 500, f"{metode} {jalur} -> {resp.status_code}: {resp.text}"
+            case.validate_response(resp, excluded_checks=tuple(kecuali))
 
-        _cek()
+        return _cek
+
+    for metode, jalur in ops_aman:
+        _buat_pemeriksa(schema[jalur][metode], metode, jalur)()
