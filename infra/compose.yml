@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nourbie}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nourbie}
+      POSTGRES_DB: ${POSTGRES_DB:-nourbie}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nourbie} -d ${POSTGRES_DB:-nourbie}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-nourbie}:${POSTGRES_PASSWORD:-nourbie}@db:5432/${POSTGRES_DB:-nourbie}
+      BASE_URL: ${BASE_URL:-http://127.0.0.1:8000}
+      APP_ENV: ${APP_ENV:-lokal}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    command:
+      - sh
+      - -c
+      - alembic upgrade head && python /app/tools/muat_data.py && uvicorn main:app --host 0.0.0.0 --port 8000
+
+  pekerja:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-nourbie}:${POSTGRES_PASSWORD:-nourbie}@db:5432/${POSTGRES_DB:-nourbie}
+      BASE_URL: ${BASE_URL:-http://127.0.0.1:8000}
+      APP_ENV: ${APP_ENV:-lokal}
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started
+    command: ["python", "-m", "kirim.pekerja"]
+
+volumes:
+  pgdata:

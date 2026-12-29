@@ -1,0 +1,29 @@
+{
+  "versi_harga": 1,
+  "untuk_demo": true,
+  "sumber": "DEMO_SINTETIS_PERLU_VERIFIKASI_TKPI",
+  "berlaku_hari": 30,
+  "penawaran": [
+    {"pedagang":"sembako-sari","bahan":"beras","nama_kemasan":"250 g","isi_gram":250,"harga_rp":3750,"tersedia":true},
+    {"pedagang":"sembako-sari","bahan":"kacang_hijau","nama_kemasan":"250 g","isi_gram":250,"harga_rp":6500,"tersedia":true},
+    {"pedagang":"sembako-sari","bahan":"minyak_sawit","nama_kemasan":"250 g","isi_gram":250,"harga_rp":4750,"tersedia":true},
+    {"pedagang":"sayur-bu-rina","bahan":"kentang","nama_kemasan":"250 g","isi_gram":250,"harga_rp":4500,"tersedia":true},
+    {"pedagang":"sayur-bu-rina","bahan":"ubi_kuning","nama_kemasan":"250 g","isi_gram":250,"harga_rp":2500,"tersedia":true},
+    {"pedagang":"sayur-bu-rina","bahan":"tempe","nama_kemasan":"250 g","isi_gram":250,"harga_rp":3500,"tersedia":true},
+    {"pedagang":"sayur-bu-rina","bahan":"tahu","nama_kemasan":"250 g","isi_gram":250,"harga_rp":3000,"tersedia":true},
+    {"pedagang":"sayur-bu-rina","bahan":"bayam","nama_kemasan":"250 g","isi_gram":250,"harga_rp":4000,"tersedia":true},
+    {"pedagang":"sayur-bu-rina","bahan":"wortel","nama_kemasan":"250 g","isi_gram":250,"harga_rp":3750,"tersedia":true},
+    {"pedagang":"sayur-bu-rina","bahan":"labu_kuning","nama_kemasan":"250 g","isi_gram":250,"harga_rp":3000,"tersedia":true},
+    {"pedagang":"sayur-bu-rina","bahan":"tomat","nama_kemasan":"250 g","isi_gram":250,"harga_rp":4000,"tersedia":true},
+    {"pedagang":"sayur-bu-rina","bahan":"bawang","nama_kemasan":"100 g","isi_gram":100,"harga_rp":4500,"tersedia":true},
+    {"pedagang":"ikan-pak-dedi","bahan":"kembung","nama_kemasan":"250 g","isi_gram":250,"harga_rp":10500,"tersedia":true},
+    {"pedagang":"ikan-pak-dedi","bahan":"lele","nama_kemasan":"250 g","isi_gram":250,"harga_rp":7500,"tersedia":true},
+    {"pedagang":"telur-barokah","bahan":"telur_ayam","nama_kemasan":"60 g (1 butir)","isi_gram":60,"harga_rp":1800,"tersedia":true},
+    {"pedagang":"telur-barokah","bahan":"telur_ayam","nama_kemasan":"300 g (5 butir)","isi_gram":300,"harga_rp":9000,"tersedia":true},
+    {"pedagang":"daging-pak-jaya","bahan":"ayam_daging","nama_kemasan":"250 g","isi_gram":250,"harga_rp":10000,"tersedia":true},
+    {"pedagang":"daging-pak-jaya","bahan":"hati_ayam","nama_kemasan":"100 g","isi_gram":100,"harga_rp":3200,"tersedia":true},
+    {"pedagang":"daging-pak-jaya","bahan":"sapi_giling","nama_kemasan":"100 g","isi_gram":100,"harga_rp":14000,"tersedia":true},
+    {"pedagang":"buah-bu-nining","bahan":"pisang","nama_kemasan":"250 g","isi_gram":250,"harga_rp":4000,"tersedia":true},
+    {"pedagang":"buah-bu-nining","bahan":"pepaya","nama_kemasan":"250 g","isi_gram":250,"harga_rp":3500,"tersedia":true}
+  ]
+}

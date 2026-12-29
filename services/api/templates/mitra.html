@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  {% if peran == "TPG" %}
+  <title>Rujukan {{ kode }}</title>
+  {% elif peran == "PEDAGANG" %}
+  <title>Pesanan {{ kode }}</title>
+  {% else %}
+  <title>Tautan Mitra</title>
+  {% endif %}
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f5;
+      --card: #ffffff;
+      --ink: #1d241f;
+      --muted: #526056;
+      --line: #d6ddd8;
+      --accent: #1d6f4e;
+      --accent-soft: #e6f3ed;
+      --warn-bg: #fff5e5;
+      --warn-ink: #7a4600;
+      --warn-line: #f0cf95;
+      --danger: #9e2a2b;
+      --danger-soft: #fdeeee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .kartu {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .badge-sim {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid var(--warn-line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 6px 0;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0 0 8px 0;
+    }
+    .meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 2px 0;
+    }
+    .status {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .galat {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #f2c0c0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .item {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    .item:first-child {
+      border-top: 0;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .baris-aksi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    button {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      cursor: pointer;
+    }
+    button.sekunder {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    button.bahaya {
+      background: #ffffff;
+      color: var(--danger);
+      border-color: #dfaaaa;
+    }
+    input[type="number"] {
+      font: inherit;
+      font-size: 14px;
+      padding: 8px 10px;
+      min-height: 44px;
+      width: 150px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; }
+    dt { color: var(--muted); font-weight: 600; }
+    dd { margin: 0; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge-sim">Simulasi. Bukan layanan sungguhan.</div>
+
+    {% if pesan_galat %}
+    <div class="galat" role="alert">{{ pesan_galat }}</div>
+    {% endif %}
+
+    {% if kedaluwarsa %}
+    <section class="kartu">
+      <h1>Tautan tidak berlaku</h1>
+      <p class="meta">Tautan ini sudah kedaluwarsa, dicabut, atau tugasnya sudah selesai.</p>
+    </section>
+
+    {% elif peran == "TPG" %}
+    <section class="kartu">
+      <h1>Rujukan {{ kode }}</h1>
+      <p class="meta">Status: <span class="status">{{ status }}</span></p>
+      {% if not isi_rujukan %}
+      <p class="meta">Rincian tidak ditampilkan sebelum Anda menekan tombol Buka.</p>
+      <form method="post" action="/m/{{ token }}/aksi" class="baris-aksi">
+        <input type="hidden" name="aksi" value="BUKA">
+        <input type="hidden" name="versi" value="{{ versi }}">
+        <button type="submit">Buka</button>
+      </form>
+      {% else %}
+      <h2>Rincian Rujukan</h2>
+      <dl>
+        <dt>Tujuan</dt>
+        <dd>{{ isi_rujukan.tujuan }}</dd>
+        <dt>Tingkat</dt>
+        <dd>{{ isi_rujukan.tingkat }}</dd>
+        <dt>Tanda bahaya</dt>
+        <dd>{{ isi_rujukan.tanda_bahaya }}</dd>
+        <dt>Edema</dt>
+        <dd>{{ isi_rujukan.edema }}</dd>
+        <dt>Gejala</dt>
+        <dd>{{ isi_rujukan.gejala }}</dd>
+        {% if isi_rujukan.anak %}
+        <dt>Panggilan</dt>
+        <dd>{{ isi_rujukan.anak.panggilan }}</dd>
+        <dt>Jenis kelamin</dt>
+        <dd>{{ isi_rujukan.anak.jenis_kelamin }}</dd>
+        <dt>Usia (bulan)</dt>
+        <dd>{{ isi_rujukan.anak.usia_bulan }}</dd>
+        {% endif %}
+        <dt>Berlaku sampai</dt>
+        <dd>{{ isi_rujukan.berlaku_sampai }}</dd>
+      </dl>
+      {% if isi_rujukan.ukuran %}
+      <h2>Pengukuran</h2>
+      <ul>
+        {% for u in isi_rujukan.ukuran %}
+        <li>{{ u.jenis }}: {{ u.nilai }} ({{ u.tanggal }})</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if isi_rujukan.alasan %}
+      <h2>Alasan</h2>
+      <ul>
+        {% for a in isi_rujukan.alasan %}
+        <li>{{ a.kalimat if a is mapping and a.kalimat is defined else a }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if status == "DIBUKA" %}
+      <form method="post" action="/m/{{ token }}/aksi" class="baris-aksi">
+        <input type="hidden" name="aksi" value="TINDAK_LANJUTI">
+        <input type="hidden" name="versi" value="{{ versi }}">
+        <button type="submit">Tindak Lanjuti</button>
+      </form>
+      {% endif %}
+      {% if status in ["DIBUKA", "DITINDAKLANJUTI"] %}
+      <form method="post" action="/m/{{ token }}/aksi" class="baris-aksi">
+        <input type="hidden" name="aksi" value="SELESAI">
+        <input type="hidden" name="versi" value="{{ versi }}">
+        <button type="submit" class="sekunder">Selesai</button>
+      </form>
+      {% endif %}
+      {% endif %}
+    </section>
+
+    {% elif peran == "PEDAGANG" %}
+    <section class="kartu">
+      <h1>Pesanan {{ kode }}</h1>
+      <p class="meta">{{ warung_nama }}</p>
+      <p class="meta">Status: <span class="status">{{ status }}</span></p>
+      <p class="meta">Tanggal ambil: {{ tanggal_ambil }}</p>
+      <p class="meta">Batas jawab: {{ batas_jawab_lokal }}</p>
+      <p class="meta">Total disetujui: <strong>{{ total_rp|rp }}</strong></p>
+      {% if status == "DISANGGUPI" %}
+      <form method="post" action="/m/{{ token }}/aksi" class="baris-aksi">
+        <input type="hidden" name="aksi" value="SIAP">
+        <input type="hidden" name="versi" value="{{ versi }}">
+        <button type="submit">Tandai Siap Diambil</button>
+      </form>
+      {% elif status == "SIAP" %}
+      <form method="post" action="/m/{{ token }}/aksi" class="baris-aksi">
+        <input type="hidden" name="aksi" value="DIAMBIL">
+        <input type="hidden" name="versi" value="{{ versi }}">
+        <button type="submit">Tandai Sudah Diambil</button>
+      </form>
+      {% endif %}
+    </section>
+
+    <section class="kartu">
+      <h2>Daftar Barang</h2>
+      {% for it in item %}
+      <div class="item">
+        <strong>{{ it.nama }}</strong> — {{ it.kemasan }} &times; {{ it.jumlah }}
+        <p class="meta">Harga disetujui: {{ it.harga_disetujui_rp|rp }} | Status: {{ it.status }}</p>
+        {% if it.harga_akhir_rp %}
+        <p class="meta">Harga terakhir: {{ it.harga_akhir_rp|rp }}</p>
+        {% endif %}
+        {% if status == "MENUNGGU_PEDAGANG" and it.status == "DIMINTA" %}
+        <div class="baris-aksi">
+          <form method="post" action="/m/{{ token }}/aksi">
+            <input type="hidden" name="aksi" value="SANGGUP">
+            <input type="hidden" name="item_id" value="{{ it.id }}">
+            <input type="hidden" name="versi" value="{{ versi }}">
+            <button type="submit">Sanggup</button>
+          </form>
+          <form method="post" action="/m/{{ token }}/aksi">
+            <input type="hidden" name="aksi" value="HABIS">
+            <input type="hidden" name="item_id" value="{{ it.id }}">
+            <input type="hidden" name="versi" value="{{ versi }}">
+            <button type="submit" class="bahaya">Habis</button>
+          </form>
+        </div>
+        <form method="post" action="/m/{{ token }}/aksi" class="baris-aksi">
+          <input type="hidden" name="aksi" value="HARGA_NAIK">
+          <input type="hidden" name="item_id" value="{{ it.id }}">
+          <input type="hidden" name="versi" value="{{ versi }}">
+          <input type="number" name="harga_baru_rp" min="1" required placeholder="Harga baru (Rp)" aria-label="Harga baru rupiah">
+          <button type="submit" class="sekunder">Harga Naik</button>
+        </form>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

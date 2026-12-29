@@ -4,3 +4,15 @@ node_modules/
 .env.*
 !.env.example
 *.stackdump
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+*.pyc
+.pg_test_*
+*.egg-info/
+.coverage
+htmlcov/
+dist/
+build/

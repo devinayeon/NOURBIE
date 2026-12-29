@@ -1,0 +1,46 @@
+[project]
+name = "nourbie-api"
+version = "0.1.0"
+description = "Backend API, mesin optimasi menu, agen AI, dan pekerja pengiriman untuk NOURBIE"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.168.4",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "uvicorn[standard]>=0.58.0",
+    "sqlalchemy>=2.1.10",
+    "psycopg[binary]>=3.3.11",
+    "alembic>=1.20.1",
+    "scipy>=1.18.1",
+    "numpy>=2.0",
+    "jinja2>=3.1.6",
+    "anthropic>=2.25.0",
+    "httpx>=0.29.0",
+    "anyio>=4.16.0",
+    "python-multipart>=0.0.20",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "hypothesis>=6.178.0",
+    "schemathesis>=4.36.5",
+    "ruff>=0.17.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agen", "db", "galat", "keamanan", "kirim", "konfigurasi", "main", "optimasi", "rute"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

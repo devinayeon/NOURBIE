@@ -1,0 +1,72 @@
+{
+  "untuk_demo": true,
+  "sumber": "DEMO_SINTETIS_PERLU_VERIFIKASI_TKPI",
+  "pedagang": [
+    {
+      "id": 1,
+      "kode": "sayur-bu-rina",
+      "nama": "Warung Sayur Bu Rina",
+      "alamat": "Pasar simulasi, blok 1",
+      "jenis": "SAYUR",
+      "sintetis": true,
+      "jam_batas_pesan": "18:00:00",
+      "url_webhook": "http://127.0.0.1:8000/sim/webhook/PEDAGANG",
+      "rahasia_ref": "PEDAGANG"
+    },
+    {
+      "id": 2,
+      "kode": "ikan-pak-dedi",
+      "nama": "Lapak Ikan Pak Dedi",
+      "alamat": "Pasar simulasi, blok 3",
+      "jenis": "IKAN",
+      "sintetis": true,
+      "jam_batas_pesan": "18:00:00",
+      "url_webhook": "http://127.0.0.1:8000/sim/webhook/PEDAGANG",
+      "rahasia_ref": "PEDAGANG"
+    },
+    {
+      "id": 3,
+      "kode": "telur-barokah",
+      "nama": "Peternak Telur Barokah",
+      "alamat": "Pasar simulasi, blok 4",
+      "jenis": "TELUR",
+      "sintetis": true,
+      "jam_batas_pesan": "18:00:00",
+      "url_webhook": "http://127.0.0.1:8000/sim/webhook/PEDAGANG",
+      "rahasia_ref": "PEDAGANG"
+    },
+    {
+      "id": 4,
+      "kode": "sembako-sari",
+      "nama": "Warung Sembako Sari",
+      "alamat": "Pasar simulasi, blok 2",
+      "jenis": "SEMBAKO",
+      "sintetis": true,
+      "jam_batas_pesan": "18:00:00",
+      "url_webhook": "http://127.0.0.1:8000/sim/webhook/PEDAGANG",
+      "rahasia_ref": "PEDAGANG"
+    },
+    {
+      "id": 5,
+      "kode": "daging-pak-jaya",
+      "nama": "Kios Ayam dan Daging Pak Jaya",
+      "alamat": "Pasar simulasi, blok 5",
+      "jenis": "DAGING",
+      "sintetis": true,
+      "jam_batas_pesan": "18:00:00",
+      "url_webhook": "http://127.0.0.1:8000/sim/webhook/PEDAGANG",
+      "rahasia_ref": "PEDAGANG"
+    },
+    {
+      "id": 6,
+      "kode": "buah-bu-nining",
+      "nama": "Lapak Buah Bu Nining",
+      "alamat": "Pasar simulasi, blok 6",
+      "jenis": "BUAH",
+      "sintetis": true,
+      "jam_batas_pesan": "18:00:00",
+      "url_webhook": "http://127.0.0.1:8000/sim/webhook/PEDAGANG",
+      "rahasia_ref": "PEDAGANG"
+    }
+  ]
+}
