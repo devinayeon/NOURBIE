@@ -8,7 +8,6 @@ import {
   ScrollView,
   StyleSheet,
   View,
-  Alert,
 } from 'react-native';
 
 import {

@@ -7,7 +7,7 @@ import {
 
 import { StatusBar } from 'expo-status-bar';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import {
   Pressable,
@@ -246,9 +246,11 @@ export default function TodayScreen() {
   const [selected, setSelected] =
     useState<MealPeriod>('morning');
 
-  useEffect(() => {
+  const [previousPreview, setPreviousPreview] = useState(preview);
+  if (preview !== previousPreview) {
+    setPreviousPreview(preview);
     setSelected('morning');
-  }, [preview]);
+  }
 
   const locked = state === 'locked';
 

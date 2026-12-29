@@ -307,13 +307,20 @@ export default function MenuBuildingScreen() {
     useState<MenuFailure>('insufficientBudget');
 
   const [mockResult, setMockResult] =
-    useState<MenuFailure>('insufficientBudget');
+    useState<MenuFailure>(() => {
+      const initialScreen = getPreviewState(preview);
+      return initialScreen === 'insufficientBudget' || initialScreen === 'unavailableIngredients' || initialScreen === 'offline'
+        ? initialScreen
+        : 'insufficientBudget';
+    });
 
   /**
    * Membuka variasi layar tertentu melalui URL
    * untuk keperluan preview Expo Web.
    */
-  useEffect(() => {
+  const [previousPreview, setPreviousPreview] = useState(preview);
+  if (preview !== previousPreview) {
+    setPreviousPreview(preview);
     const initialScreen = getPreviewState(preview);
 
     setScreen(initialScreen);
@@ -330,7 +337,7 @@ export default function MenuBuildingScreen() {
     }
 
     setCounselorReturn('insufficientBudget');
-  }, [preview]);
+  }
 
   /**
    * Simulasi frontend sementara.

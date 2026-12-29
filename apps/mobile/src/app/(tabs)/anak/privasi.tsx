@@ -6,7 +6,6 @@ import {
 import { StatusBar } from 'expo-status-bar';
 
 import {
-  useEffect,
   useState,
 } from 'react';
 
@@ -82,7 +81,9 @@ export default function PrivacyScreen() {
       initialState === 'offline-delete',
     );
 
-  useEffect(() => {
+  const [previousPreview, setPreviousPreview] = useState(preview);
+  if (preview !== previousPreview) {
+    setPreviousPreview(preview);
     const state = getPrivacyState(preview);
 
     setShowDeleteDialog(
@@ -97,7 +98,7 @@ export default function PrivacyScreen() {
     setOfflineDelete(
       state === 'offline-delete',
     );
-  }, [preview]);
+  }
 
   const sections = deleted
     ? emptyPrivacySections

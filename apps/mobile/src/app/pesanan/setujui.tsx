@@ -208,7 +208,9 @@ export default function OrderApprovalScreen() {
 
   const total = getOrderTotal(days);
 
-  useEffect(() => {
+  const [previousPreview, setPreviousPreview] = useState(preview);
+  if (preview !== previousPreview) {
+    setPreviousPreview(preview);
     setState(
       preview ? getPreviewState(preview) : 'loading',
     );
@@ -216,6 +218,9 @@ export default function OrderApprovalScreen() {
     setDays(shoppingDays);
     setPending(preview ? null : 'load');
 
+  }
+
+  useEffect(() => {
     submittingRef.current = false;
   }, [preview]);
 

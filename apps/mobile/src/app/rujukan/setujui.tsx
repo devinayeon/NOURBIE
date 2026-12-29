@@ -186,18 +186,19 @@ export default function ReferralApprovalScreen() {
   const largeText =
     fontScale >= 1.5;
 
-  useEffect(() => {
+  const [previousParams, setPreviousParams] = useState({ preview, variant, menu });
+  if (preview !== previousParams.preview || variant !== previousParams.variant || menu !== previousParams.menu) {
+    setPreviousParams({ preview, variant, menu });
     setState(
       getPreviewState(preview),
     );
 
     setPending(false);
+  }
+
+  useEffect(() => {
     sendingRef.current = false;
-  }, [
-    preview,
-    variant,
-    menu,
-  ]);
+  }, [preview, variant, menu]);
 
   /**
    * Simulasi pengiriman.

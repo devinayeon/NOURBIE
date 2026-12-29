@@ -640,7 +640,9 @@ export default function EditMenuScreen() {
   /**
    * Preview state untuk pengujian UI.
    */
-  useEffect(() => {
+  const [previousPreview, setPreviousPreview] = useState(preview);
+  if (preview !== previousPreview) {
+    setPreviousPreview(preview);
     setScreen(getPreviewState(preview));
 
     setRequest(
@@ -663,7 +665,7 @@ export default function EditMenuScreen() {
     setFailureCount(
       preview === 'error' ? 1 : 0,
     );
-  }, [preview]);
+  }
 
   /**
    * Simulasi proses.

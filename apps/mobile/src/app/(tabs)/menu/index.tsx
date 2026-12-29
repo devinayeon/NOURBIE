@@ -7,7 +7,6 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 
 import {
-  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -248,10 +247,12 @@ export default function WeeklyMenuScreen() {
   const [progress, setProgress] =
     useState(56);
 
-  useEffect(() => {
+  const [previousPreview, setPreviousPreview] = useState(preview);
+  if (preview !== previousPreview) {
+    setPreviousPreview(preview);
     setScreen(getPreviewState(preview));
     setProgress(56);
-  }, [preview]);
+  }
 
   /**
    * Simulasi loading untuk tombol Coba lagi.

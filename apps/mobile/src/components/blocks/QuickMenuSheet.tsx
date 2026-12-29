@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import {
   Modal,
@@ -72,12 +72,14 @@ export function QuickMenuSheet({
   const [validation, setValidation] =
     useState('');
 
-  useEffect(() => {
+  const [previousVisible, setPreviousVisible] = useState(visible);
+  if (visible !== previousVisible) {
+    setPreviousVisible(visible);
     if (visible) {
       setScreen('options');
       setValidation('');
     }
-  }, [visible]);
+  }
 
   function handleOptionPress(
     option: QuickMenuOptionId,

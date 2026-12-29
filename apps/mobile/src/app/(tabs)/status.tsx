@@ -8,7 +8,6 @@ import {
 import { StatusBar } from 'expo-status-bar';
 
 import {
-  useEffect,
   useState,
 } from 'react';
 
@@ -275,7 +274,9 @@ export default function StatusScreen() {
     () => getInitialDetail(preview),
   );
 
-  useEffect(() => {
+  const [previousPreview, setPreviousPreview] = useState(preview);
+  if (preview !== previousPreview) {
+    setPreviousPreview(preview);
     setData(
       createStatusData(preview ?? 'empty'),
     );
@@ -283,7 +284,7 @@ export default function StatusScreen() {
     setDetail(
       getInitialDetail(preview),
     );
-  }, [preview]);
+  }
 
   const isEmpty =
     !data.referral &&
