@@ -222,6 +222,7 @@ def reset_lingkungan_uji(
 ) -> Iterator[None]:
     """Setel ulang pembatas laju, pengaturan, dan engine aktif sebelum/sesudah tiap uji."""
     monkeypatch.setenv("DATABASE_URL", db_urls["utama"])
+    monkeypatch.setenv("DATA_PROFIL", "demo")
     monkeypatch.setenv("APP_ENV", "test")
     monkeypatch.setenv("BASE_URL", "http://testserver")
     monkeypatch.setenv("HMAC_SECRET", "test-hmac-secret-deterministik-32-byte")
