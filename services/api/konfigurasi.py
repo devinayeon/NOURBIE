@@ -14,6 +14,7 @@ class Pengaturan(BaseSettings):
 
     database_url: str = "postgresql+psycopg://nourbie:nourbie@127.0.0.1:5432/nourbie"
     test_database_url: str = "postgresql+psycopg://nourbie:nourbie@127.0.0.1:55432/nourbie_test"
+    data_profil: str = "demo"
     app_env: str = "lokal"
     base_url: str = "http://127.0.0.1:8000"
     hmac_secret: str = "dev-hmac-secret-ganti-di-produksi-min-32"

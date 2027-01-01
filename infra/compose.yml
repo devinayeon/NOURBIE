@@ -24,6 +24,7 @@ services:
         required: false
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-nourbie}:${POSTGRES_PASSWORD:-nourbie}@db:5432/${POSTGRES_DB:-nourbie}
+      DATA_PROFIL: ${DATA_PROFIL:-kurasi}
       BASE_URL: ${BASE_URL:-http://127.0.0.1:8000}
       APP_ENV: ${APP_ENV:-lokal}
     depends_on:
