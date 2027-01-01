@@ -16,3 +16,5 @@ __pycache__/
 htmlcov/
 dist/
 build/
+data/mentah/
+plan-dev/uji/klinis/who/

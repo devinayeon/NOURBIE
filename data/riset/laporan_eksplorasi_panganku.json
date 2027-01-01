@@ -1,0 +1,117 @@
+{
+  "diperbarui_pada_utc": "2027-01-01T17:55:48.725027+00:00",
+  "sumber_primer": "https://www.panganku.org/id-ID/semua_nutrisi (5.288 entri, 1.710 Mentah)",
+  "sumber_sekunder": "USDA FoodData Central SR Legacy (CC0 1.0 Public Domain)",
+  "jumlah_bahan_kurasi": 45,
+  "jumlah_bahan_inti": 40,
+  "jumlah_turunan_alergen": 5,
+  "jumlah_sel_ditambal": 10,
+  "catatan_eksplorasi": [
+    "Temuan 1 (Kritis Keamanan): Sapi, hati, segar (FR0031) pada panganku.org memuat Retinol 13.303 mcg/100 g. Pada 8 g sajian, asupan mencapai 1.064 mcg (> batas atas harian 600 mcg). Batas maks_gram_per_hari hati_sapi diturunkan ke 4 g (maks 3.5 g di resep) agar INV-03 aman.",
+    "Temuan 2 (Kualitas Data): panganku.org membulatkan beberapa mikronutrien < 1 mg/g menjadi 0.00 (Besi kembung/lele/nila, Seng ayam/hati ayam/nila/teri, Lemak udang kecil). Seluruh nilai 0.00 pangan hewani ditambal dari USDA FoodData Central SR Legacy (CC0 1.0) dengan sumber eksplisit per nutrien.",
+    "Temuan 3 (Seleksi Entri): Sapi, daging, cincang, segar (FR0054) di panganku.org memiliki 56 g lemak dan hanya 9 g protein/100 g; dipilih FR0026 (Sapi, daging, lemak sedang, segar: 18 g protein, 14 g lemak) yang sesuai MPASI.",
+    "Temuan 4 (Outlier Folat Hati Ayam): FR0007 di panganku.org mencantumkan Folat 2.493 mcg/100 g (USDA 171060: 588 mcg/100 g). Angka panganku.org dipertahankan demi kesetiaan sumber primer dan ditandai untuk verifikasi ahli gizi.",
+    "Temuan 5 (Fortifikasi Minyak Sawit): KR0012 di panganku.org mencantumkan Retinol 0 mcg. Nilai VIT_A_PRAFORM_MCG disetel 1350 mcg/100 g (13,5 mcg/g) mengikuti aturan_klinis_demo.json dan fortifikasi BPOM/SNI 7709 (PERLU VERIFIKASI)."
+  ],
+  "rincian_tambalan": [
+    {
+      "bahan": "ayam_daging",
+      "kode_tkpi": "FR0005",
+      "nutrien": "SENG_MG",
+      "nilai_panganku": 0.0,
+      "nilai_akhir": 1.31,
+      "sumber_patch": "USDA_FDC:171447",
+      "deskripsi_usda": "Chicken, broilers or fryers, meat and skin, raw",
+      "alasan": "Nilai 0.00/kosong pada pangan hewani di panganku.org melanggar US-19."
+    },
+    {
+      "bahan": "ayam_daging",
+      "kode_tkpi": "FR0005",
+      "nutrien": "FOLAT_MCG",
+      "nilai_panganku": 0.0,
+      "nilai_akhir": 6.0,
+      "sumber_patch": "USDA_FDC:171447",
+      "deskripsi_usda": "Chicken, broilers or fryers, meat and skin, raw",
+      "alasan": "Nilai 0.00/kosong pada pangan hewani di panganku.org melanggar US-19."
+    },
+    {
+      "bahan": "hati_ayam",
+      "kode_tkpi": "FR0007",
+      "nutrien": "SENG_MG",
+      "nilai_panganku": 0.0,
+      "nilai_akhir": 2.67,
+      "sumber_patch": "USDA_FDC:171060",
+      "deskripsi_usda": "Chicken, liver, all classes, raw",
+      "alasan": "Nilai 0.00/kosong pada pangan hewani di panganku.org melanggar US-19."
+    },
+    {
+      "bahan": "kembung",
+      "kode_tkpi": "GR0050",
+      "nutrien": "BESI_MG",
+      "nilai_panganku": 0.0,
+      "nilai_akhir": 1.16,
+      "sumber_patch": "USDA_FDC:173672",
+      "deskripsi_usda": "Fish, mackerel, Pacific and jack, mixed species, raw",
+      "alasan": "Nilai 0.00/kosong pada pangan hewani di panganku.org melanggar US-19."
+    },
+    {
+      "bahan": "lele",
+      "kode_tkpi": "GR0312",
+      "nutrien": "BESI_MG",
+      "nilai_panganku": 0.0,
+      "nilai_akhir": 0.23,
+      "sumber_patch": "USDA_FDC:175165",
+      "deskripsi_usda": "Fish, catfish, channel, farmed, raw",
+      "alasan": "Nilai 0.00/kosong pada pangan hewani di panganku.org melanggar US-19."
+    },
+    {
+      "bahan": "nila",
+      "kode_tkpi": "GR0164",
+      "nutrien": "BESI_MG",
+      "nilai_panganku": 0.0,
+      "nilai_akhir": 0.56,
+      "sumber_patch": "USDA_FDC:175176",
+      "deskripsi_usda": "Fish, tilapia, raw",
+      "alasan": "Nilai 0.00/kosong pada pangan hewani di panganku.org melanggar US-19."
+    },
+    {
+      "bahan": "nila",
+      "kode_tkpi": "GR0164",
+      "nutrien": "SENG_MG",
+      "nilai_panganku": 0.0,
+      "nilai_akhir": 0.33,
+      "sumber_patch": "USDA_FDC:175176",
+      "deskripsi_usda": "Fish, tilapia, raw",
+      "alasan": "Nilai 0.00/kosong pada pangan hewani di panganku.org melanggar US-19."
+    },
+    {
+      "bahan": "teri_segar",
+      "kode_tkpi": "GR0068",
+      "nutrien": "SENG_MG",
+      "nilai_panganku": 0.0,
+      "nilai_akhir": 1.72,
+      "sumber_patch": "USDA_FDC:174182",
+      "deskripsi_usda": "Fish, anchovy, european, raw",
+      "alasan": "Nilai 0.00/kosong pada pangan hewani di panganku.org melanggar US-19."
+    },
+    {
+      "bahan": "udang",
+      "kode_tkpi": "GR0341",
+      "nutrien": "LEMAK_G",
+      "nilai_panganku": 0.0,
+      "nilai_akhir": 0.51,
+      "sumber_patch": "USDA_FDC:175179",
+      "deskripsi_usda": "Crustaceans, shrimp, raw",
+      "alasan": "Nilai 0.00/kosong pada pangan hewani di panganku.org melanggar US-19."
+    },
+    {
+      "bahan": "minyak_sawit",
+      "kode_tkpi": "KR0012",
+      "nutrien": "VIT_A_PRAFORM_MCG",
+      "nilai_panganku": 0.0,
+      "nilai_akhir": 1350.0,
+      "sumber_patch": "BPOM_SNI_7709_FORTIFIKASI_PERLU_VERIFIKASI",
+      "alasan": "Minyak sawit di Indonesia wajib fortifikasi Vitamin A (13,5 mcg/g sesuai aturan_klinis)."
+    }
+  ]
+}

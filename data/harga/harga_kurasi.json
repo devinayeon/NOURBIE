@@ -1,0 +1,354 @@
+{
+  "versi_harga": 1,
+  "untuk_demo": true,
+  "wilayah_acuan": "Jawa Barat / Bogor (IPB)",
+  "diperbarui_pada_utc": "2027-01-01T17:43:05.637703+00:00",
+  "sumber": "BAPANAS_PANEL_HARGA_JABAR_2025_2026+ESTIMASI_PASAR_BOGOR_PERLU_VERIFIKASI",
+  "berlaku_hari": 30,
+  "penawaran": [
+    {
+      "pedagang": "sembako-sari",
+      "bahan": "beras",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 3350,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sembako-sari",
+      "bahan": "beras",
+      "nama_kemasan": "500 g",
+      "isi_gram": 500,
+      "harga_rp": 6700,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "kentang",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 4500,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "ubi_kuning",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 2500,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "singkong",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 1500,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "jagung_kuning",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 3000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sembako-sari",
+      "bahan": "tepung_beras",
+      "nama_kemasan": "200 g",
+      "isi_gram": 200,
+      "harga_rp": 3200,
+      "tersedia": true
+    },
+    {
+      "pedagang": "telur-barokah",
+      "bahan": "telur_ayam",
+      "nama_kemasan": "60 g (1 butir)",
+      "isi_gram": 60,
+      "harga_rp": 1750,
+      "tersedia": true
+    },
+    {
+      "pedagang": "telur-barokah",
+      "bahan": "telur_ayam",
+      "nama_kemasan": "300 g (5 butir)",
+      "isi_gram": 300,
+      "harga_rp": 8700,
+      "tersedia": true
+    },
+    {
+      "pedagang": "telur-barokah",
+      "bahan": "telur_puyuh",
+      "nama_kemasan": "120 g (10 butir)",
+      "isi_gram": 120,
+      "harga_rp": 4300,
+      "tersedia": true
+    },
+    {
+      "pedagang": "daging-pak-jaya",
+      "bahan": "ayam_daging",
+      "nama_kemasan": "100 g",
+      "isi_gram": 100,
+      "harga_rp": 3700,
+      "tersedia": true
+    },
+    {
+      "pedagang": "daging-pak-jaya",
+      "bahan": "ayam_daging",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 9250,
+      "tersedia": true
+    },
+    {
+      "pedagang": "daging-pak-jaya",
+      "bahan": "hati_ayam",
+      "nama_kemasan": "100 g",
+      "isi_gram": 100,
+      "harga_rp": 3200,
+      "tersedia": true
+    },
+    {
+      "pedagang": "daging-pak-jaya",
+      "bahan": "sapi_giling",
+      "nama_kemasan": "100 g",
+      "isi_gram": 100,
+      "harga_rp": 13400,
+      "tersedia": true
+    },
+    {
+      "pedagang": "daging-pak-jaya",
+      "bahan": "hati_sapi",
+      "nama_kemasan": "100 g",
+      "isi_gram": 100,
+      "harga_rp": 9000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "ikan-pak-dedi",
+      "bahan": "kembung",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 10250,
+      "tersedia": true
+    },
+    {
+      "pedagang": "ikan-pak-dedi",
+      "bahan": "lele",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 7000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "ikan-pak-dedi",
+      "bahan": "nila",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 8500,
+      "tersedia": true
+    },
+    {
+      "pedagang": "ikan-pak-dedi",
+      "bahan": "tongkol",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 8500,
+      "tersedia": true
+    },
+    {
+      "pedagang": "ikan-pak-dedi",
+      "bahan": "teri_segar",
+      "nama_kemasan": "100 g",
+      "isi_gram": 100,
+      "harga_rp": 3600,
+      "tersedia": true
+    },
+    {
+      "pedagang": "ikan-pak-dedi",
+      "bahan": "udang",
+      "nama_kemasan": "100 g",
+      "isi_gram": 100,
+      "harga_rp": 6800,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "tempe",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 3500,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "tahu",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 3000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sembako-sari",
+      "bahan": "kacang_hijau",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 6500,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sembako-sari",
+      "bahan": "kacang_merah",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 8000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sembako-sari",
+      "bahan": "kacang_tanah_halus",
+      "nama_kemasan": "100 g",
+      "isi_gram": 100,
+      "harga_rp": 3200,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "bayam",
+      "nama_kemasan": "250 g (1 ikat)",
+      "isi_gram": 250,
+      "harga_rp": 4000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "wortel",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 3750,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "labu_kuning",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 3000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "labu_siam",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 2500,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "buncis",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 4500,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "brokoli",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 7000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "tomat",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 4000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "kangkung",
+      "nama_kemasan": "250 g (1 ikat)",
+      "isi_gram": 250,
+      "harga_rp": 3500,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "daun_kelor",
+      "nama_kemasan": "100 g (1 ikat)",
+      "isi_gram": 100,
+      "harga_rp": 2000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "buah-bu-nining",
+      "bahan": "pisang",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 4000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "buah-bu-nining",
+      "bahan": "pepaya",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 3000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "buah-bu-nining",
+      "bahan": "alpukat",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 6500,
+      "tersedia": true
+    },
+    {
+      "pedagang": "buah-bu-nining",
+      "bahan": "jeruk",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 5500,
+      "tersedia": true
+    },
+    {
+      "pedagang": "buah-bu-nining",
+      "bahan": "mangga",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 5000,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sembako-sari",
+      "bahan": "minyak_sawit",
+      "nama_kemasan": "250 g",
+      "isi_gram": 250,
+      "harga_rp": 4600,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sembako-sari",
+      "bahan": "santan_segar",
+      "nama_kemasan": "200 g",
+      "isi_gram": 200,
+      "harga_rp": 3200,
+      "tersedia": true
+    },
+    {
+      "pedagang": "sayur-bu-rina",
+      "bahan": "bawang",
+      "nama_kemasan": "100 g",
+      "isi_gram": 100,
+      "harga_rp": 3950,
+      "tersedia": true
+    }
+  ]
+}

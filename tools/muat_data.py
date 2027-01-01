@@ -119,7 +119,9 @@ def validasi_resep(resep_data: dict[str, Any], peta_bahan: dict[str, dict[str, A
             if not str(komposisi.get("takaran_rt", "")).strip():
                 raise ValueError(f"Resep {kode} kekurangan takaran_rt untuk {kode_b}")
             if kode_b == "hati_ayam" and gram > 8.0:
-                raise ValueError(f"Resep {kode} melebihi batas hati 8 g/sajian")
+                raise ValueError(f"Resep {kode} melebihi batas hati ayam 8 g/sajian")
+            if kode_b == "hati_sapi" and gram > 4.0:
+                raise ValueError(f"Resep {kode} melebihi batas aman hati sapi 4 g/sajian")
             if kode_b == "minyak_sawit" and slot == "SELINGAN":
                 raise ValueError(f"Resep selingan {kode} tidak boleh memakai minyak tambahan")
             raw_e = peta_bahan[kode_b]["gizi"]["ENERGI_KKAL"]
@@ -190,13 +192,27 @@ def _aktifkan_versi_data(
     return digest
 
 
-def muat_semua_data(engine: Engine, data_dir: Path | None = None) -> dict[str, Any]:
+PROFIL_BERKAS: dict[str, tuple[str, str, str]] = {
+    "demo": ("bahan_demo.json", "resep_demo.json", "harga_demo.json"),
+    "kurasi": ("bahan_kurasi.json", "resep_kurasi.json", "harga_kurasi.json"),
+}
+
+
+def muat_semua_data(
+    engine: Engine,
+    data_dir: Path | None = None,
+    *,
+    profil: str = "demo",
+) -> dict[str, Any]:
     """Muat pedagang, katalog, resep, harga, dan aturan klinis secara idempoten."""
+    if profil not in PROFIL_BERKAS:
+        raise ValueError(f"Profil data tidak dikenal: {profil} (pilihan: {sorted(PROFIL_BERKAS)})")
+    nama_bahan, nama_resep, nama_harga = PROFIL_BERKAS[profil]
     base = data_dir if data_dir is not None else ROOT / "data"
     pedagang_data = _baca_json(base / "pedagang" / "pedagang.json")
-    katalog_data = _baca_json(base / "katalog" / "bahan_demo.json")
-    resep_data = _baca_json(base / "resep" / "resep_demo.json")
-    harga_data = _baca_json(base / "harga" / "harga_demo.json")
+    katalog_data = _baca_json(base / "katalog" / nama_bahan)
+    resep_data = _baca_json(base / "resep" / nama_resep)
+    harga_data = _baca_json(base / "harga" / nama_harga)
     aturan_data = _baca_json(base / "aturan" / "aturan_klinis_demo.json")
 
     peta_bahan = validasi_katalog(katalog_data)
@@ -208,6 +224,18 @@ def muat_semua_data(engine: Engine, data_dir: Path | None = None) -> dict[str, A
     berlaku = sekarang + timedelta(days=int(harga_data.get("berlaku_hari", 30)))
 
     with engine.begin() as conn:
+        katalog_aktif = conn.execute(
+            select(versi_data.c.versi).where(
+                versi_data.c.jenis == "KATALOG", versi_data.c.aktif.is_(True)
+            )
+        ).scalar_one_or_none()
+        versi_katalog_target = str(katalog_data["versi"])
+        if katalog_aktif is not None and str(katalog_aktif) != versi_katalog_target:
+            raise ValueError(
+                f"Database sudah memuat profil katalog lain ({katalog_aktif}); "
+                f"gunakan database bersih untuk --profil {profil} agar data tidak tercampur."
+            )
+
         id_pedagang: dict[str, int] = {}
         for p in pedagang_data["pedagang"]:
             stmt = (
@@ -367,14 +395,15 @@ def muat_semua_data(engine: Engine, data_dir: Path | None = None) -> dict[str, A
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Muat data demo NOURBIE secara idempoten.")
+    parser = argparse.ArgumentParser(description="Muat data NOURBIE secara idempoten.")
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--database-url", type=str, default=None)
+    parser.add_argument("--profil", choices=("demo", "kurasi"), default="demo")
     args = parser.parse_args()
     engine = create_engine(args.database_url) if args.database_url else ambil_mesin()
     if args.database_url is None:
         _ = ambil_pengaturan()
-    hasil = muat_semua_data(engine, args.data_dir)
+    hasil = muat_semua_data(engine, args.data_dir, profil=args.profil)
     print(json.dumps(hasil, indent=2, ensure_ascii=False))
 
 
