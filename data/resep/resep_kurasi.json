@@ -1,0 +1,2840 @@
+{
+  "versi": "resep-kurasi-1",
+  "untuk_demo": true,
+  "diperbarui_pada_utc": "2027-01-01T17:55:48.873826+00:00",
+  "sumber": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+  "resep": [
+    {
+      "kode": "ayam-bayam-6-8",
+      "nama": "Bubur Ayam Bayam Lumat",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Tumis bawang dengan minyak, masak bahan pokok dan daging ayam hingga matang penuh, masukkan bayam di akhir lalu sesuaikan tekstur usia tanpa gula dan garam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 15.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "bayam",
+          "gram_bdd": 12.0,
+          "takaran_rt": "1 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-kentang-wortel-6-8",
+      "nama": "Bubur Kentang Ayam Wortel",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Kukus kentang, wortel, dan daging ayam sampai matang penuh, aduk dengan tumisan bawang dan minyak lalu sesuaikan tekstur usia tanpa garam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kentang",
+          "gram_bdd": 55.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "wortel",
+          "gram_bdd": 15.0,
+          "takaran_rt": "1 1/2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-ubi-labu-6-8",
+      "nama": "Bubur Ubi Ayam Labu Kuning",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Masak daging ayam dengan bawang tumis hingga matang penuh, kukus ubi kuning dan labu kuning hingga empuk lalu haluskan sesuai tekstur usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "ubi_kuning",
+          "gram_bdd": 45.0,
+          "takaran_rt": "3/4 potong sedang"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "labu_kuning",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1 potong kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-singkong-tomat-6-8",
+      "nama": "Bubur Singkong Ayam Tomat",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Rebus singkong sampai sangat matang dan lunak, masak ayam cincang bersama tomat dan bawang tumis lalu padukan sesuai tekstur usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "singkong",
+          "gram_bdd": 35.0,
+          "takaran_rt": "1/2 potong sedang"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "tomat",
+          "gram_bdd": 12.0,
+          "takaran_rt": "1/4 buah kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-jagung-brokoli-6-8",
+      "nama": "Bubur Jagung Ayam Brokoli",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Masak beras dan pipilan jagung manis hingga empuk, tambahkan ayam tumis bawang dan kukusan brokoli lalu sesuaikan tekstur usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "jagung_kuning",
+          "gram_bdd": 35.0,
+          "takaran_rt": "2 sdm pipil"
+        },
+        {
+          "bahan": "beras",
+          "gram_bdd": 10.0,
+          "takaran_rt": "3/4 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "brokoli",
+          "gram_bdd": 15.0,
+          "takaran_rt": "1 kuntum kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-beras-buncis-6-8",
+      "nama": "Bubur Ayam Buncis Santan",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Tumis bawang dan ayam hingga matang penuh, masak bersama beras, buncis iris halus, dan santan segar hingga kental matang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 15.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "buncis",
+          "gram_bdd": 12.0,
+          "takaran_rt": "3/4 sdm iris"
+        },
+        {
+          "bahan": "santan_segar",
+          "gram_bdd": 12.0,
+          "takaran_rt": "3/4 sdm"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-tepung-kelor-6-8",
+      "nama": "Bubur Tepung Beras Ayam Kelor",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Masak tepung beras menjadi bubur kental, masukkan ayam cincang matang tumis bawang dan daun kelor rebus sebentar lalu sesuaikan tekstur.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "tepung_beras",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "daun_kelor",
+          "gram_bdd": 10.0,
+          "takaran_rt": "1 1/2 sdm daun"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-labu-siam-kacang-hijau-6-8",
+      "nama": "Bubur Ayam Kacang Hijau Labu Siam",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Rebus kacang hijau dan beras sampai lunak, tambahkan ayam tumis bawang dan labu siam potong kecil hingga matang sempurna.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 12.0,
+          "takaran_rt": "3/4 sdm"
+        },
+        {
+          "bahan": "kacang_hijau",
+          "gram_bdd": 10.0,
+          "takaran_rt": "3/4 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "labu_siam",
+          "gram_bdd": 15.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-kangkung-kacang-merah-6-8",
+      "nama": "Bubur Ayam Kacang Merah Kangkung",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Rebus kacang merah hingga sangat empuk bersama beras, masukkan ayam matang tumis bawang dan daun kangkung cincang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 12.0,
+          "takaran_rt": "3/4 sdm"
+        },
+        {
+          "bahan": "kacang_merah",
+          "gram_bdd": 10.0,
+          "takaran_rt": "3/4 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "kangkung",
+          "gram_bdd": 12.0,
+          "takaran_rt": "1 1/2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "hati-ayam-wortel-6-8",
+      "nama": "Bubur Hati Ayam Wortel Tomat",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Masak beras bersama hati ayam maksimal 7 gram sampai matang penuh, tambahkan wortel, tomat, bawang tumis, dan minyak lalu sesuaikan tekstur.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "hati_ayam",
+          "gram_bdd": 7.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "wortel",
+          "gram_bdd": 14.0,
+          "takaran_rt": "1 sdm cincang"
+        },
+        {
+          "bahan": "tomat",
+          "gram_bdd": 12.0,
+          "takaran_rt": "1/4 buah kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "kacang-hijau-ubi-santan-6-8",
+      "nama": "Bubur Kacang Hijau Ubi Santan",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Rebus kacang hijau dan ubi kuning sampai empuk, masukkan santan segar, bawang tumis, dan daun kelor lalu lumatkan sesuai usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kacang_hijau",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "ubi_kuning",
+          "gram_bdd": 40.0,
+          "takaran_rt": "1/2 potong sedang"
+        },
+        {
+          "bahan": "daun_kelor",
+          "gram_bdd": 10.0,
+          "takaran_rt": "1 1/2 sdm daun"
+        },
+        {
+          "bahan": "santan_segar",
+          "gram_bdd": 15.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "telur-tempe-wortel-6-8",
+      "nama": "Bubur Telur Tempe Wortel",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Masak beras, tempe, dan wortel hingga lunak, masukkan telur ayam kocok sampai matang penuh, aduk dengan tumisan bawang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 14.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "telur_ayam",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1/2 butir"
+        },
+        {
+          "bahan": "tempe",
+          "gram_bdd": 12.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "wortel",
+          "gram_bdd": 14.0,
+          "takaran_rt": "1 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "kembung-bayam-tomat-6-8",
+      "nama": "Bubur Kembung Bayam Tomat",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Kukus ikan kembung matang penuh dan buang semua duri secara teliti, campurkan dengan nasi, bayam, tomat, dan tumisan bawang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "kembung",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1/2 ekor sedang"
+        },
+        {
+          "bahan": "bayam",
+          "gram_bdd": 12.0,
+          "takaran_rt": "1 sdm cincang"
+        },
+        {
+          "bahan": "tomat",
+          "gram_bdd": 12.0,
+          "takaran_rt": "1/4 buah kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "lele-ubi-labu-6-8",
+      "nama": "Bubur Lele Ubi Labu Kuning",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Kukus lele matang penuh dan pisahkan seluruh duri, padukan dengan ubi kukus, labu kuning, tomat, dan tumisan bawang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "ubi_kuning",
+          "gram_bdd": 45.0,
+          "takaran_rt": "3/4 potong sedang"
+        },
+        {
+          "bahan": "lele",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1/2 ekor sedang"
+        },
+        {
+          "bahan": "labu_kuning",
+          "gram_bdd": 18.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "tomat",
+          "gram_bdd": 10.0,
+          "takaran_rt": "1/4 buah kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "nila-kentang-buncis-6-8",
+      "nama": "Bubur Nila Kentang Buncis",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Kukus ikan nila matang penuh dan bersihkan duri, masak bersama kentang, buncis, santan segar, dan tumisan bawang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kentang",
+          "gram_bdd": 55.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "nila",
+          "gram_bdd": 26.0,
+          "takaran_rt": "1/4 ekor sedang"
+        },
+        {
+          "bahan": "buncis",
+          "gram_bdd": 14.0,
+          "takaran_rt": "1 sdm iris"
+        },
+        {
+          "bahan": "santan_segar",
+          "gram_bdd": 12.0,
+          "takaran_rt": "3/4 sdm"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "tongkol-teri-kangkung-6-8",
+      "nama": "Bubur Tongkol Teri Kangkung",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Kukus tongkol sangat segar dan teri segar sampai matang penuh lalu buang duri dan haluskan, padukan dengan beras, kangkung, dan bawang tumis.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "tongkol",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1/2 potong sedang"
+        },
+        {
+          "bahan": "teri_segar",
+          "gram_bdd": 10.0,
+          "takaran_rt": "3/4 sdm"
+        },
+        {
+          "bahan": "kangkung",
+          "gram_bdd": 12.0,
+          "takaran_rt": "1 1/2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "sapi-tahu-bayam-6-8",
+      "nama": "Bubur Sapi Tahu Bayam",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Tumis bawang dan daging sapi sampai matang penuh, rebus bersama kentang, tahu potong kecil, dan bayam tanpa garam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kentang",
+          "gram_bdd": 50.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "sapi_giling",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "tahu",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "bayam",
+          "gram_bdd": 12.0,
+          "takaran_rt": "1 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "hati-sapi-brokoli-6-8",
+      "nama": "Bubur Hati Sapi Beras Brokoli",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Masak beras bersama daging sapi dan hati sapi maksimal 3 gram (menjaga batas vitamin A) hingga matang penuh, tambah brokoli kukus dan bawang tumis.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "hati_sapi",
+          "gram_bdd": 3.0,
+          "takaran_rt": "1/4 potong tipis"
+        },
+        {
+          "bahan": "sapi_giling",
+          "gram_bdd": 14.0,
+          "takaran_rt": "3/4 sdm"
+        },
+        {
+          "bahan": "brokoli",
+          "gram_bdd": 15.0,
+          "takaran_rt": "1 kuntum kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "udang-wortel-labu-6-8",
+      "nama": "Bubur Udang Wortel Labu Siam",
+      "slot": "UTAMA",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Bersihkan udang segar dari kulit dan kepala lalu cincang halus, tumis bawang dan udang sampai berubah warna matang penuh, masak bersama beras, wortel, dan labu siam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "udang",
+          "gram_bdd": 22.0,
+          "takaran_rt": "2.9 ekor kecil"
+        },
+        {
+          "bahan": "wortel",
+          "gram_bdd": 14.0,
+          "takaran_rt": "1 sdm cincang"
+        },
+        {
+          "bahan": "labu_siam",
+          "gram_bdd": 14.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 2.0,
+          "takaran_rt": "1/2 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.2,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "pisang-6-8",
+      "nama": "Pisang Ambon Lumat",
+      "slot": "SELINGAN",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Pilih pisang ambon matang alami, kupas bersih lalu lumatkan atau potong sesuai kemampuan kunyah anak.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "pisang",
+          "gram_bdd": 45.0,
+          "takaran_rt": "1 1/2 buah kecil"
+        }
+      ]
+    },
+    {
+      "kode": "pepaya-6-8",
+      "nama": "Pepaya Matang Lumat",
+      "slot": "SELINGAN",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Kupas dan buang biji pepaya matang, lumatkan atau potong kecil bersih tanpa tambahan gula.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "pepaya",
+          "gram_bdd": 50.0,
+          "takaran_rt": "1 1/2 potong sedang"
+        }
+      ]
+    },
+    {
+      "kode": "alpukat-pisang-6-8",
+      "nama": "Puree Alpukat Pisang",
+      "slot": "SELINGAN",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Kerok daging alpukat matang dan campurkan dengan pisang matang, sajikan lembut tanpa gula.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "alpukat",
+          "gram_bdd": 35.0,
+          "takaran_rt": "1 potong sedang"
+        },
+        {
+          "bahan": "pisang",
+          "gram_bdd": 25.0,
+          "takaran_rt": "3/4 buah kecil"
+        }
+      ]
+    },
+    {
+      "kode": "mangga-jeruk-6-8",
+      "nama": "Puree Mangga Jeruk Manis",
+      "slot": "SELINGAN",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Potong daging mangga harumanis matang dan buang biji jeruk manis, sajikan segar sesuai tekstur usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "mangga",
+          "gram_bdd": 40.0,
+          "takaran_rt": "1 potong sedang"
+        },
+        {
+          "bahan": "jeruk",
+          "gram_bdd": 25.0,
+          "takaran_rt": "1/2 buah kecil"
+        }
+      ]
+    },
+    {
+      "kode": "kacang-hijau-ubi-6-8",
+      "nama": "Puree Kacang Hijau Ubi",
+      "slot": "SELINGAN",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Rebus kacang hijau hingga pecah lunak bersama ubi kuning kukus, haluskan atau bentuk lembut tanpa gula.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kacang_hijau",
+          "gram_bdd": 12.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "ubi_kuning",
+          "gram_bdd": 30.0,
+          "takaran_rt": "1/2 potong sedang"
+        }
+      ]
+    },
+    {
+      "kode": "labu-jagung-santan-6-8",
+      "nama": "Puree Labu Jagung Santan",
+      "slot": "SELINGAN",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Kukus labu kuning dan pipilan jagung manis sampai lunak, aduk dengan santan matang lalu saring atau potong sesuai usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "labu_kuning",
+          "gram_bdd": 30.0,
+          "takaran_rt": "1 1/2 potong kecil"
+        },
+        {
+          "bahan": "jagung_kuning",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1 sdm pipil"
+        },
+        {
+          "bahan": "santan_segar",
+          "gram_bdd": 15.0,
+          "takaran_rt": "1 sdm"
+        }
+      ]
+    },
+    {
+      "kode": "telur-puyuh-kentang-6-8",
+      "nama": "Puree Kentang Telur Puyuh",
+      "slot": "SELINGAN",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Rebus telur puyuh sampai matang penuh lalu belah dan lumatkan bersama kentang kukus tanpa garam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kentang",
+          "gram_bdd": 35.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "telur_puyuh",
+          "gram_bdd": 18.0,
+          "takaran_rt": "2 butir"
+        }
+      ]
+    },
+    {
+      "kode": "pisang-kacang-tanah-6-8",
+      "nama": "Puree Pisang Kacang Tanah Halus",
+      "slot": "SELINGAN",
+      "kelompok_usia": "6-8",
+      "tekstur": "LUMAT",
+      "langkah": "Campurkan kacang tanah sangrai giling sangat halus (pasta licin tanpa butiran keras) dengan pisang ambon matang lumat tanpa tambahan gula.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "pisang",
+          "gram_bdd": 45.0,
+          "takaran_rt": "1 1/2 buah kecil"
+        },
+        {
+          "bahan": "kacang_tanah_halus",
+          "gram_bdd": 8.0,
+          "takaran_rt": "3/4 sdm halus"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-bayam-9-11",
+      "nama": "Nasi Tim Ayam Bayam Cincang",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Tumis bawang dengan minyak, masak bahan pokok dan daging ayam hingga matang penuh, masukkan bayam di akhir lalu sesuaikan tekstur usia tanpa gula dan garam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "bayam",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 1/2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-kentang-wortel-9-11",
+      "nama": "Tim Kentang Ayam Wortel",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Kukus kentang, wortel, dan daging ayam sampai matang penuh, aduk dengan tumisan bawang dan minyak lalu sesuaikan tekstur usia tanpa garam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kentang",
+          "gram_bdd": 70.0,
+          "takaran_rt": "3/4 buah kecil"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 25.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "wortel",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 1/2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-ubi-labu-9-11",
+      "nama": "Tim Ubi Ayam Labu Cincang",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Masak daging ayam dengan bawang tumis hingga matang penuh, kukus ubi kuning dan labu kuning hingga empuk lalu haluskan sesuai tekstur usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "ubi_kuning",
+          "gram_bdd": 60.0,
+          "takaran_rt": "3/4 potong sedang"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "labu_kuning",
+          "gram_bdd": 25.0,
+          "takaran_rt": "1 potong kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-singkong-tomat-9-11",
+      "nama": "Tim Singkong Ayam Tomat",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Rebus singkong sampai sangat matang dan lunak, masak ayam cincang bersama tomat dan bawang tumis lalu padukan sesuai tekstur usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "singkong",
+          "gram_bdd": 50.0,
+          "takaran_rt": "3/4 potong sedang"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "tomat",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-jagung-brokoli-9-11",
+      "nama": "Tim Jagung Ayam Brokoli",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Masak beras dan pipilan jagung manis hingga empuk, tambahkan ayam tumis bawang dan kukusan brokoli lalu sesuaikan tekstur usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "jagung_kuning",
+          "gram_bdd": 45.0,
+          "takaran_rt": "2.5 sdm pipil"
+        },
+        {
+          "bahan": "beras",
+          "gram_bdd": 14.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "brokoli",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1 1/2 kuntum kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-beras-buncis-9-11",
+      "nama": "Nasi Tim Ayam Buncis Santan",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Tumis bawang dan ayam hingga matang penuh, masak bersama beras, buncis iris halus, dan santan segar hingga kental matang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "buncis",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 sdm iris"
+        },
+        {
+          "bahan": "santan_segar",
+          "gram_bdd": 15.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-tepung-kelor-9-11",
+      "nama": "Tim Beras Ayam Daun Kelor",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Masak tepung beras menjadi bubur kental, masukkan ayam cincang matang tumis bawang dan daun kelor rebus sebentar lalu sesuaikan tekstur.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "tepung_beras",
+          "gram_bdd": 22.0,
+          "takaran_rt": "2 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "daun_kelor",
+          "gram_bdd": 12.0,
+          "takaran_rt": "2 sdm daun"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-labu-siam-kacang-hijau-9-11",
+      "nama": "Tim Ayam Kacang Hijau Labu Siam",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Rebus kacang hijau dan beras sampai lunak, tambahkan ayam tumis bawang dan labu siam potong kecil hingga matang sempurna.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "kacang_hijau",
+          "gram_bdd": 14.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "labu_siam",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1 potong kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-kangkung-kacang-merah-9-11",
+      "nama": "Tim Ayam Kacang Merah Kangkung",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Rebus kacang merah hingga sangat empuk bersama beras, masukkan ayam matang tumis bawang dan daun kangkung cincang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "kacang_merah",
+          "gram_bdd": 14.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "kangkung",
+          "gram_bdd": 15.0,
+          "takaran_rt": "1 1/2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "hati-ayam-wortel-9-11",
+      "nama": "Nasi Tim Hati Ayam Tomat",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Masak beras bersama hati ayam maksimal 7 gram sampai matang penuh, tambahkan wortel, tomat, bawang tumis, dan minyak lalu sesuaikan tekstur.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "hati_ayam",
+          "gram_bdd": 7.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "wortel",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 1/2 sdm cincang"
+        },
+        {
+          "bahan": "tomat",
+          "gram_bdd": 15.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "kacang-hijau-ubi-santan-9-11",
+      "nama": "Tim Kacang Hijau Ubi Kelor",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Rebus kacang hijau dan ubi kuning sampai empuk, masukkan santan segar, bawang tumis, dan daun kelor lalu lumatkan sesuai usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kacang_hijau",
+          "gram_bdd": 22.0,
+          "takaran_rt": "2 sdm"
+        },
+        {
+          "bahan": "ubi_kuning",
+          "gram_bdd": 55.0,
+          "takaran_rt": "3/4 potong sedang"
+        },
+        {
+          "bahan": "daun_kelor",
+          "gram_bdd": 12.0,
+          "takaran_rt": "2 sdm daun"
+        },
+        {
+          "bahan": "santan_segar",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "telur-tempe-wortel-9-11",
+      "nama": "Nasi Tim Telur Tempe Wortel",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Masak beras, tempe, dan wortel hingga lunak, masukkan telur ayam kocok sampai matang penuh, aduk dengan tumisan bawang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "telur_ayam",
+          "gram_bdd": 28.0,
+          "takaran_rt": "1/2 butir"
+        },
+        {
+          "bahan": "tempe",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "wortel",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 1/2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "kembung-bayam-tomat-9-11",
+      "nama": "Nasi Tim Kembung Bayam",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Kukus ikan kembung matang penuh dan buang semua duri secara teliti, campurkan dengan nasi, bayam, tomat, dan tumisan bawang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "kembung",
+          "gram_bdd": 28.0,
+          "takaran_rt": "1/2 ekor sedang"
+        },
+        {
+          "bahan": "bayam",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 1/2 sdm cincang"
+        },
+        {
+          "bahan": "tomat",
+          "gram_bdd": 15.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "lele-ubi-labu-9-11",
+      "nama": "Tim Lele Ubi Labu Cincang",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Kukus lele matang penuh dan pisahkan seluruh duri, padukan dengan ubi kukus, labu kuning, tomat, dan tumisan bawang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "ubi_kuning",
+          "gram_bdd": 58.0,
+          "takaran_rt": "3/4 potong sedang"
+        },
+        {
+          "bahan": "lele",
+          "gram_bdd": 30.0,
+          "takaran_rt": "1/2 ekor sedang"
+        },
+        {
+          "bahan": "labu_kuning",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1 potong kecil"
+        },
+        {
+          "bahan": "tomat",
+          "gram_bdd": 14.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "nila-kentang-buncis-9-11",
+      "nama": "Tim Nila Kentang Santan",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Kukus ikan nila matang penuh dan bersihkan duri, masak bersama kentang, buncis, santan segar, dan tumisan bawang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kentang",
+          "gram_bdd": 68.0,
+          "takaran_rt": "3/4 buah kecil"
+        },
+        {
+          "bahan": "nila",
+          "gram_bdd": 32.0,
+          "takaran_rt": "1/4 ekor sedang"
+        },
+        {
+          "bahan": "buncis",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 1/2 sdm iris"
+        },
+        {
+          "bahan": "santan_segar",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "tongkol-teri-kangkung-9-11",
+      "nama": "Nasi Tim Tongkol Teri Kangkung",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Kukus tongkol sangat segar dan teri segar sampai matang penuh lalu buang duri dan haluskan, padukan dengan beras, kangkung, dan bawang tumis.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "tongkol",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1/2 potong sedang"
+        },
+        {
+          "bahan": "teri_segar",
+          "gram_bdd": 14.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "kangkung",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 1/2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "sapi-tahu-bayam-9-11",
+      "nama": "Kentang Tim Sapi Tahu Bayam",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Tumis bawang dan daging sapi sampai matang penuh, rebus bersama kentang, tahu potong kecil, dan bayam tanpa garam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kentang",
+          "gram_bdd": 65.0,
+          "takaran_rt": "3/4 buah kecil"
+        },
+        {
+          "bahan": "sapi_giling",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "tahu",
+          "gram_bdd": 22.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "bayam",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 1/2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "hati-sapi-brokoli-9-11",
+      "nama": "Nasi Tim Hati Sapi Brokoli",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Masak beras bersama daging sapi dan hati sapi maksimal 3 gram (menjaga batas vitamin A) hingga matang penuh, tambah brokoli kukus dan bawang tumis.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "hati_sapi",
+          "gram_bdd": 3.0,
+          "takaran_rt": "1/4 potong tipis"
+        },
+        {
+          "bahan": "sapi_giling",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "brokoli",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1 1/2 kuntum kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "udang-wortel-labu-9-11",
+      "nama": "Nasi Tim Udang Wortel Labu",
+      "slot": "UTAMA",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Bersihkan udang segar dari kulit dan kepala lalu cincang halus, tumis bawang dan udang sampai berubah warna matang penuh, masak bersama beras, wortel, dan labu siam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "udang",
+          "gram_bdd": 28.0,
+          "takaran_rt": "3.7 ekor kecil"
+        },
+        {
+          "bahan": "wortel",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 1/2 sdm cincang"
+        },
+        {
+          "bahan": "labu_siam",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 potong kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 3.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "pisang-9-11",
+      "nama": "Pisang Ambon Cincang Lunak",
+      "slot": "SELINGAN",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Pilih pisang ambon matang alami, kupas bersih lalu lumatkan atau potong sesuai kemampuan kunyah anak.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "pisang",
+          "gram_bdd": 55.0,
+          "takaran_rt": "1 1/2 buah kecil"
+        }
+      ]
+    },
+    {
+      "kode": "pepaya-9-11",
+      "nama": "Pepaya Potong Dadu Lunak",
+      "slot": "SELINGAN",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Kupas dan buang biji pepaya matang, lumatkan atau potong kecil bersih tanpa tambahan gula.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "pepaya",
+          "gram_bdd": 60.0,
+          "takaran_rt": "1 1/2 potong sedang"
+        }
+      ]
+    },
+    {
+      "kode": "alpukat-pisang-9-11",
+      "nama": "Alpukat Pisang Tumbuk",
+      "slot": "SELINGAN",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Kerok daging alpukat matang dan campurkan dengan pisang matang, sajikan lembut tanpa gula.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "alpukat",
+          "gram_bdd": 45.0,
+          "takaran_rt": "1 1/2 potong sedang"
+        },
+        {
+          "bahan": "pisang",
+          "gram_bdd": 30.0,
+          "takaran_rt": "3/4 buah kecil"
+        }
+      ]
+    },
+    {
+      "kode": "mangga-jeruk-9-11",
+      "nama": "Mangga Potong Sari Jeruk",
+      "slot": "SELINGAN",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Potong daging mangga harumanis matang dan buang biji jeruk manis, sajikan segar sesuai tekstur usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "mangga",
+          "gram_bdd": 50.0,
+          "takaran_rt": "1 1/2 potong sedang"
+        },
+        {
+          "bahan": "jeruk",
+          "gram_bdd": 30.0,
+          "takaran_rt": "1/2 buah kecil"
+        }
+      ]
+    },
+    {
+      "kode": "kacang-hijau-ubi-9-11",
+      "nama": "Kacang Hijau Ubi Tumbuk",
+      "slot": "SELINGAN",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Rebus kacang hijau hingga pecah lunak bersama ubi kuning kukus, haluskan atau bentuk lembut tanpa gula.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kacang_hijau",
+          "gram_bdd": 16.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "ubi_kuning",
+          "gram_bdd": 40.0,
+          "takaran_rt": "1/2 potong sedang"
+        }
+      ]
+    },
+    {
+      "kode": "labu-jagung-santan-9-11",
+      "nama": "Puding Labu Jagung Santan",
+      "slot": "SELINGAN",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Kukus labu kuning dan pipilan jagung manis sampai lunak, aduk dengan santan matang lalu saring atau potong sesuai usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "labu_kuning",
+          "gram_bdd": 40.0,
+          "takaran_rt": "2 potong kecil"
+        },
+        {
+          "bahan": "jagung_kuning",
+          "gram_bdd": 25.0,
+          "takaran_rt": "1 1/2 sdm pipil"
+        },
+        {
+          "bahan": "santan_segar",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1 1/2 sdm"
+        }
+      ]
+    },
+    {
+      "kode": "telur-puyuh-kentang-9-11",
+      "nama": "Kentang Tumbuk Telur Puyuh",
+      "slot": "SELINGAN",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Rebus telur puyuh sampai matang penuh lalu belah dan lumatkan bersama kentang kukus tanpa garam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kentang",
+          "gram_bdd": 45.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "telur_puyuh",
+          "gram_bdd": 24.0,
+          "takaran_rt": "2.4 butir"
+        }
+      ]
+    },
+    {
+      "kode": "pisang-kacang-tanah-9-11",
+      "nama": "Pisang Tumbuk Kacang Tanah Halus",
+      "slot": "SELINGAN",
+      "kelompok_usia": "9-11",
+      "tekstur": "CINCANG",
+      "langkah": "Campurkan kacang tanah sangrai giling sangat halus (pasta licin tanpa butiran keras) dengan pisang ambon matang lumat tanpa tambahan gula.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "pisang",
+          "gram_bdd": 55.0,
+          "takaran_rt": "1 1/2 buah kecil"
+        },
+        {
+          "bahan": "kacang_tanah_halus",
+          "gram_bdd": 10.0,
+          "takaran_rt": "1 sdm halus"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-bayam-12-23",
+      "nama": "Nasi Ayam Tumis Bayam",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Tumis bawang dengan minyak, masak bahan pokok dan daging ayam hingga matang penuh, masukkan bayam di akhir lalu sesuaikan tekstur usia tanpa gula dan garam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 35.0,
+          "takaran_rt": "2.3 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 32.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "bayam",
+          "gram_bdd": 25.0,
+          "takaran_rt": "2.3 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-kentang-wortel-12-23",
+      "nama": "Sup Kentang Ayam Wortel",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Kukus kentang, wortel, dan daging ayam sampai matang penuh, aduk dengan tumisan bawang dan minyak lalu sesuaikan tekstur usia tanpa garam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kentang",
+          "gram_bdd": 85.0,
+          "takaran_rt": "1 buah kecil"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 32.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "wortel",
+          "gram_bdd": 25.0,
+          "takaran_rt": "2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-ubi-labu-12-23",
+      "nama": "Ubi Kukus Ayam Labu Kuning",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Masak daging ayam dengan bawang tumis hingga matang penuh, kukus ubi kuning dan labu kuning hingga empuk lalu haluskan sesuai tekstur usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "ubi_kuning",
+          "gram_bdd": 75.0,
+          "takaran_rt": "1 potong sedang"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 32.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "labu_kuning",
+          "gram_bdd": 35.0,
+          "takaran_rt": "1 1/2 potong kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-singkong-tomat-12-23",
+      "nama": "Singkong Rebus Ayam Tomat",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Rebus singkong sampai sangat matang dan lunak, masak ayam cincang bersama tomat dan bawang tumis lalu padukan sesuai tekstur usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "singkong",
+          "gram_bdd": 65.0,
+          "takaran_rt": "1 potong sedang"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 32.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "tomat",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-jagung-brokoli-12-23",
+      "nama": "Nasi Jagung Ayam Brokoli",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Masak beras dan pipilan jagung manis hingga empuk, tambahkan ayam tumis bawang dan kukusan brokoli lalu sesuaikan tekstur usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "jagung_kuning",
+          "gram_bdd": 55.0,
+          "takaran_rt": "3.1 sdm pipil"
+        },
+        {
+          "bahan": "beras",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 30.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "brokoli",
+          "gram_bdd": 25.0,
+          "takaran_rt": "1 1/2 kuntum kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-beras-buncis-12-23",
+      "nama": "Nasi Ayam Gurih Buncis",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Tumis bawang dan ayam hingga matang penuh, masak bersama beras, buncis iris halus, dan santan segar hingga kental matang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 34.0,
+          "takaran_rt": "2.3 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 30.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "buncis",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1 1/2 sdm iris"
+        },
+        {
+          "bahan": "santan_segar",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-tepung-kelor-12-23",
+      "nama": "Nasi Ayam Bening Kelor",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Masak tepung beras menjadi bubur kental, masukkan ayam cincang matang tumis bawang dan daun kelor rebus sebentar lalu sesuaikan tekstur.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "tepung_beras",
+          "gram_bdd": 32.0,
+          "takaran_rt": "3.2 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 32.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "daun_kelor",
+          "gram_bdd": 16.0,
+          "takaran_rt": "2.5 sdm daun"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-labu-siam-kacang-hijau-12-23",
+      "nama": "Nasi Ayam Kacang Hijau Labu",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Rebus kacang hijau dan beras sampai lunak, tambahkan ayam tumis bawang dan labu siam potong kecil hingga matang sempurna.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 28.0,
+          "takaran_rt": "2 sdm"
+        },
+        {
+          "bahan": "kacang_hijau",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 28.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "labu_siam",
+          "gram_bdd": 25.0,
+          "takaran_rt": "1 1/2 potong kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "ayam-kangkung-kacang-merah-12-23",
+      "nama": "Sup Ayam Kacang Merah Kangkung",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Rebus kacang merah hingga sangat empuk bersama beras, masukkan ayam matang tumis bawang dan daun kangkung cincang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 28.0,
+          "takaran_rt": "2 sdm"
+        },
+        {
+          "bahan": "kacang_merah",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "ayam_daging",
+          "gram_bdd": 28.0,
+          "takaran_rt": "3/4 potong kecil"
+        },
+        {
+          "bahan": "kangkung",
+          "gram_bdd": 20.0,
+          "takaran_rt": "2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "hati-ayam-wortel-12-23",
+      "nama": "Nasi Tumis Hati Ayam Wortel",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Masak beras bersama hati ayam maksimal 7 gram sampai matang penuh, tambahkan wortel, tomat, bawang tumis, dan minyak lalu sesuaikan tekstur.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 35.0,
+          "takaran_rt": "2.3 sdm"
+        },
+        {
+          "bahan": "hati_ayam",
+          "gram_bdd": 7.0,
+          "takaran_rt": "1/2 potong kecil"
+        },
+        {
+          "bahan": "wortel",
+          "gram_bdd": 24.0,
+          "takaran_rt": "2 sdm cincang"
+        },
+        {
+          "bahan": "tomat",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "kacang-hijau-ubi-santan-12-23",
+      "nama": "Nasi Kacang Hijau Ubi Santan",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Rebus kacang hijau dan ubi kuning sampai empuk, masukkan santan segar, bawang tumis, dan daun kelor lalu lumatkan sesuai usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kacang_hijau",
+          "gram_bdd": 28.0,
+          "takaran_rt": "2.3 sdm"
+        },
+        {
+          "bahan": "ubi_kuning",
+          "gram_bdd": 70.0,
+          "takaran_rt": "1 potong sedang"
+        },
+        {
+          "bahan": "daun_kelor",
+          "gram_bdd": 16.0,
+          "takaran_rt": "2.5 sdm daun"
+        },
+        {
+          "bahan": "santan_segar",
+          "gram_bdd": 25.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "telur-tempe-wortel-12-23",
+      "nama": "Nasi Orak-Arik Telur Tempe",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Masak beras, tempe, dan wortel hingga lunak, masukkan telur ayam kocok sampai matang penuh, aduk dengan tumisan bawang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 32.0,
+          "takaran_rt": "2 sdm"
+        },
+        {
+          "bahan": "telur_ayam",
+          "gram_bdd": 36.0,
+          "takaran_rt": "3/4 butir"
+        },
+        {
+          "bahan": "tempe",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1 potong kecil"
+        },
+        {
+          "bahan": "wortel",
+          "gram_bdd": 22.0,
+          "takaran_rt": "2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "kembung-bayam-tomat-12-23",
+      "nama": "Nasi Kembung Kukus Bayam",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Kukus ikan kembung matang penuh dan buang semua duri secara teliti, campurkan dengan nasi, bayam, tomat, dan tumisan bawang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 35.0,
+          "takaran_rt": "2.3 sdm"
+        },
+        {
+          "bahan": "kembung",
+          "gram_bdd": 36.0,
+          "takaran_rt": "3/4 ekor sedang"
+        },
+        {
+          "bahan": "bayam",
+          "gram_bdd": 22.0,
+          "takaran_rt": "2 sdm cincang"
+        },
+        {
+          "bahan": "tomat",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "lele-ubi-labu-12-23",
+      "nama": "Ubi Lele Kukus Labu Tomat",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Kukus lele matang penuh dan pisahkan seluruh duri, padukan dengan ubi kukus, labu kuning, tomat, dan tumisan bawang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "ubi_kuning",
+          "gram_bdd": 70.0,
+          "takaran_rt": "1 potong sedang"
+        },
+        {
+          "bahan": "lele",
+          "gram_bdd": 38.0,
+          "takaran_rt": "1/2 ekor sedang"
+        },
+        {
+          "bahan": "labu_kuning",
+          "gram_bdd": 30.0,
+          "takaran_rt": "1 1/2 potong kecil"
+        },
+        {
+          "bahan": "tomat",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "nila-kentang-buncis-12-23",
+      "nama": "Kentang Kukus Nila Buncis",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Kukus ikan nila matang penuh dan bersihkan duri, masak bersama kentang, buncis, santan segar, dan tumisan bawang.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kentang",
+          "gram_bdd": 82.0,
+          "takaran_rt": "1 buah kecil"
+        },
+        {
+          "bahan": "nila",
+          "gram_bdd": 40.0,
+          "takaran_rt": "1/2 ekor sedang"
+        },
+        {
+          "bahan": "buncis",
+          "gram_bdd": 22.0,
+          "takaran_rt": "1 1/2 sdm iris"
+        },
+        {
+          "bahan": "santan_segar",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "tongkol-teri-kangkung-12-23",
+      "nama": "Nasi Tongkol Teri Kangkung",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Kukus tongkol sangat segar dan teri segar sampai matang penuh lalu buang duri dan haluskan, padukan dengan beras, kangkung, dan bawang tumis.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 34.0,
+          "takaran_rt": "2.3 sdm"
+        },
+        {
+          "bahan": "tongkol",
+          "gram_bdd": 30.0,
+          "takaran_rt": "1/2 potong sedang"
+        },
+        {
+          "bahan": "teri_segar",
+          "gram_bdd": 18.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "kangkung",
+          "gram_bdd": 22.0,
+          "takaran_rt": "2.4 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "sapi-tahu-bayam-12-23",
+      "nama": "Sup Sapi Tahu Kentang Bayam",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Tumis bawang dan daging sapi sampai matang penuh, rebus bersama kentang, tahu potong kecil, dan bayam tanpa garam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kentang",
+          "gram_bdd": 80.0,
+          "takaran_rt": "3/4 buah kecil"
+        },
+        {
+          "bahan": "sapi_giling",
+          "gram_bdd": 30.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "tahu",
+          "gram_bdd": 30.0,
+          "takaran_rt": "1 potong kecil"
+        },
+        {
+          "bahan": "bayam",
+          "gram_bdd": 22.0,
+          "takaran_rt": "2 sdm cincang"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "hati-sapi-brokoli-12-23",
+      "nama": "Nasi Tumis Hati Sapi Brokoli",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Masak beras bersama daging sapi dan hati sapi maksimal 3 gram (menjaga batas vitamin A) hingga matang penuh, tambah brokoli kukus dan bawang tumis.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 35.0,
+          "takaran_rt": "2.3 sdm"
+        },
+        {
+          "bahan": "hati_sapi",
+          "gram_bdd": 3.0,
+          "takaran_rt": "1/4 potong tipis"
+        },
+        {
+          "bahan": "sapi_giling",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1 sdm"
+        },
+        {
+          "bahan": "brokoli",
+          "gram_bdd": 25.0,
+          "takaran_rt": "1 1/2 kuntum kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "udang-wortel-labu-12-23",
+      "nama": "Nasi Tumis Udang Wortel Labu",
+      "slot": "UTAMA",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Bersihkan udang segar dari kulit dan kepala lalu cincang halus, tumis bawang dan udang sampai berubah warna matang penuh, masak bersama beras, wortel, dan labu siam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "beras",
+          "gram_bdd": 35.0,
+          "takaran_rt": "2.3 sdm"
+        },
+        {
+          "bahan": "udang",
+          "gram_bdd": 35.0,
+          "takaran_rt": "4.7 ekor kecil"
+        },
+        {
+          "bahan": "wortel",
+          "gram_bdd": 24.0,
+          "takaran_rt": "2 sdm cincang"
+        },
+        {
+          "bahan": "labu_siam",
+          "gram_bdd": 24.0,
+          "takaran_rt": "1 potong kecil"
+        },
+        {
+          "bahan": "bawang",
+          "gram_bdd": 4.0,
+          "takaran_rt": "3/4 siung"
+        },
+        {
+          "bahan": "minyak_sawit",
+          "gram_bdd": 1.0,
+          "takaran_rt": "1/4 sdt"
+        }
+      ]
+    },
+    {
+      "kode": "pisang-12-23",
+      "nama": "Pisang Ambon Potong",
+      "slot": "SELINGAN",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Pilih pisang ambon matang alami, kupas bersih lalu lumatkan atau potong sesuai kemampuan kunyah anak.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "pisang",
+          "gram_bdd": 65.0,
+          "takaran_rt": "2 buah kecil"
+        }
+      ]
+    },
+    {
+      "kode": "pepaya-12-23",
+      "nama": "Pepaya Matang Potong",
+      "slot": "SELINGAN",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Kupas dan buang biji pepaya matang, lumatkan atau potong kecil bersih tanpa tambahan gula.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "pepaya",
+          "gram_bdd": 70.0,
+          "takaran_rt": "2 potong sedang"
+        }
+      ]
+    },
+    {
+      "kode": "alpukat-pisang-12-23",
+      "nama": "Potongan Alpukat Pisang",
+      "slot": "SELINGAN",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Kerok daging alpukat matang dan campurkan dengan pisang matang, sajikan lembut tanpa gula.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "alpukat",
+          "gram_bdd": 55.0,
+          "takaran_rt": "2 potong sedang"
+        },
+        {
+          "bahan": "pisang",
+          "gram_bdd": 35.0,
+          "takaran_rt": "1 buah kecil"
+        }
+      ]
+    },
+    {
+      "kode": "mangga-jeruk-12-23",
+      "nama": "Salad Mangga Jeruk",
+      "slot": "SELINGAN",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Potong daging mangga harumanis matang dan buang biji jeruk manis, sajikan segar sesuai tekstur usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "mangga",
+          "gram_bdd": 60.0,
+          "takaran_rt": "1 1/2 potong sedang"
+        },
+        {
+          "bahan": "jeruk",
+          "gram_bdd": 40.0,
+          "takaran_rt": "3/4 buah kecil"
+        }
+      ]
+    },
+    {
+      "kode": "kacang-hijau-ubi-12-23",
+      "nama": "Bola Kacang Hijau Ubi Kukus",
+      "slot": "SELINGAN",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Rebus kacang hijau hingga pecah lunak bersama ubi kuning kukus, haluskan atau bentuk lembut tanpa gula.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kacang_hijau",
+          "gram_bdd": 20.0,
+          "takaran_rt": "1 1/2 sdm"
+        },
+        {
+          "bahan": "ubi_kuning",
+          "gram_bdd": 50.0,
+          "takaran_rt": "3/4 potong sedang"
+        }
+      ]
+    },
+    {
+      "kode": "labu-jagung-santan-12-23",
+      "nama": "Kukus Labu Jagung Santan",
+      "slot": "SELINGAN",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Kukus labu kuning dan pipilan jagung manis sampai lunak, aduk dengan santan matang lalu saring atau potong sesuai usia.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "labu_kuning",
+          "gram_bdd": 50.0,
+          "takaran_rt": "2.5 potong kecil"
+        },
+        {
+          "bahan": "jagung_kuning",
+          "gram_bdd": 30.0,
+          "takaran_rt": "1 1/2 sdm pipil"
+        },
+        {
+          "bahan": "santan_segar",
+          "gram_bdd": 25.0,
+          "takaran_rt": "1 1/2 sdm"
+        }
+      ]
+    },
+    {
+      "kode": "telur-puyuh-kentang-12-23",
+      "nama": "Kroket Kukus Kentang Puyuh",
+      "slot": "SELINGAN",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Rebus telur puyuh sampai matang penuh lalu belah dan lumatkan bersama kentang kukus tanpa garam.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "kentang",
+          "gram_bdd": 55.0,
+          "takaran_rt": "1/2 buah kecil"
+        },
+        {
+          "bahan": "telur_puyuh",
+          "gram_bdd": 30.0,
+          "takaran_rt": "3 butir"
+        }
+      ]
+    },
+    {
+      "kode": "pisang-kacang-tanah-12-23",
+      "nama": "Pisang Kukus Saus Kacang Halus",
+      "slot": "SELINGAN",
+      "kelompok_usia": "12-23",
+      "tekstur": "KELUARGA",
+      "langkah": "Campurkan kacang tanah sangrai giling sangat halus (pasta licin tanpa butiran keras) dengan pisang ambon matang lumat tanpa tambahan gula.",
+      "disahkan_oleh": null,
+      "sumber_acuan": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024 (nol gula/garam, belum disahkan ahli gizi)",
+      "bahan": [
+        {
+          "bahan": "pisang",
+          "gram_bdd": 65.0,
+          "takaran_rt": "2 buah kecil"
+        },
+        {
+          "bahan": "kacang_tanah_halus",
+          "gram_bdd": 12.0,
+          "takaran_rt": "1 sdm halus"
+        }
+      ]
+    }
+  ]
+}

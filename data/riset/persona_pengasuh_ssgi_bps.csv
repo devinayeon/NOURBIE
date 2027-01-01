@@ -1,0 +1,7 @@
+id,kode_skenario,sintetis,kelompok_usia_bulan,usia_bulan,jenis_kelamin,berat_lalu_g,berat_kini_g,selang_hari,panjang_mm,status_kms,minum_asi,punya_kulkas,anggaran_harian_rp,kas_per_belanja_rp,alergen_dibuang,bahan_dihindari,tingkat_diharapkan,izin_menu_diharapkan
+P-01,SKENARIO_A_UTAMA,true,9-11,10,P,7600,7680,30,700,T,true,false,18000,63000,KRUSTASEA,,KUNING,DAMPING
+P-02,SKENARIO_B_TURUN,true,9-11,10,P,7600,7500,30,700,T,true,false,12000,42000,KRUSTASEA,,KUNING,DAMPING
+P-03,SKENARIO_C_DARURAT,true,9-11,10,P,7600,8100,30,700,N,true,false,15000,52500,,,MERAH,TIDAK
+P-04,EMPAT_ALERGI_ASI,true,9-11,11,L,8800,8850,30,730,T,true,true,18000,63000,TELUR|IKAN|KEDELAI,sapi_giling|hati_sapi,KUNING,DAMPING
+P-05,ANGGARAN_KETAT_NON_ASI,true,6-8,7,L,7100,7250,30,670,T,false,false,12000,42000,,,KUNING,DAMPING
+P-06,BALITA_BESAR_12_23,true,12-23,14,P,8900,9000,60,760,N,true,true,18000,63000,KACANG_TANAH,,KUNING,DAMPING

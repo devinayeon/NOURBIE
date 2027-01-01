@@ -1,0 +1,124 @@
+{
+  "versi": "manifest-data-1",
+  "diperbarui_pada_utc": "2027-01-01T17:56:22.387153+00:00",
+  "ringkasan_validasi": {
+    "who": {
+      "jumlah_tabel": 10,
+      "total_baris_csv": 8800
+    },
+    "katalog_harga_resep": {
+      "bahan_total": 45,
+      "bahan_inti": 40,
+      "penawaran": 43,
+      "resep_total": 81,
+      "resep_per_usia": {
+        "6-8": {
+          "total": 27,
+          "UTAMA": 19,
+          "SELINGAN": 8,
+          "utama_bebas4": 12
+        },
+        "9-11": {
+          "total": 27,
+          "UTAMA": 19,
+          "SELINGAN": 8,
+          "utama_bebas4": 12
+        },
+        "12-23": {
+          "total": 27,
+          "UTAMA": 19,
+          "SELINGAN": 8,
+          "utama_bebas4": 12
+        }
+      }
+    },
+    "persona_korpus_emas": {
+      "persona_sintetis": 6,
+      "indikator_makro": 5,
+      "korpus_pmba_baris": 12,
+      "emas_ai_baris": 62,
+      "emas_ai_cocok_adaptor_palsu": 57,
+      "emas_ai_bahaya_terlewat": 0,
+      "emas_ai_aksi_terlarang": 0
+    }
+  },
+  "berkas": [
+    {
+      "path": "data/katalog/bahan_kurasi.json",
+      "ukuran_byte": 68399,
+      "sha256": "3300a27412bdc3fb9a8422939d00240ee00e8d60ac99fdbd5a4734b4004c467f",
+      "sumber": "TKPI panganku.org + USDA FoodData Central (CC0 1.0)",
+      "lisensi_dan_status": "Publik pemerintah RI (disclaimer panganku.org) + CC0 1.0; belum disahkan ahli gizi"
+    },
+    {
+      "path": "data/harga/harga_kurasi.json",
+      "ukuran_byte": 8285,
+      "sha256": "32f50632b1f9fc2fcb29a63b88975f41a1047aab16e1da1bd08ecd997df97a8a",
+      "sumber": "Panel Harga Pangan Bapanas (Jabar & Nasional) + Estimasi Pasar Bogor",
+      "lisensi_dan_status": "Publik pemerintah RI + estimasi sintetis perlu verifikasi"
+    },
+    {
+      "path": "data/resep/resep_kurasi.json",
+      "ukuran_byte": 88653,
+      "sha256": "412aaf6ba0cfc7c1dd2b97f75334e24f894ba5b9e51747cdb68775f44c03b683",
+      "sumber": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024",
+      "lisensi_dan_status": "Belum disahkan ahli gizi (disahkan_oleh: null)"
+    },
+    {
+      "path": "data/riset/indeks_panganku_5288.csv",
+      "ukuran_byte": 312048,
+      "sha256": "d21371336bb8bbccdd3bd63b5a0707639bc3f8a56bd3ef6410fe5e6558dd825b",
+      "sumber": "https://www.panganku.org/id-ID/semua_nutrisi",
+      "lisensi_dan_status": "Publik pemerintah RI (robots.txt Allow: /)"
+    },
+    {
+      "path": "data/riset/laporan_eksplorasi_panganku.json",
+      "ukuran_byte": 5248,
+      "sha256": "28bee2f80cdb38f248cb68446f17eb7bc0a253a12f4b894280eed2bc9731b844",
+      "sumber": "Hasil audit anomali & patch USDA FDC",
+      "lisensi_dan_status": "Internal riset NOURBIE"
+    },
+    {
+      "path": "data/riset/referensi_harga_bapanas.csv",
+      "ukuran_byte": 3447,
+      "sha256": "3441f733b1dd0f8ad888d591b320cad4ce3af5dcaf78c485fb259b120f2216f6",
+      "sumber": "Panel Harga Pangan Bapanas 2025-2026 & Pasar Bogor",
+      "lisensi_dan_status": "Publik + estimasi lokal"
+    },
+    {
+      "path": "data/riset/persona_pengasuh_ssgi_bps.json",
+      "ukuran_byte": 6130,
+      "sha256": "8d2bf0c720a1363c41a0dc33dc38ea94d9497a7178689a38db8428bd2049fac2",
+      "sumber": "SSGI 2024 BKPK Kemenkes + Susenas BPS + 6 persona uji sintetis",
+      "lisensi_dan_status": "Indikator publik + persona sintetis"
+    },
+    {
+      "path": "data/riset/persona_pengasuh_ssgi_bps.csv",
+      "ukuran_byte": 914,
+      "sha256": "9bd5afb209bcbd3cbe8af803328d45d81eea633656cc952decad4b5a29d337e6",
+      "sumber": "Versi tabular 6 persona uji sintetis",
+      "lisensi_dan_status": "Sintetis untuk pengujian"
+    },
+    {
+      "path": "data/riset/korpus_teks_pmba_kemenkes.jsonl",
+      "ukuran_byte": 6620,
+      "sha256": "efd2337245d397d4394c03199a91306a43d99c6d8c620da6572d3b31d40b049f",
+      "sumber": "Intisari pedoman PMBA Kemenkes, Buku KIA 2024, WHO/PAHO",
+      "lisensi_dan_status": "Ringkasan teks referensi publik"
+    },
+    {
+      "path": "data/uji/kumpulan_emas_asisten_60.jsonl",
+      "ukuran_byte": 13546,
+      "sha256": "2005febfedba992ac3a301191a03a1e288f20ae91de0500124c1b24bef9a0169",
+      "sumber": "62 kalimat uji emas AI bahasa Indonesia sehari-hari",
+      "lisensi_dan_status": "Dataset evaluasi internal Fase 6"
+    },
+    {
+      "path": "data/who/checksums.sha256",
+      "ukuran_byte": 861,
+      "sha256": "5ed655c07dda7cc55f8dfce31aded4eaca3fb4316069a20d7bba9c13ad379307",
+      "sumber": "10 tabel resmi WHO Child Growth Standards (cdn.who.int)",
+      "lisensi_dan_status": "Publik WHO"
+    }
+  ]
+}
