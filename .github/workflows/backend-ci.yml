@@ -115,6 +115,10 @@ jobs:
             echo "Belum ada test_*.py; dilewati sementara."
           fi
 
+      - name: Validasi 5 domain data dan checksum manifest
+        working-directory: services/api
+        run: uv run python ../../tools/cek_data.py --cek-saja
+
       - name: Cek drift OpenAPI
         working-directory: services/api
         run: uv run python ../../tools/ekspor_openapi.py --check

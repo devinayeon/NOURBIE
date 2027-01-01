@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import asyncio
 import csv
 import hashlib
@@ -30,11 +31,8 @@ EMPAT_ALERGEN_GRUP = frozenset({"TELUR", "IKAN", "KEDELAI"})
 
 
 def _sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    """SHA-256 kanonik (LF) agar cocok lintas OS Windows (CRLF) dan Linux CI (LF)."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def _cek_who() -> dict[str, Any]:
@@ -240,74 +238,82 @@ def _cek_persona_korpus_dan_emas(kode_bahan_sah: list[str]) -> dict[str, Any]:
     }
 
 
+DAFTAR_BERKAS_MANIFEST: tuple[tuple[str, str, str], ...] = (
+    (
+        "data/katalog/bahan_kurasi.json",
+        "TKPI panganku.org + USDA FoodData Central (CC0 1.0)",
+        "Publik pemerintah RI (disclaimer panganku.org) + CC0 1.0; belum disahkan ahli gizi",
+    ),
+    (
+        "data/harga/harga_kurasi.json",
+        "Panel Harga Pangan Bapanas (Jabar & Nasional) + Estimasi Pasar Bogor",
+        "Publik pemerintah RI + estimasi sintetis perlu verifikasi",
+    ),
+    (
+        "data/resep/resep_kurasi.json",
+        "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024",
+        "Belum disahkan ahli gizi (disahkan_oleh: null)",
+    ),
+    (
+        "data/riset/indeks_panganku_5288.csv",
+        "https://www.panganku.org/id-ID/semua_nutrisi",
+        "Publik pemerintah RI (robots.txt Allow: /)",
+    ),
+    (
+        "data/riset/laporan_eksplorasi_panganku.json",
+        "Hasil audit anomali & patch USDA FDC",
+        "Internal riset NOURBIE",
+    ),
+    (
+        "data/riset/referensi_harga_bapanas.csv",
+        "Panel Harga Pangan Bapanas 2025-2026 & Pasar Bogor",
+        "Publik + estimasi lokal",
+    ),
+    (
+        "data/riset/persona_pengasuh_ssgi_bps.json",
+        "SSGI 2024 BKPK Kemenkes + Susenas BPS + 6 persona uji sintetis",
+        "Indikator publik + persona sintetis",
+    ),
+    (
+        "data/riset/persona_pengasuh_ssgi_bps.csv",
+        "Versi tabular 6 persona uji sintetis",
+        "Sintetis untuk pengujian",
+    ),
+    (
+        "data/riset/korpus_teks_pmba_kemenkes.jsonl",
+        "Intisari pedoman PMBA Kemenkes, Buku KIA 2024, WHO/PAHO",
+        "Ringkasan teks referensi publik",
+    ),
+    (
+        "data/uji/kumpulan_emas_asisten_60.jsonl",
+        "62 kalimat uji emas AI bahasa Indonesia sehari-hari",
+        "Dataset evaluasi internal Fase 6",
+    ),
+    (
+        "data/who/checksums.sha256",
+        "10 tabel resmi WHO Child Growth Standards (cdn.who.int)",
+        "Publik WHO",
+    ),
+)
+
+
+def _info_lf(path: Path) -> tuple[int, str]:
+    raw_lf = path.read_bytes().replace(b"\r\n", b"\n")
+    return len(raw_lf), hashlib.sha256(raw_lf).hexdigest()
+
+
 def tulis_manifest(ringkasan: dict[str, Any]) -> None:
-    daftar_berkas = [
-        (
-            "data/katalog/bahan_kurasi.json",
-            "TKPI panganku.org + USDA FoodData Central (CC0 1.0)",
-            "Publik pemerintah RI (disclaimer panganku.org) + CC0 1.0; belum disahkan ahli gizi",
-        ),
-        (
-            "data/harga/harga_kurasi.json",
-            "Panel Harga Pangan Bapanas (Jabar & Nasional) + Estimasi Pasar Bogor",
-            "Publik pemerintah RI + estimasi sintetis perlu verifikasi",
-        ),
-        (
-            "data/resep/resep_kurasi.json",
-            "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024",
-            "Belum disahkan ahli gizi (disahkan_oleh: null)",
-        ),
-        (
-            "data/riset/indeks_panganku_5288.csv",
-            "https://www.panganku.org/id-ID/semua_nutrisi",
-            "Publik pemerintah RI (robots.txt Allow: /)",
-        ),
-        (
-            "data/riset/laporan_eksplorasi_panganku.json",
-            "Hasil audit anomali & patch USDA FDC",
-            "Internal riset NOURBIE",
-        ),
-        (
-            "data/riset/referensi_harga_bapanas.csv",
-            "Panel Harga Pangan Bapanas 2025-2026 & Pasar Bogor",
-            "Publik + estimasi lokal",
-        ),
-        (
-            "data/riset/persona_pengasuh_ssgi_bps.json",
-            "SSGI 2024 BKPK Kemenkes + Susenas BPS + 6 persona uji sintetis",
-            "Indikator publik + persona sintetis",
-        ),
-        (
-            "data/riset/persona_pengasuh_ssgi_bps.csv",
-            "Versi tabular 6 persona uji sintetis",
-            "Sintetis untuk pengujian",
-        ),
-        (
-            "data/riset/korpus_teks_pmba_kemenkes.jsonl",
-            "Intisari pedoman PMBA Kemenkes, Buku KIA 2024, WHO/PAHO",
-            "Ringkasan teks referensi publik",
-        ),
-        (
-            "data/uji/kumpulan_emas_asisten_60.jsonl",
-            "62 kalimat uji emas AI bahasa Indonesia sehari-hari",
-            "Dataset evaluasi internal Fase 6",
-        ),
-        (
-            "data/who/checksums.sha256",
-            "10 tabel resmi WHO Child Growth Standards (cdn.who.int)",
-            "Publik WHO",
-        ),
-    ]
     entri = []
-    for rel, sumber, lisensi in daftar_berkas:
+    for rel, sumber, lisensi in DAFTAR_BERKAS_MANIFEST:
         p = ROOT / rel
         if not p.is_file():
             raise AssertionError(f"Berkas manifest hilang: {rel}")
+        ukuran, digest = _info_lf(p)
         entri.append(
             {
                 "path": rel,
-                "ukuran_byte": p.stat().st_size,
-                "sha256": _sha256_file(p),
+                "ukuran_byte": ukuran,
+                "sha256": digest,
                 "sumber": sumber,
                 "lisensi_dan_status": lisensi,
             }
@@ -319,11 +325,53 @@ def tulis_manifest(ringkasan: dict[str, Any]) -> None:
         "berkas": entri,
     }
     (DATA_DIR / "MANIFEST.json").write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
 
+def verifikasi_manifest() -> None:
+    """Verifikasi seluruh path, ukuran LF, dan SHA-256 pada data/MANIFEST.json."""
+    manifest_path = DATA_DIR / "MANIFEST.json"
+    if not manifest_path.is_file():
+        raise AssertionError("data/MANIFEST.json tidak ditemukan")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    berkas = manifest.get("berkas", [])
+    expected_paths = {rel for rel, _, _ in DAFTAR_BERKAS_MANIFEST}
+    actual_paths = {str(item["path"]) for item in berkas}
+    if len(berkas) != len(expected_paths) or actual_paths != expected_paths:
+        raise AssertionError(
+            f"Daftar path MANIFEST.json tidak cocok: "
+            f"hilang={sorted(expected_paths - actual_paths)}, "
+            f"ekstra={sorted(actual_paths - expected_paths)}"
+        )
+    for item in berkas:
+        rel = str(item["path"])
+        p = ROOT / rel
+        if not p.is_file():
+            raise AssertionError(f"Berkas manifest hilang: {rel}")
+        ukuran_aktual, sha_actual = _info_lf(p)
+        if ukuran_aktual != int(item["ukuran_byte"]):
+            raise AssertionError(
+                f"Ukuran byte LF tidak cocok pada {rel}: "
+                f"manifest={item['ukuran_byte']} vs aktual={ukuran_aktual}"
+            )
+        if sha_actual != str(item["sha256"]):
+            raise AssertionError(
+                f"SHA-256 tidak cocok pada {rel}: manifest={item['sha256']} vs aktual={sha_actual}"
+            )
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Validasi 5 domain data dan manifest NOURBIE.")
+    parser.add_argument(
+        "--cek-saja",
+        action="store_true",
+        help="Verifikasi 5 domain dan SHA-256 MANIFEST.json tanpa menulis ulang MANIFEST.json.",
+    )
+    args = parser.parse_args()
+
     katalog = json.loads((DATA_DIR / "katalog" / "bahan_kurasi.json").read_text(encoding="utf-8"))
     kode_sah = [b["kode"] for b in katalog["bahan"]]
     ringkasan = {
@@ -331,7 +379,10 @@ def main() -> None:
         "katalog_harga_resep": _cek_katalog_harga_resep(),
         "persona_korpus_emas": _cek_persona_korpus_dan_emas(kode_sah),
     }
-    tulis_manifest(ringkasan)
+    if args.cek_saja:
+        verifikasi_manifest()
+    else:
+        tulis_manifest(ringkasan)
     print(json.dumps(ringkasan, indent=2, ensure_ascii=False))
 
 
