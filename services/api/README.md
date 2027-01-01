@@ -20,6 +20,8 @@ uv run alembic upgrade head
 uv run python ..\..\tools\muat_data.py
 ```
 
+Profil data dipilih lewat `--profil {demo,kurasi}` atau variabel lingkungan `DATA_PROFIL` (prioritas: `--profil` > `DATA_PROFIL` / `.env` > bawaan `demo`). Berkas `.env.example` dan `infra/compose.yml` menyetel `DATA_PROFIL=kurasi` (45 bahan, 81 resep, 43 penawaran).
+
 ### Ubah harga demo (versi baru tanpa menimpa data lama)
 
 ```powershell
