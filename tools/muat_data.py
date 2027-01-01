@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -196,6 +197,23 @@ PROFIL_BERKAS: dict[str, tuple[str, str, str]] = {
     "demo": ("bahan_demo.json", "resep_demo.json", "harga_demo.json"),
     "kurasi": ("bahan_kurasi.json", "resep_kurasi.json", "harga_kurasi.json"),
 }
+
+
+def tentukan_profil_awal(profil_cli: str | None = None) -> str:
+    """Tentukan profil data dengan prioritas: --profil CLI > DATA_PROFIL / .env > demo."""
+    if profil_cli is not None and profil_cli.strip():
+        kandidat = profil_cli.strip().lower()
+    else:
+        env_val = os.environ.get("DATA_PROFIL")
+        if env_val is not None:
+            kandidat = env_val.strip().lower() or "demo"
+        else:
+            kandidat = ambil_pengaturan().data_profil.strip().lower() or "demo"
+    if kandidat not in PROFIL_BERKAS:
+        raise ValueError(
+            f"Profil data tidak dikenal: {kandidat} (pilihan: {sorted(PROFIL_BERKAS)})"
+        )
+    return kandidat
 
 
 def muat_semua_data(
@@ -398,12 +416,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Muat data NOURBIE secara idempoten.")
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--database-url", type=str, default=None)
-    parser.add_argument("--profil", choices=("demo", "kurasi"), default="demo")
+    parser.add_argument(
+        "--profil",
+        choices=("demo", "kurasi"),
+        default=None,
+        help="Profil data (mengalahkan env DATA_PROFIL; bawaan demo jika keduanya kosong).",
+    )
     args = parser.parse_args()
+    profil = tentukan_profil_awal(args.profil)
     engine = create_engine(args.database_url) if args.database_url else ambil_mesin()
     if args.database_url is None:
         _ = ambil_pengaturan()
-    hasil = muat_semua_data(engine, args.data_dir, profil=args.profil)
+    hasil = muat_semua_data(engine, args.data_dir, profil=profil)
     print(json.dumps(hasil, indent=2, ensure_ascii=False))
 
 
