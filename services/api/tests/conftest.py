@@ -254,3 +254,31 @@ def client(engine: Engine) -> Iterator[TestClient]:
     app = buat_aplikasi(penafsir=AdaptorPalsu())
     with TestClient(app) as tc:
         yield tc
+
+
+@pytest.fixture(scope="session")
+def mesin_kurasi(db_urls: dict[str, str], engine: Engine) -> Iterator[Engine]:
+    """Engine DB terisolasi yang dimigrasi ke head dan diisi profil kurasi."""
+    import sys
+
+    del engine
+    if str(REPO_ROOT / "tools") not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT / "tools"))
+    import muat_data
+
+    parsed = make_url(db_urls["utama"])
+    nama_db = f"{parsed.database}_kurasi"
+    admin_url = parsed.set(database="postgres").render_as_string(hide_password=False)
+    kurasi_url = parsed.set(database=nama_db).render_as_string(hide_password=False)
+    _buat_db_bila_belum_ada(admin_url, nama_db)
+    try:
+        jalankan_alembic_upgrade(kurasi_url, "head")
+    finally:
+        os.environ["DATABASE_URL"] = db_urls["utama"]
+        reset_pengaturan()
+    eng = create_engine(kurasi_url)
+    try:
+        muat_data.muat_semua_data(eng, REPO_ROOT / "data", profil="kurasi")
+        yield eng
+    finally:
+        eng.dispose()

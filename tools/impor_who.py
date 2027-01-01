@@ -92,12 +92,11 @@ SUMBER_WHO: list[dict[str, str]] = [
 ]
 
 
-def _sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+def _sha256_file(path: Path, *, normalisasi_lf: bool = False) -> str:
+    raw = path.read_bytes()
+    if normalisasi_lf:
+        raw = raw.replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def _baca_baris_xlsx(jalur: Path) -> list[list[str]]:
@@ -160,7 +159,7 @@ def _konversi_csv(item: dict[str, str], xlsx_path: Path, csv_path: Path) -> list
             fields.extend(["SD3neg", "SD2neg", "SD2", "SD3"])
 
         with csv_path.open("w", encoding="utf-8", newline="") as fh:
-            writer = csv.DictWriter(fh, fieldnames=fields)
+            writer = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
             writer.writeheader()
             for r in data_rows:
                 if len(r) < 4 or not r[0].strip():
@@ -193,7 +192,7 @@ def _konversi_csv(item: dict[str, str], xlsx_path: Path, csv_path: Path) -> list
         kol_p99 = idx_map.get("p99", len(header_raw) - 1)
         fields = ["interval", "end_month", "p5_g", "p15_g", "p99_g"]
         with csv_path.open("w", encoding="utf-8", newline="") as fh:
-            writer = csv.DictWriter(fh, fieldnames=fields)
+            writer = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
             writer.writeheader()
             for n, r in enumerate(data_rows):
                 if len(r) <= max(kol_p5, kol_p15) or not r[0].strip():
@@ -225,7 +224,7 @@ def main() -> None:
         _unduh_xlsx(item["url"], xlsx_path)
         rekaman = _konversi_csv(item, xlsx_path, csv_path)
         sha_xlsx = _sha256_file(xlsx_path)
-        sha_csv = _sha256_file(csv_path)
+        sha_csv = _sha256_file(csv_path, normalisasi_lf=True)
         baris_checksum.append(f"{sha_csv}  {item['csv']}")
         meta_berkas.append(
             {
@@ -243,7 +242,7 @@ def main() -> None:
             kolam_sampel.append({"berkas": item["csv"], **row})
 
     (WHO_CSV_DIR / "checksums.sha256").write_text(
-        "\n".join(baris_checksum) + "\n", encoding="utf-8"
+        "\n".join(baris_checksum) + "\n", encoding="utf-8", newline="\n"
     )
 
     rng = random.Random(20270102)
@@ -258,6 +257,7 @@ def main() -> None:
     (WHO_CSV_DIR / "sumber.json").write_text(
         json.dumps(sumber_json, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     print(f"OK WHO: {len(meta_berkas)} tabel diunduh & dikonversi ke {WHO_CSV_DIR}")
 

@@ -1,6 +1,6 @@
 {
   "versi": "manifest-data-1",
-  "diperbarui_pada_utc": "2027-01-01T17:56:22.387153+00:00",
+  "diperbarui_pada_utc": "2027-01-01T19:15:17.609196+00:00",
   "ringkasan_validasi": {
     "who": {
       "jumlah_tabel": 10,
@@ -45,43 +45,43 @@
   "berkas": [
     {
       "path": "data/katalog/bahan_kurasi.json",
-      "ukuran_byte": 68399,
-      "sha256": "3300a27412bdc3fb9a8422939d00240ee00e8d60ac99fdbd5a4734b4004c467f",
+      "ukuran_byte": 65836,
+      "sha256": "48ba77513dfcc6d6dd26d1ba50b0c96e099ab6f5afb0d225f132ac146d0f7170",
       "sumber": "TKPI panganku.org + USDA FoodData Central (CC0 1.0)",
       "lisensi_dan_status": "Publik pemerintah RI (disclaimer panganku.org) + CC0 1.0; belum disahkan ahli gizi"
     },
     {
       "path": "data/harga/harga_kurasi.json",
-      "ukuran_byte": 8285,
-      "sha256": "32f50632b1f9fc2fcb29a63b88975f41a1047aab16e1da1bd08ecd997df97a8a",
+      "ukuran_byte": 7931,
+      "sha256": "79547817dbdf3d3684b37ea77e68cc8c8b212b549cdce4255202cd72ca1a06d7",
       "sumber": "Panel Harga Pangan Bapanas (Jabar & Nasional) + Estimasi Pasar Bogor",
       "lisensi_dan_status": "Publik pemerintah RI + estimasi sintetis perlu verifikasi"
     },
     {
       "path": "data/resep/resep_kurasi.json",
-      "ukuran_byte": 88653,
-      "sha256": "412aaf6ba0cfc7c1dd2b97f75334e24f894ba5b9e51747cdb68775f44c03b683",
+      "ukuran_byte": 85813,
+      "sha256": "2e72d8169af9f310e8c291c4af66455324c0dbfadf7829457f1eaceec66756b3",
       "sumber": "Adaptasi Buku Resep MPASI/PMBA Kemenkes RI 2023-2024 & Buku KIA 2024",
       "lisensi_dan_status": "Belum disahkan ahli gizi (disahkan_oleh: null)"
     },
     {
       "path": "data/riset/indeks_panganku_5288.csv",
-      "ukuran_byte": 312048,
-      "sha256": "d21371336bb8bbccdd3bd63b5a0707639bc3f8a56bd3ef6410fe5e6558dd825b",
+      "ukuran_byte": 306759,
+      "sha256": "eb7823bd4be29dbed1ff874150ed5a9f2db9c720f5d6604d53776445d524e38f",
       "sumber": "https://www.panganku.org/id-ID/semua_nutrisi",
       "lisensi_dan_status": "Publik pemerintah RI (robots.txt Allow: /)"
     },
     {
       "path": "data/riset/laporan_eksplorasi_panganku.json",
-      "ukuran_byte": 5248,
-      "sha256": "28bee2f80cdb38f248cb68446f17eb7bc0a253a12f4b894280eed2bc9731b844",
+      "ukuran_byte": 5131,
+      "sha256": "749bb7b22760a92b125c6425247da88a0666384a5b51b70100e084ee9438184c",
       "sumber": "Hasil audit anomali & patch USDA FDC",
       "lisensi_dan_status": "Internal riset NOURBIE"
     },
     {
       "path": "data/riset/referensi_harga_bapanas.csv",
-      "ukuran_byte": 3447,
-      "sha256": "3441f733b1dd0f8ad888d591b320cad4ce3af5dcaf78c485fb259b120f2216f6",
+      "ukuran_byte": 3406,
+      "sha256": "e260cb0b218705857b9226033d383760e8242899a9fbc2f2bc76902309e4a28f",
       "sumber": "Panel Harga Pangan Bapanas 2025-2026 & Pasar Bogor",
       "lisensi_dan_status": "Publik + estimasi lokal"
     },
@@ -115,8 +115,8 @@
     },
     {
       "path": "data/who/checksums.sha256",
-      "ukuran_byte": 861,
-      "sha256": "5ed655c07dda7cc55f8dfce31aded4eaca3fb4316069a20d7bba9c13ad379307",
+      "ukuran_byte": 851,
+      "sha256": "1b16a893a6f648f733c9f168b676f338b5a399e89f4ea575a088c09d2c0234c7",
       "sumber": "10 tabel resmi WHO Child Growth Standards (cdn.who.int)",
       "lisensi_dan_status": "Publik WHO"
     }
