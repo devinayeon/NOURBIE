@@ -14,6 +14,7 @@ from sqlalchemy import select
 
 from agen import (
     AdaptorGemini,
+    AdaptorPalsu,
     AiTidakTersediaError,
     Penafsir,
     PerubahanMenu,
@@ -133,6 +134,11 @@ def _ambil_penafsir(request: Request) -> Penafsir:
     if penafsir is not None:
         return penafsir
     pengaturan = ambil_pengaturan()
+    mode = pengaturan.ai_mode.strip().lower()
+    if mode == "palsu":
+        return AdaptorPalsu()
+    if mode != "gemini":
+        raise AiTidakTersediaError(f"Mode AI tidak dikenal: {pengaturan.ai_mode!r}")
     if pengaturan.gemini_api_key:
         return AdaptorGemini(
             api_key=pengaturan.gemini_api_key,

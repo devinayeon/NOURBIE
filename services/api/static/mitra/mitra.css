@@ -1,0 +1,796 @@
+/* ========================================
+   NOURBIE — Partner page M-01
+   ======================================== */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/PlusJakartaSans_500Medium.ttf");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/PlusJakartaSans_600SemiBold.ttf");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/PlusJakartaSans_700Bold.ttf");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/PlusJakartaSans_800ExtraBold.ttf");
+  font-weight: 800;
+  font-display: swap;
+}
+
+/* Design tokens */
+
+:root {
+  --white: #ffffff;
+
+  --ink: #123320;
+  --ink-muted: #3f5a49;
+
+  --leaf: #1b5c3b;
+  --mint: #e2f4e3;
+  --matcha: #6ec682;
+
+  --sun: #ffd43b;
+  --butter: #ffe88a;
+
+  --sky: #9addf8;
+
+  --gray: #e4ebe4;
+  --border: #6b8474;
+
+  --emergency: #b3261e;
+
+  --radius-small: 14px;
+  --radius-input: 16px;
+  --radius-button: 20px;
+  --radius-card: 28px;
+  --radius-sheet: 32px;
+
+  --content-width: 480px;
+
+  color-scheme: light;
+}
+
+/* Reset */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--mint);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.22;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+h2 {
+  font-size: 1.375rem;
+  line-height: 1.28;
+  font-weight: 800;
+}
+
+h3 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+p {
+  line-height: 1.5;
+}
+
+/* Page */
+
+body[data-theme="merchant"] {
+  background: var(--mint);
+}
+
+body[data-theme="officer"] {
+  background: var(--sky);
+}
+
+body[data-theme="expired"] {
+  background: var(--gray);
+}
+
+.app {
+  width: 100%;
+  max-width: var(--content-width);
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  margin-inline: auto;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header {
+  padding: 20px 20px 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.page-description {
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.content {
+  flex: 1;
+  padding: 4px 16px 16px;
+}
+
+.page-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+
+  margin-top: auto;
+  padding: 12px 20px;
+
+  padding-bottom: max(
+    24px,
+    env(safe-area-inset-bottom)
+  );
+
+  background: inherit;
+}
+
+body[data-theme="merchant"] .page-footer {
+  background: var(--mint);
+}
+
+body[data-theme="officer"] .page-footer {
+  background: var(--sky);
+}
+
+/* Buttons */
+
+.button {
+  width: 100%;
+  min-height: 56px;
+
+  padding: 12px 16px;
+
+  border-radius: var(--radius-button);
+  border: 2px solid transparent;
+
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+}
+
+.button-primary {
+  color: var(--white);
+  background: var(--leaf);
+  border-bottom: 5px solid var(--ink);
+}
+
+.button-primary:active {
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+}
+
+.button-secondary {
+  color: var(--leaf);
+  background: var(--white);
+  border-color: var(--leaf);
+}
+
+/* ========================================
+   Merchant — Order
+   ======================================== */
+
+.shop-topper {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.order-card {
+  padding: 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  background: var(--white);
+  border-radius: var(--radius-card);
+}
+
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 44px;
+}
+
+.product-image {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.product-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.product-price {
+  flex-shrink: 0;
+
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.option-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 8px;
+}
+
+.option-button {
+  min-width: 0;
+  min-height: 48px;
+
+  padding: 8px 4px;
+
+  border: 2px solid var(--border);
+  border-radius: var(--radius-input);
+
+  color: var(--ink);
+  background: var(--white);
+
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.option-button.is-selected {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: var(--white);
+}
+
+.check-mark {
+  margin-right: 4px;
+}
+
+.price-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.price-field label {
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.price-input-wrapper {
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 12px;
+
+  border: 2px solid var(--border);
+  border-radius: var(--radius-input);
+}
+
+.price-input {
+  width: 100%;
+  min-width: 0;
+
+  border: 0;
+  outline: none;
+
+  color: var(--ink);
+  background: transparent;
+
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.price-input:focus-visible {
+  outline: none;
+}
+
+.price-input-wrapper:focus-within {
+  border-color: var(--leaf);
+  outline: 2px solid var(--leaf);
+}
+
+.error-message {
+  color: var(--emergency);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ========================================
+   Merchant — Thank you
+   ======================================== */
+
+.center-content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px 20px;
+
+  text-align: center;
+  gap: 12px;
+}
+
+.thank-you-circle {
+  width: min(244px, 85%);
+  aspect-ratio: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+
+  background: #b9e3c5;
+  border-radius: 50%;
+
+  margin-bottom: 12px;
+}
+
+.thank-you-mascot {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+}
+
+.speech-bubble {
+  position: absolute;
+  top: 12%;
+  right: 5%;
+
+  padding: 8px 14px;
+
+  border-radius: var(--radius-button);
+  background: #37b4d9;
+
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* ========================================
+   Officer — Closed referral
+   ======================================== */
+
+.envelope-content {
+  flex: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 24px 20px;
+}
+
+.envelope-image {
+  width: min(300px, 100%);
+  height: auto;
+  object-fit: contain;
+}
+
+/* ========================================
+   Officer — Referral details
+   ======================================== */
+
+.referral-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.referral-header h1 {
+  font-size: 1.375rem;
+  letter-spacing: -0.3px;
+}
+
+.referral-card {
+  flex: 1;
+
+  padding: 18px 16px 24px;
+
+  border-radius: var(--radius-card);
+  background: var(--white);
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.referral-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.referral-status img {
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.referral-status h3 {
+  flex: 1;
+}
+
+/* Weight illustration */
+
+.weight-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.weight-arc {
+  position: relative;
+
+  width: min(220px, 100%);
+  aspect-ratio: 220 / 128;
+}
+
+.weight-arc-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.weight-number {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding-top: 34px;
+
+  font-size: 2.25rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.weight-caption {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.referral-data {
+  margin: 0;
+
+  display: grid;
+  grid-template-columns: minmax(84px, 35%) 1fr;
+
+  column-gap: 8px;
+  row-gap: 12px;
+}
+
+.referral-data dt {
+  color: var(--ink-muted);
+
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  line-height: 1.5;
+}
+
+.referral-data dd {
+  margin: 0;
+
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ========================================
+   Expired link
+   ======================================== */
+
+.expired-image {
+  width: min(220px, 90%);
+  height: auto;
+
+  object-fit: contain;
+
+  margin-bottom: 36px;
+}
+
+.expired-content h1 {
+  max-width: 320px;
+}
+
+/* ========================================
+   Confirmation dialog
+   ======================================== */
+
+.confirm-dialog {
+  position: fixed;
+
+  width: calc(100% - 40px);
+  max-width: 400px;
+  max-height: 90dvh;
+
+  margin: auto;
+  padding: 24px;
+
+  color: var(--ink);
+  background: var(--white);
+
+  border: 0;
+  border-radius: var(--radius-card);
+
+  overflow-y: auto;
+}
+
+.confirm-dialog::backdrop {
+  background: rgba(18, 51, 32, 0.45);
+}
+
+.confirm-dialog p {
+  margin-top: 12px;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-top: 24px;
+}
+
+/* ========================================
+   Responsive layout
+   ======================================== */
+
+@media (min-width: 600px) {
+  .app {
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  .product-row {
+    flex-wrap: wrap;
+  }
+
+  .product-price {
+    margin-left: auto;
+  }
+
+  .option-group {
+    grid-template-columns: 1fr;
+  }
+
+  .referral-data {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+  }
+}
+
+/* Larger text / constrained content */
+
+@media (max-width: 22rem) {
+  .option-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .button-primary:active {
+    transform: none;
+  }
+}
+
+
+/* ========================================
+   Server-rendered portal helpers
+   ======================================== */
+
+.sim-pill {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--butter);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.alert-banner {
+  margin: 0 16px 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-input);
+  background: #fdeeee;
+  color: var(--emergency);
+  border: 2px solid #f2b8b5;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.product-badge {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--mint);
+  color: var(--leaf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.product-meta {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--leaf);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.option-form {
+  margin: 0;
+  display: flex;
+}
+
+.option-form .option-button {
+  width: 100%;
+}
+
+.price-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.price-panel[hidden] {
+  display: none;
+}
+
+.footer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-stack form {
+  margin: 0;
+}
+
+.detail-list {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-items {
+  width: 100%;
+  margin-top: 8px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

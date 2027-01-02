@@ -43,7 +43,7 @@ from db.tabel import (  # noqa: E402
     versi_data,
 )
 from keamanan import hash_sha256_teks, json_kanonik  # noqa: E402
-from konfigurasi import ambil_pengaturan  # noqa: E402
+from konfigurasi import ambil_pengaturan, normalisasi_url_db  # noqa: E402
 
 __all__ = [
     "NUTRIEN_WAJIB",
@@ -327,7 +327,9 @@ def main() -> None:
     )
     args = parser.parse_args()
     profil = tentukan_profil_awal(args.profil)
-    engine = create_engine(args.database_url) if args.database_url else ambil_mesin()
+    engine = (
+        create_engine(normalisasi_url_db(args.database_url)) if args.database_url else ambil_mesin()
+    )
     if args.database_url is None:
         _ = ambil_pengaturan()
     hasil = muat_semua_data(engine, args.data_dir, profil=profil)

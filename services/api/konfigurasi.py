@@ -6,7 +6,20 @@ import json
 from functools import lru_cache
 from typing import cast
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_CORS_REGEX_BAWAAN = r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"
+
+
+def normalisasi_url_db(url: str) -> str:
+    """Konversi skema postgres:// atau postgresql:// menjadi postgresql+psycopg://."""
+    teks = url.strip()
+    if teks.startswith("postgres://"):
+        return "postgresql+psycopg://" + teks.removeprefix("postgres://")
+    if teks.startswith("postgresql://"):
+        return "postgresql+psycopg://" + teks.removeprefix("postgresql://")
+    return teks
 
 
 class Pengaturan(BaseSettings):
@@ -21,9 +34,13 @@ class Pengaturan(BaseSettings):
     webhook_secrets_json: str = (
         '{"PEDAGANG":"dev-pedagang-secret","KADER":"dev-kader-secret","TPG":"dev-tpg-secret"}'
     )
+    ai_mode: str = "gemini"
     gemini_api_key: str = ""
     ai_model: str = "gemini-3.5-flash-lite"
     ai_thinking_level: str = "low"
+    cors_allow_origins: str = ""
+    cors_allow_origin_regex: str = _CORS_REGEX_BAWAAN
+    enable_embedded_worker: bool = False
     sim_skenario: str = "sanggup"
     sim_jeda_detik: int = 60
     solver_max_concurrent: int = 2
@@ -39,6 +56,11 @@ class Pengaturan(BaseSettings):
         extra="ignore",
     )
 
+    @field_validator("database_url", "test_database_url", mode="after")
+    @classmethod
+    def _normalisasi_skema_db(cls, nilai: str) -> str:
+        return normalisasi_url_db(nilai)
+
     @property
     def webhook_secrets(self) -> dict[str, str]:
         """Urai JSON rahasia webhook per peran mitra."""
@@ -46,6 +68,11 @@ class Pengaturan(BaseSettings):
         if not isinstance(data, dict):
             raise ValueError("WEBHOOK_SECRETS_JSON harus berupa objek JSON")
         return {str(k): str(v) for k, v in cast(dict[object, object], data).items()}
+
+    @property
+    def daftar_cors_origins(self) -> list[str]:
+        """Daftar origin CORS eksplisit dari variabel lingkungan dipisah koma."""
+        return [o.strip() for o in self.cors_allow_origins.split(",") if o.strip()]
 
 
 @lru_cache(maxsize=1)

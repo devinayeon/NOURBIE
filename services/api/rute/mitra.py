@@ -30,6 +30,20 @@ _templates = Jinja2Templates(directory=str(Path(__file__).resolve().parent.paren
 _templates.env.filters["rp"] = format_rp
 
 
+def _ikon_bahan(nama: str) -> str | None:
+    kecil = nama.lower()
+    if "bayam" in kecil:
+        return "bayam.svg"
+    if "wortel" in kecil:
+        return "wortel.svg"
+    if "labu" in kecil:
+        return "labu.svg"
+    return None
+
+
+_templates.env.filters["ikon_bahan"] = _ikon_bahan
+
+
 def _ingin_json(request: Request, paksa_json: bool = False) -> bool:
     if paksa_json:
         return True

@@ -18,6 +18,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Connection
 
 from kirim.tanda import buat_tanda_webhook, buat_token_mitra
+from konfigurasi import ambil_pengaturan
 
 log = logging.getLogger("nourbie.kirim.pekerja")
 
@@ -326,12 +327,12 @@ def jalankan_pekerja(
     *, stop_event: threading.Event | None = None, max_iterasi: int | None = None
 ) -> None:
     """Jalankan loop pekerja pengiriman dan penyapu berkala setiap 30 detik."""
-    database_url = os.environ["DATABASE_URL"]
-    base_url = os.environ.get("BASE_URL", "http://127.0.0.1:8000")
-    hmac_secret = os.environ["HMAC_SECRET"]
-    raw_secrets = json.loads(os.environ.get("WEBHOOK_SECRETS_JSON", "{}"))
-    webhook_secrets = {str(k): str(v) for k, v in raw_secrets.items()}
-    zona_waktu = os.environ.get("ZONA_WAKTU", "Asia/Jakarta")
+    pengaturan = ambil_pengaturan()
+    database_url = pengaturan.database_url
+    base_url = pengaturan.base_url
+    hmac_secret = pengaturan.hmac_secret
+    webhook_secrets = pengaturan.webhook_secrets
+    zona_waktu = pengaturan.zona_waktu
     jeda_kosong = float(os.environ.get("PEKERJA_JEDA_DETIK", INTERVAL_ANTREAN_KOSONG_DETIK))
     jeda_sapu = float(os.environ.get("PEKERJA_SAPU_DETIK", INTERVAL_SAPU_DETIK))
 
@@ -340,24 +341,29 @@ def jalankan_pekerja(
         for sig in (signal.SIGINT, signal.SIGTERM):
             signal.signal(sig, lambda _s, _f: berhenti.set())
 
-    engine = create_engine(database_url, pool_pre_ping=True)
+    engine = create_engine(database_url, pool_pre_ping=True, pool_size=1, max_overflow=1)
     sapu_berikut = 0.0
     iterasi = 0
     with httpx.Client(timeout=BATAS_WAKTU_HTTP_DETIK) as http_client:
         while not berhenti.is_set() and (max_iterasi is None or iterasi < max_iterasi):
             iterasi += 1
             kini_mono = time.monotonic()
-            with engine.connect() as conn:
-                if kini_mono >= sapu_berikut:
-                    sapu_kedaluwarsa_sekali(conn, zona_waktu=zona_waktu)
-                    sapu_berikut = kini_mono + jeda_sapu
-                diproses = proses_satu_pengiriman(
-                    conn,
-                    base_url=base_url,
-                    hmac_secret=hmac_secret,
-                    webhook_secrets=webhook_secrets,
-                    http_client=http_client,
-                )
+            try:
+                with engine.connect() as conn:
+                    if kini_mono >= sapu_berikut:
+                        sapu_kedaluwarsa_sekali(conn, zona_waktu=zona_waktu)
+                        sapu_berikut = kini_mono + jeda_sapu
+                    diproses = proses_satu_pengiriman(
+                        conn,
+                        base_url=base_url,
+                        hmac_secret=hmac_secret,
+                        webhook_secrets=webhook_secrets,
+                        http_client=http_client,
+                    )
+            except Exception:
+                log.exception("Galat sementara pada loop pekerja; mencoba ulang.")
+                berhenti.wait(timeout=5.0)
+                continue
             if not diproses:
                 berhenti.wait(timeout=jeda_kosong)
     engine.dispose()

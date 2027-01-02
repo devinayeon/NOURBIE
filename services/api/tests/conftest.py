@@ -230,9 +230,11 @@ def reset_lingkungan_uji(
         "WEBHOOK_SECRETS_JSON",
         '{"PEDAGANG":"test-pedagang-secret","KADER":"test-kader-secret","TPG":"test-tpg-secret"}',
     )
+    monkeypatch.setenv("AI_MODE", "gemini")
     monkeypatch.setenv("GEMINI_API_KEY", "")
     monkeypatch.setenv("AI_MODEL", "gemini-3.5-flash-lite")
     monkeypatch.setenv("AI_THINKING_LEVEL", "low")
+    monkeypatch.setenv("ENABLE_EMBEDDED_WORKER", "false")
     monkeypatch.setenv("ZONA_WAKTU", "Asia/Jakarta")
     reset_pengaturan()
     reset_pembatas_laju()

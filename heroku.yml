@@ -1,0 +1,22 @@
+setup:
+  addons:
+    - plan: heroku-postgresql:essential-0
+  config:
+    DATA_PROFIL: kurasi
+    APP_ENV: staging
+    AI_MODE: palsu
+    AI_MODEL: gemini-3.5-flash-lite
+    AI_THINKING_LEVEL: low
+    ENABLE_EMBEDDED_WORKER: "true"
+
+build:
+  docker:
+    web: Dockerfile
+
+release:
+  image: web
+  command:
+    - python /app/tools/rilis_heroku.py
+
+run:
+  web: uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}

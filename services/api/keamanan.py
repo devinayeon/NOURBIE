@@ -200,32 +200,36 @@ class MiddlewareKeamanan:
             except ValueError:
                 pass
 
-        potongan: list[bytes] = []
-        total_byte = 0
-        while True:
-            pesan: Message = await receive()
-            if pesan["type"] != "http.request":
-                break
-            badan = pesan.get("body", b"")
-            total_byte += len(badan)
-            if total_byte > batas:
-                status_akhir = 413
-                await self._kirim_413(send, id_permintaan, batas)
-                self._catat_log(id_permintaan, metode, jalur_log, status_akhir, mulai)
-                return
-            potongan.append(badan)
-            if not pesan.get("more_body", False):
-                break
-
-        semua_badan = b"".join(potongan)
         terkirim = False
+        perlu_buffer = metode not in ("GET", "HEAD", "OPTIONS")
+        semua_badan = b""
+        if perlu_buffer:
+            potongan: list[bytes] = []
+            total_byte = 0
+            while True:
+                pesan: Message = await receive()
+                if pesan["type"] != "http.request":
+                    break
+                badan = pesan.get("body", b"")
+                total_byte += len(badan)
+                if total_byte > batas:
+                    status_akhir = 413
+                    await self._kirim_413(send, id_permintaan, batas)
+                    self._catat_log(id_permintaan, metode, jalur_log, status_akhir, mulai)
+                    return
+                potongan.append(badan)
+                if not pesan.get("more_body", False):
+                    break
+            semua_badan = b"".join(potongan)
 
         async def receive_ulang() -> Message:
             nonlocal terkirim
             if not terkirim:
                 terkirim = True
                 return {"type": "http.request", "body": semua_badan, "more_body": False}
-            return {"type": "http.disconnect"}
+            return await receive()
+
+        penerima = receive_ulang if perlu_buffer else receive
 
         async def send_bungkus(pesan: Message) -> None:
             nonlocal status_akhir
@@ -238,7 +242,7 @@ class MiddlewareKeamanan:
             await send(pesan)
 
         try:
-            await self.app(scope, receive_ulang, send_bungkus)
+            await self.app(scope, penerima, send_bungkus)
         finally:
             self._catat_log(id_permintaan, metode, jalur_log, status_akhir, mulai)
 
