@@ -21,8 +21,9 @@ class Pengaturan(BaseSettings):
     webhook_secrets_json: str = (
         '{"PEDAGANG":"dev-pedagang-secret","KADER":"dev-kader-secret","TPG":"dev-tpg-secret"}'
     )
-    anthropic_api_key: str = ""
-    ai_model: str = "claude-haiku-5-5"
+    gemini_api_key: str = ""
+    ai_model: str = "gemini-3.5-flash-lite"
+    ai_thinking_level: str = "low"
     sim_skenario: str = "sanggup"
     sim_jeda_detik: int = 60
     solver_max_concurrent: int = 2

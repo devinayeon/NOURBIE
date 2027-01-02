@@ -7,13 +7,12 @@ import json
 import time
 import uuid
 
-import anthropic
-import httpx
 import pytest
 from fastapi.testclient import TestClient
+from google.genai import errors as genai_errors
 from sqlalchemy.engine import Engine
 
-from agen import AdaptorAnthropic, AiTidakTersediaError, validasi_perubahan
+from agen import AdaptorGemini, AiTidakTersediaError, validasi_perubahan
 from agen.penafsir import ekstrak_angka_teks
 from kirim.tanda import buat_tanda_webhook, verifikasi_tanda_webhook
 from main import buat_aplikasi
@@ -98,26 +97,127 @@ def test_validasi_angka_indonesia_dan_tolak_halusinasi() -> None:
     assert len(ditolak) == 2
 
 
-def test_adaptor_anthropic_error_dan_503_tanpa_kunci(engine: Engine) -> None:
+def test_adaptor_gemini_sukses_ulang_error_dan_503_tanpa_kunci(engine: Engine) -> None:
     del engine
-    adaptor = AdaptorAnthropic(api_key="")
+    adaptor_kosong = AdaptorGemini(api_key="")
     with pytest.raises(AiTidakTersediaError):
-        asyncio.run(adaptor.tafsir("anggaran 15rb", "9-11", ["beras"]))
+        asyncio.run(adaptor_kosong.tafsir("anggaran 15rb", "9-11", ["beras"]))
 
-    class _MessagesGagal:
-        async def create(self, **kwargs):
+    with pytest.raises(ValueError, match="AI_THINKING_LEVEL"):
+        AdaptorGemini(api_key="dummy", thinking_level="tidak_sah")
+
+    # Regresi: Gemini API menolak server deadline < 10 detik (400 INVALID_ARGUMENT).
+    adaptor_8s = AdaptorGemini(api_key="dummy-key-tidak-dipakai", batas_waktu_detik=8.0)
+    cl_8s = adaptor_8s._ambil_client()
+    assert int(cl_8s._api_client._http_options.timeout or 0) >= 10_000
+
+    class _ResponsPalsu:
+        def __init__(self, text: str) -> None:
+            self.text = text
+
+    class _ModelsBerurutan:
+        def __init__(self, daftar_hasil: list[object]) -> None:
+            self._daftar = list(daftar_hasil)
+            self.panggilan = 0
+
+        async def generate_content(self, **kwargs):
             del kwargs
-            raise anthropic.APITimeoutError(
-                request=httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+            self.panggilan += 1
+            hasil = self._daftar.pop(0)
+            if isinstance(hasil, Exception):
+                raise hasil
+            return hasil
+
+    class _AioPalsu:
+        def __init__(self, models) -> None:
+            self.models = models
+
+    class _ClientPalsu:
+        def __init__(self, daftar_hasil: list[object]) -> None:
+            self._models = _ModelsBerurutan(daftar_hasil)
+            self.aio = _AioPalsu(self._models)
+
+    # 1. Tanda bahaya disaring lokal tanpa memanggil API Gemini.
+    cl_bahaya = _ClientPalsu([])
+    res_bahaya = asyncio.run(
+        AdaptorGemini(api_key="dummy", client=cl_bahaya).tafsir(  # type: ignore[arg-type]
+            "anak kejang tadi pagi", "9-11", ["beras"]
+        )
+    )
+    assert res_bahaya.tanda_bahaya is True
+    assert res_bahaya.sumber_tafsir == "SARINGAN"
+    assert cl_bahaya._models.panggilan == 0
+
+    # 2. Percobaan 1 halusinasi angka -> ditolak -> percobaan 2 diperbaiki -> lolos.
+    json_salah = json.dumps(
+        {
+            "dipahami": [
+                {
+                    "jenis": "UBAH_ANGGARAN",
+                    "nilai_teks": None,
+                    "nilai_anggaran": 99000,
+                    "bahan": None,
+                    "jumlah": None,
+                    "satuan": None,
+                }
+            ],
+            "tidak_dipahami": [],
+            "tanda_bahaya": False,
+        }
+    )
+    json_benar = json.dumps(
+        {
+            "dipahami": [
+                {
+                    "jenis": "UBAH_ANGGARAN",
+                    "nilai_teks": None,
+                    "nilai_anggaran": 15000,
+                    "bahan": None,
+                    "jumlah": None,
+                    "satuan": None,
+                },
+                {
+                    "jenis": "HINDARI_BAHAN_KELOMPOK",
+                    "nilai_teks": "IKAN",
+                    "nilai_anggaran": None,
+                    "bahan": None,
+                    "jumlah": None,
+                    "satuan": None,
+                },
+            ],
+            "tidak_dipahami": [],
+            "tanda_bahaya": False,
+        }
+    )
+    cl_ok = _ClientPalsu([_ResponsPalsu(json_salah), _ResponsPalsu(json_benar)])
+    res_ok = asyncio.run(
+        AdaptorGemini(api_key="dummy", client=cl_ok).tafsir(  # type: ignore[arg-type]
+            "anggaran 15rb, tidak suka ikan", "9-11", ["beras", "kembung"]
+        )
+    )
+    assert cl_ok._models.panggilan == 2
+    assert res_ok.sumber_tafsir == "AI"
+    assert res_ok.tanda_bahaya is False
+    assert sorted(p.jenis for p in res_ok.dipahami) == ["HINDARI_BAHAN_KELOMPOK", "UBAH_ANGGARAN"]
+
+    # 3. 429 RESOURCE_EXHAUSTED dan TimeoutError dipetakan ke AiTidakTersediaError.
+    cl_429 = _ClientPalsu([genai_errors.ClientError(429, {"error": {"message": "Quota exceeded"}})])
+    with pytest.raises(AiTidakTersediaError, match="429"):
+        asyncio.run(
+            AdaptorGemini(api_key="dummy", client=cl_429).tafsir(  # type: ignore[arg-type]
+                "anggaran 15rb", "9-11", ["beras"]
             )
+        )
 
-    class _ClientGagal:
-        messages = _MessagesGagal()
+    cl_timeout = _ClientPalsu([TimeoutError("habis waktu")])
+    with pytest.raises(AiTidakTersediaError, match="batas waktu"):
+        asyncio.run(
+            AdaptorGemini(api_key="dummy", client=cl_timeout).tafsir(  # type: ignore[arg-type]
+                "anggaran 15rb", "9-11", ["beras"]
+            )
+        )
 
-    adaptor_err = AdaptorAnthropic(api_key="sk-test-palsu", client=_ClientGagal())  # type: ignore[arg-type]
-    with pytest.raises(AiTidakTersediaError):
-        asyncio.run(adaptor_err.tafsir("anggaran 15rb", "9-11", ["beras"]))
-
+    # 4. Endpoint HTTP mengembalikan 503 AI_TIDAK_TERSEDIA saat GEMINI_API_KEY kosong.
     app_no_ai = buat_aplikasi(penafsir=None)
     with TestClient(app_no_ai) as tc:
         tok = buat_sesi_api(tc)["token"]

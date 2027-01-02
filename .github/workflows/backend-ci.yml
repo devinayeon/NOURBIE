@@ -82,7 +82,10 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          pola = re.compile(r"(sk-ant-[A-Za-z0-9_-]{10,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC )?PRIVATE KEY)")
+          pola = re.compile(
+              r"(AIza[0-9A-Za-z_-]{20,}|sk-ant-[A-Za-z0-9_-]{10,}"
+              r"|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC )?PRIVATE KEY)"
+          )
           temuan = []
           for p in Path(".").rglob("*"):
               if not p.is_file() or any(x in p.parts for x in (".git", ".venv", "__pycache__")):

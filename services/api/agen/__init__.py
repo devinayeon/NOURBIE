@@ -1,6 +1,6 @@
 """Paket agen penafsir perubahan menu dan fungsi murni kendala."""
 
-from agen.adaptor_anthropic import AdaptorAnthropic
+from agen.adaptor_gemini import AdaptorGemini
 from agen.adaptor_palsu import AdaptorPalsu
 from agen.alat import bandingkan_rencana, terapkan_perubahan
 from agen.penafsir import (
@@ -17,7 +17,7 @@ from agen.penafsir import (
 __all__ = [
     "INSTRUKSI_SISTEM",
     "JENIS_PERUBAHAN_SAH",
-    "AdaptorAnthropic",
+    "AdaptorGemini",
     "AdaptorPalsu",
     "AiTidakTersediaError",
     "HasilTafsir",

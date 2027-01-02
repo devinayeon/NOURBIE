@@ -13,7 +13,7 @@ from fastapi import APIRouter, Request
 from sqlalchemy import select
 
 from agen import (
-    AdaptorAnthropic,
+    AdaptorGemini,
     AiTidakTersediaError,
     Penafsir,
     PerubahanMenu,
@@ -133,8 +133,12 @@ def _ambil_penafsir(request: Request) -> Penafsir:
     if penafsir is not None:
         return penafsir
     pengaturan = ambil_pengaturan()
-    if pengaturan.anthropic_api_key:
-        return AdaptorAnthropic(api_key=pengaturan.anthropic_api_key, model=pengaturan.ai_model)
+    if pengaturan.gemini_api_key:
+        return AdaptorGemini(
+            api_key=pengaturan.gemini_api_key,
+            model=pengaturan.ai_model,
+            thinking_level=pengaturan.ai_thinking_level,
+        )
     raise AiTidakTersediaError("Kunci layanan AI belum dikonfigurasi.")
 
 

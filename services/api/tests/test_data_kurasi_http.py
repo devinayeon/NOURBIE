@@ -7,6 +7,7 @@ import os
 import subprocess
 import sys
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -15,7 +16,7 @@ from sqlalchemy.engine import Engine, make_url
 
 from agen.adaptor_palsu import AdaptorPalsu
 from db.mesin import atur_mesin_untuk_uji
-from konfigurasi import reset_pengaturan
+from konfigurasi import Pengaturan, reset_pengaturan
 from main import buat_aplikasi
 from tests.bantu import (
     DATA_DIR,
@@ -32,6 +33,7 @@ from tests.conftest import _buat_db_bila_belum_ada, jalankan_alembic_upgrade
 if str(ROOT_DIR / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT_DIR / "tools"))
 
+import _validasi_muat  # noqa: E402
 import muat_data  # noqa: E402
 import ubah_harga  # noqa: E402
 
@@ -89,10 +91,21 @@ def test_cli_muat_data_kurasi_dan_ubah_harga(db_urls: dict[str, str]) -> None:
 
 
 def test_prioritas_data_profil_cli_dan_env(
-    db_urls: dict[str, str], monkeypatch: pytest.MonkeyPatch
+    db_urls: dict[str, str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     monkeypatch.delenv("DATA_PROFIL", raising=False)
+    monkeypatch.setattr(_validasi_muat, "ambil_pengaturan", lambda: Pengaturan(_env_file=None))
     reset_pengaturan()
+    assert muat_data.tentukan_profil_awal(None) == "demo"
+
+    env_sementara = tmp_path / ".env"
+    env_sementara.write_text("DATA_PROFIL=kurasi\n", encoding="utf-8")
+    monkeypatch.setattr(
+        _validasi_muat, "ambil_pengaturan", lambda: Pengaturan(_env_file=env_sementara)
+    )
+    assert muat_data.tentukan_profil_awal(None) == "kurasi"
+
+    monkeypatch.setenv("DATA_PROFIL", "demo")
     assert muat_data.tentukan_profil_awal(None) == "demo"
 
     monkeypatch.setenv("DATA_PROFIL", "kurasi")
